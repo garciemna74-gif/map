@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monastir - Berceau de Bourguiba | Tunisie Interactive</title>
+    
+    <!-- Styles modernisés -->
+    <link rel="stylesheet" href="styleregion.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Styles spécifiques Monastir -->
+    <style>
+        .monastir-hero {
+            background: 
+                linear-gradient(rgba(52, 73, 94, 0.85), rgba(41, 128, 185, 0.8)),
+                url('photo/monastir1.jpg') no-repeat center center;
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        
+        .fortress-badge {
+            background: linear-gradient(135deg, #8e44ad, #9b59b6);
+        }
+        
+        .memorial-badge {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+        }
+        
+        .mosque-badge {
+            background: linear-gradient(135deg, #27ae60, #2ecc71);
+        }
+        
+        .beach-badge {
+            background: linear-gradient(135deg, #f39c12, #f1c40f);
+        }
+        
+        .cinema-badge {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+        }
+        
+        /* Animation pour les drapeaux */
+        @keyframes flagWave {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            25% { transform: translateY(-2px) rotate(1deg); }
+            75% { transform: translateY(2px) rotate(-1deg); }
+        }
+        
+        .flag-animation {
+            animation: flagWave 8s ease-in-out infinite;
+        }
+        
+        /* Effet spécial pour le mausolée */
+        .mausoleum-effect {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .mausoleum-effect::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+            animation: goldenLight 5s linear infinite;
+        }
+        
+        @keyframes goldenLight {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+        
+        /* Effet pour le cinéma */
+        .cinema-effect {
+            position: relative;
+        }
+        
+        .cinema-effect::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, #e74c3c, #f39c12, #e74c3c);
+            animation: filmStrip 3s linear infinite;
+        }
+        
+        @keyframes filmStrip {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 100% 50%; }
+        }
+        
+        /* Couleurs spécifiques pour Monastir */
+        .highlight {
+            color: #2980b9;
+        }
+        
+        .stat-card {
+            border-top: 4px solid #2980b9;
+        }
+        
+        .attraction-card:hover {
+            box-shadow: 0 10px 30px rgba(41, 128, 185, 0.2);
+        }
+        
+        /* Effet pour l'aéroport */
+        .airport-effect {
+            position: relative;
+        }
+        
+        .airport-effect::before {
+            content: '✈';
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            font-size: 1.5rem;
+            opacity: 0.3;
+            animation: planeFly 4s linear infinite;
+        }
+        
+        @keyframes planeFly {
+            0% { transform: translateX(0) translateY(0); }
+            100% { transform: translateX(-100px) translateY(-50px); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Modernisé -->
+    <header class="region-header">
+        <div class="container header-container">
+            <a href="../index.html" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-map-marked-alt"></i>
+                </div>
+                <div class="logo-text">
+                    <span class="logo-title">Tunisie</span>
+                    <span class="logo-subtitle">Interactive</span>
+                </div>
+            </a>
+            
+            <nav class="region-nav">
+                <a href="../index.html">
+                    <i class="fas fa-home"></i>
+                    <span>Accueil</span>
+                </a>
+                <a href="../carte.html">
+                    <i class="fas fa-map"></i>
+                    <span>Carte Interactive</span>
+                </a>
+                <a href="monastir.html" class="active">
+                    <i class="fas fa-landmark"></i>
+                    <span>Monastir</span>
+                </a>
+                <a href="#gallery">
+                    <i class="fas fa-images"></i>
+                    <span>Galerie</span>
+                </a>
+            </nav>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Menu Mobile -->
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-header">
+            <div class="logo">
+                <i class="fas fa-map-marked-alt"></i>
+                <span>Tunisie Interactive</span>
+            </div>
+            <button class="mobile-menu-close" id="mobileMenuClose">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="mobile-menu-content">
+            <a href="../index.html">
+                <i class="fas fa-home"></i>
+                <span>Accueil</span>
+            </a>
+            <a href="../carte.html">
+                <i class="fas fa-map"></i>
+                <span>Carte Interactive</span>
+            </a>
+            <a href="monastir.html" class="active">
+                <i class="fas fa-landmark"></i>
+                <span>Monastir</span>
+            </a>
+            <a href="#gallery">
+                <i class="fas fa-images"></i>
+                <span>Galerie</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Hero Section avec effet parallaxe -->
+    <section class="region-hero monastir-hero flag-animation">
+        <div class="hero-background-pattern"></div>
+        
+        <div class="hero-content">
+            <h1>Gouvernorat de Monastir</h1>
+            <p class="tagline">Berceau du Président Bourguiba et destination touristique privilégiée</p>
+            
+            <div class="hero-breadcrumb">
+                <a href="../index.html">
+                    <i class="fas fa-home"></i>
+                    <span>Accueil</span>
+                </a>
+                <i class="fas fa-chevron-right"></i>
+                <a href="../carte.html">
+                    <i class="fas fa-map"></i>
+                    <span>Carte Interactive</span>
+                </a>
+                <i class="fas fa-chevron-right"></i>
+                <span>Monastir</span>
+            </div>
+            
+            <div class="scroll-indicator" onclick="scrollToContent()">
+                <div class="scroll-line"></div>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contenu Principal -->
+    <main class="region-content">
+        <div class="container">
+            <!-- Statistiques -->
+            <div class="section-title">
+                <h2>Monastir en <span class="highlight">Chiffres</span></h2>
+                <p class="subtitle">Découvrez les données clés de la ville natale de Bourguiba</p>
+            </div>
+            
+            <div class="region-stats">
+                <div class="stat-card">
+                    <i class="fas fa-users stat-icon"></i>
+                    <span class="stat-number">548,828</span>
+                    <span class="stat-label">Habitants (2014)</span>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-ruler-combined stat-icon"></i>
+                    <span class="stat-number">1,019</span>
+                    <span class="stat-label">km² de superficie</span>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-city stat-icon"></i>
+                    <span class="stat-number">13</span>
+                    <span class="stat-label">Municipalités</span>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-history stat-icon"></i>
+                    <span class="stat-number">Bourguiba</span>
+                    <span class="stat-label">Ville natale</span>
+                </div>
+            </div>
+
+            <!-- Sites Historiques -->
+            <div class="section-title">
+                <h2>Patrimoine <span class="highlight">National</span></h2>
+                <p class="subtitle">Monuments emblématiques de l'histoire tunisienne</p>
+            </div>
+            
+            <div class="attractions-grid">
+                <!-- Ribat de Monastir -->
+                <div class="attraction-card">
+                    <div class="attraction-image">
+                        <img src="photo/monastir1.jpg" 
+                             alt="Ribat de Monastir"
+                             onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1591951425189-6b1d06c9e9f4?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';">
+                        <div class="attraction-badge fortress-badge">Forteresse Islamique</div>
+                    </div>
+                    <div class="attraction-content">
+                        <h3 class="attraction-title">Ribat de Monastir</h3>
+                        <p class="attraction-description">
+                            Impressionnante forteresse du 8ème siècle, l'un des monuments islamiques les plus importants de Tunisie. 
+                            Utilisé comme décor dans plusieurs films célèbres et offrant une vue panoramique sur la Méditerranée.
+                        </p>
+                        <div class="attraction-meta">
+                            <span><i class="fas fa-calendar"></i> 796 ap. J.-C.</span>
+                            <span><i class="fas fa-film"></i> Décors cinéma</span>
+                            <span><i class="fas fa-fort-awesome"></i> Architecture militaire</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mausolée Bourguiba -->
+                <div class="attraction-card mausoleum-effect">
+                    <div class="attraction-image">
+                        <img src="photo/monastir2.jpg" 
+                             alt="Mausolée Bourguiba"
+                             onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1567593810070-7a5c0925344e?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';">
+                        <div class="attraction-badge memorial-badge">Mémorial National</div>
+                    </div>
+                    <div class="attraction-content">
+                        <h3 class="attraction-title">Mausolée Bourguiba</h3>
+                        <p class="attraction-description">
+                            Tombeau du Président Habib Bourguiba, père de l'indépendance tunisienne. 
+                            Architecture moderne avec dôme doré et minarets jumeaux, symbole de la Tunisie moderne 
+                            et lieu de pèlerinage patriotique.
+                        </p>
+                        <div class="attraction-meta">
+                            <span><i class="fas fa-landmark"></i> 2000</span>
+                            <span><i class="fas fa-star"></i> Symbole national</span>
+                            <span><i class="fas fa-monument"></i> Architecture moderne</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mosquée Bourguiba -->
+                <div class="attraction-card">
+                    <div class="attraction-image">
+                        <img src="photo/monastir3.jpg" 
+                             alt="Grande Mosquée Bourguiba"
+                             onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1558603666-13e2c4d630ae?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';">
+                        <div class="attraction-badge mosque-badge">Mosquée Moderne</div>
+                    </div>
+                    <div class="attraction-content">
+                        <h3 class="attraction-title">Grande Mosquée Bourguiba</h3>
+                        <p class="attraction-description">
+                            Mosquée moderne construite sous Bourguiba, mélangeant architecture traditionnelle 
+                            et éléments contemporains. Capacité de 1,000 fidèles, elle représente la vision 
+                            moderniste de Bourguiba pour la Tunisie.
+                        </p>
+                        <div class="attraction-meta">
+                            <span><i class="fas fa-mosque"></i> 1963</span>
+                            <span><i class="fas fa-users"></i> 1,000 places</span>
+                            <span><i class="fas fa-archway"></i> Architecture mixte</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Station Skanès -->
+                <div class="attraction-card">
+                    <div class="attraction-image">
+                        <img src="photo/monastir4.jpg" 
+                             alt="Station Skanès"
+                             onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1506929562872-bb421503ef21?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';">
+                        <div class="attraction-badge beach-badge">Station Balnéaire</div>
+                    </div>
+                    <div class="attraction-content">
+                        <h3 class="attraction-title">Station Skanès</h3>
+                        <p class="attraction-description">
+                            Station balnéaire exclusive avec marina moderne, golfs et hôtels de luxe. 
+                            Destination privilégiée pour le tourisme haut de gamme, offrant des installations 
+                            de loisirs de qualité internationale sur les rives de la Méditerranée.
+                        </p>
+                        <div class="attraction-meta">
+                            <span><i class="fas fa-ship"></i> Marina moderne</span>
+                            <span><i class="fas fa-golf-ball"></i> Golfs premium</span>
+                            <span><i class="fas fa-umbrella-beach"></i> Tourisme luxe</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Galerie Photos -->
+            <div class="section-title" id="gallery">
+                <h2>Galerie <span class="highlight">Côtière</span></h2>
+                <p class="subtitle">Entre monuments historiques et paysages méditerranéens</p>
+            </div>
+            
+            <div class="photo-gallery">
+                <div class="gallery-grid">
+                    <div class="gallery-item" onclick="openModal('photo/monastir5.jpg', 'Plages préservées de Monastir')">
+                        <img src="photo/monastir5.jpg" 
+                             alt="Plages de Monastir" 
+                             loading="lazy"
+                             onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1506929562872-bb421503ef21?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';">
+                        <div class="gallery-overlay">
+                            <span>Plages préservées</span>
+                        </div>
+                    </div>
+                    <div class="gallery-item" onclick="openModal('photo/monastir6.jpg', 'Port de plaisance moderne')">
+                        <img src="photo/monastir6.jpg" 
+                             alt="Port de Monastir" 
+                             loading="lazy"
+                             onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1589519160732-57fc498494f8?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';">
+                        <div class="gallery-overlay">
+                            <span>Port de plaisance</span>
+                        </div>
+                    </div>
+                    <div class="gallery-item" onclick="openModal('photo/monastir7.jpg', 'Corniche panoramique de Monastir')">
+                        <img src="photo/monastir7.jpg" 
+                             alt="Corniche de Monastir" 
+                             loading="lazy"
+                             onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1518837695005-2083093ee35b?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';">
+                        <div class="gallery-overlay">
+                            <span>Corniche panoramique</span>
+                        </div>
+                    </div>
+                    <div class="gallery-item" onclick="openModal('photo/monastir8.jpg', 'Ville et médina de Monastir')">
+                        <img src="photo/monastir8.jpg" 
+                             alt="Ville de Monastir" 
+                             loading="lazy"
+                             onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1578575437130-527eed3abbec?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';">
+                        <div class="gallery-overlay">
+                            <span>Ville et médina</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Économie et Tourisme -->
+            <div class="section-title">
+                <h2>Économie <span class="highlight">&</span> Tourisme</h2>
+                <p class="subtitle">Pôle touristique et économique du Sahel tunisien</p>
+            </div>
+            
+            <div class="economy-grid">
+                <div class="sector-card airport-effect">
+                    <i class="fas fa-plane sector-icon"></i>
+                    <h3 class="sector-title">Aéroport International</h3>
+                    <p class="sector-description">
+                        Aéroport Habib Bourguiba, 2ème aéroport de Tunisie. Hub touristique majeur 
+                        avec des connexions internationales directes vers l'Europe et le monde arabe.
+                    </p>
+                </div>
+                <div class="sector-card">
+                    <i class="fas fa-umbrella-beach sector-icon"></i>
+                    <h3 class="sector-title">Tourisme de Luxe</h3>
+                    <p class="sector-description">
+                        Hôtels 4-5 étoiles, stations exclusives (Skanès), tourisme médical et thermal. 
+                        Infrastructure hôtelière moderne et services haut de gamme.
+                    </p>
+                </div>
+                <div class="sector-card">
+                    <i class="fas fa-graduation-cap sector-icon"></i>
+                    <h3 class="sector-title">Université</h3>
+                    <p class="sector-description">
+                        Université de Monastir, pôle médical et scientifique réputé en Tunisie. 
+                        Centre de recherche et formation dans les domaines de la santé et des sciences.
+                    </p>
+                </div>
+                <div class="sector-card">
+                    <i class="fas fa-fish sector-icon"></i>
+                    <h3 class="sector-title">Pêche Traditionnelle</h3>
+                    <p class="sector-description">
+                        Port de pêche actif, spécialités de poissons frais, restaurants de fruits de mer. 
+                        Tradition maritime préservée et économie locale dynamique.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Culture et Événements -->
+            <div class="section-title">
+                <h2>Culture <span class="highlight">&</span> Événements</h2>
+                <p class="subtitle">Héritage cinématographique et traditions maritimes</p>
+            </div>
+            
+            <div class="traditions-grid">
+                <div class="tradition-card cinema-effect">
+                    <div class="tradition-icon">
+                        <i class="fas fa-film"></i>
+                    </div>
+                    <div class="tradition-content">
+                        <h4>Festival du Film</h4>
+                        <p>
+                            Festival International du Film Amateur de Monastir (FIFAM), 
+                            événement cinématographique important attirant des réalisateurs 
+                            du monde entier et célébrant le 7ème art.
+                        </p>
+                    </div>
+                </div>
+                <div class="tradition-card">
+                    <div class="tradition-icon">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <div class="tradition-content">
+                        <h4>Cuisine du Sahel</h4>
+                        <p>
+                            Spécialités : Couscous au poisson, Brik au thon, Salade méchouia, 
+                            Pâtisseries orientales. Cuisine méditerranéenne influencée par 
+                            les produits de la mer et les épices locales.
+                        </p>
+                    </div>
+                </div>
+                <div class="tradition-card">
+                    <div class="tradition-icon">
+                        <i class="fas fa-ship"></i>
+                    </div>
+                    <div class="tradition-content">
+                        <h4>Tradition Maritime</h4>
+                        <p>
+                            Construction navale traditionnelle, pêche au lamparo, fêtes de la mer. 
+                            Culture maritime vivante transmise de génération en génération 
+                            dans les familles de pêcheurs.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Héritage Bourguiba -->
+            <div class="section-title">
+                <h2>Héritage <span class="highlight">Bourguiba</span></h2>
+                <p class="subtitle">La ville natale du père de la Tunisie moderne</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fas fa-history feature-icon"></i>
+                    <h3 class="feature-title">Figure Historique</h3>
+                    <p class="feature-description">
+                        Habib Bourguiba, né à Monastir en 1903, a mené la Tunisie à l'indépendance 
+                        en 1956. Premier président de la République, il a modernisé le pays 
+                        et établi des réformes sociales progressistes.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-landmark feature-icon"></i>
+                    <h3 class="feature-title">Lieux de Mémoire</h3>
+                    <p class="feature-description">
+                        Maison natale de Bourguiba, mausolée familial, mosquée Bourguiba. 
+                        Monastir conserve précieusement les traces de son illustre fils 
+                        à travers des monuments et sites dédiés à sa mémoire.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-book feature-icon"></i>
+                    <h3 class="feature-title">Vision Moderniste</h3>
+                    <p class="feature-description">
+                        Bourguiba a transformé Monastir en vitrine de la Tunisie moderne, 
+                        y construisant des infrastructures modernes tout en préservant 
+                        son patrimoine historique et ses traditions.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Tourisme et Loisirs -->
+            <div class="section-title">
+                <h2>Tourisme <span class="highlight">&</span> Loisirs</h2>
+                <p class="subtitle">Destination complète entre culture et détente</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fas fa-golf-ball feature-icon"></i>
+                    <h3 class="feature-title">Golfs Premium</h3>
+                    <p class="feature-description">
+                        Plusieurs golfs de renommée internationale dessinés par des architectes célèbres. 
+                        Terrains entre mer et montagne offrant des parcours techniques et panoramiques.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-ship feature-icon"></i>
+                    <h3 class="feature-title">Marina Exclusive</h3>
+                    <p class="feature-description">
+                        Marina de Skanès avec capacité d'accueil pour yachts et voiliers. 
+                        Services nautiques complets, restaurants panoramiques et boutiques de luxe.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-heartbeat feature-icon"></i>
+                    <h3 class="feature-title">Tourisme Médical</h3>
+                    <p class="feature-description">
+                        Centre médical universitaire réputé, cliniques spécialisées et centres de bien-être. 
+                        Destination prisée pour le tourisme médical et les cures thermales.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer Modernisé -->
+    <footer class="region-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="footer-logo">
+                        <i class="fas fa-map-marked-alt"></i>
+                        <div>
+                            <span class="footer-logo-title">Tunisie</span>
+                            <span class="footer-logo-subtitle">Interactive</span>
+                        </div>
+                    </div>
+                    <p class="footer-description">
+                        Explorez la richesse culturelle, <br> historique et géographique de la Tunisie. <br>
+                        Découvrez chaque région avec  <br> nos guides détaillés et cartes interactives.
+                    </p>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Régions du Sahel</h4>
+                    <ul class="footer-links">
+                        <li><a href="sousse.html">Sousse</a></li>
+                        <li><a href="mahdia.html">Mahdia</a></li>
+                        <li><a href="sfax.html">Sfax</a></li>
+                        <li><a href="kairouan.html">Kairouan</a></li>
+                        <li><a href="nabeul.html">Nabeul</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <div class="footer-contact">
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Monastir, Tunisie</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                           <span>emnagarci@tunisie-interactive.tn</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <span>+216 51799433</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div class="copyright">
+                    <p>&copy; 2024 Tunisie Interactive. Tous droits réservés.</p>
+                </div>
+                <a href="#" class="back-to-top" onclick="scrollToTop()">
+                    <i class="fas fa-arrow-up"></i>
+                    <span>Retour en haut</span>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal pour les images -->
+    <div class="modal" id="imageModal">
+        <span class="close-modal" onclick="closeModal()">&times;</span>
+        <div class="modal-content">
+            <img id="modalImage" src="" alt="">
+            <div id="modalCaption" style="color: white; text-align: center; padding: 15px; font-size: 1.2rem;"></div>
+        </div>
+    </div>
+
+    <script>
+        // ========== MENU MOBILE ==========
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mobileMenuClose = document.getElementById('mobileMenuClose');
+        
+        if (mobileMenuBtn) {
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            });
+        }
+        
+        if (mobileMenuClose) {
+            mobileMenuClose.addEventListener('click', () => {
+                mobileMenu.classList.remove('active');
+                document.body.style.overflow = '';
+            });
+        }
+        
+        // Fermer le menu en cliquant sur un lien
+        document.querySelectorAll('.mobile-menu-content a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('active');
+                document.body.style.overflow = '';
+            });
+        });
+        
+        // ========== GESTION DES IMAGES ==========
+        function checkImages() {
+            console.log('🔍 Vérification des images Monastir...');
+            
+            const images = document.querySelectorAll('img[src*="photo/"]');
+            images.forEach(img => {
+                const testImage = new Image();
+                testImage.onload = function() {
+                    console.log(`✅ Image chargée: ${img.src}`);
+                };
+                testImage.onerror = function() {
+                    console.warn(`⚠️ Image non trouvée: ${img.src}`);
+                    
+                    // Déterminer le type d'image pour choisir un fallback approprié
+                    const altText = img.alt.toLowerCase();
+                    let fallbackUrl;
+                    
+                    if (altText.includes('ribat') || altText.includes('forteresse')) {
+                        fallbackUrl = 'https://images.unsplash.com/photo-1591951425189-6b1d06c9e9f4?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';
+                    } else if (altText.includes('mausolée') || altText.includes('bourguiba')) {
+                        fallbackUrl = 'https://images.unsplash.com/photo-1567593810070-7a5c0925344e?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';
+                    } else if (altText.includes('mosquée') || altText.includes('moderne')) {
+                        fallbackUrl = 'https://images.unsplash.com/photo-1558603666-13e2c4d630ae?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';
+                    } else if (altText.includes('skanès') || altText.includes('station balnéaire')) {
+                        fallbackUrl = 'https://images.unsplash.com/photo-1506929562872-bb421503ef21?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';
+                    } else if (altText.includes('plage') || altText.includes('préservée')) {
+                        fallbackUrl = 'https://images.unsplash.com/photo-1506929562872-bb421503ef21?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';
+                    } else if (altText.includes('port') || altText.includes('plaisance')) {
+                        fallbackUrl = 'https://images.unsplash.com/photo-1589519160732-57fc498494f8?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';
+                    } else if (altText.includes('corniche') || altText.includes('panoramique')) {
+                        fallbackUrl = 'https://images.unsplash.com/photo-1518837695005-2083093ee35b?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';
+                    } else if (altText.includes('ville') || altText.includes('médina')) {
+                        fallbackUrl = 'https://images.unsplash.com/photo-1578575437130-527eed3abbec?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';
+                    } else {
+                        fallbackUrl = 'https://images.unsplash.com/photo-1506929562872-bb421503ef21?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';
+                    }
+                    
+                    img.src = fallbackUrl;
+                };
+                testImage.src = img.src;
+            });
+        }
+        
+        // ========== MODAL PHOTOS ==========
+        function openModal(imageSrc, caption) {
+            const modal = document.getElementById('imageModal');
+            const modalImage = document.getElementById('modalImage');
+            const modalCaption = document.getElementById('modalCaption');
+            
+            // Vérifier si l'image existe
+            const testImage = new Image();
+            testImage.onload = function() {
+                modalImage.src = imageSrc;
+                modalImage.alt = caption;
+                modalCaption.textContent = caption;
+                modal.style.display = 'flex';
+                document.body.style.overflow = 'hidden';
+            };
+            testImage.onerror = function() {
+                // Si l'image n'existe pas, utiliser une image de fallback
+                modalImage.src = 'https://images.unsplash.com/photo-1506929562872-bb421503ef21?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80';
+                modalImage.alt = 'Monastir, Tunisie';
+                modalCaption.textContent = caption || 'Monastir, berceau de Bourguiba';
+                modal.style.display = 'flex';
+                document.body.style.overflow = 'hidden';
+            };
+            testImage.src = imageSrc;
+        }
+        
+        function closeModal() {
+            const modal = document.getElementById('imageModal');
+            modal.style.display = 'none';
+            document.body.style.overflow = '';
+        }
+        
+        // Fermer le modal avec ESC
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeModal();
+        });
+        
+        // Fermer le modal en cliquant à l'extérieur
+        document.getElementById('imageModal').addEventListener('click', (e) => {
+            if (e.target === document.getElementById('imageModal')) {
+                closeModal();
+            }
+        });
+        
+        // ========== SCROLL FUNCTIONS ==========
+        function scrollToContent() {
+            document.querySelector('.region-content').scrollIntoView({ 
+                behavior: 'smooth' 
+            });
+        }
+        
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+        
+        // ========== THÈME SOMBRE/CLAIR ==========
+        const themeToggle = document.createElement('button');
+        themeToggle.className = 'theme-toggle';
+        themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+        themeToggle.style.position = 'fixed';
+        themeToggle.style.bottom = '20px';
+        themeToggle.style.right = '20px';
+        themeToggle.style.zIndex = '1000';
+        themeToggle.style.width = '50px';
+        themeToggle.style.height = '50px';
+        themeToggle.style.borderRadius = '50%';
+        themeToggle.style.background = 'var(--primary-color)';
+        themeToggle.style.border = 'none';
+        themeToggle.style.color = 'white';
+        themeToggle.style.fontSize = '1.2rem';
+        themeToggle.style.cursor = 'pointer';
+        themeToggle.style.boxShadow = 'var(--shadow-md)';
+        themeToggle.style.transition = 'var(--transition-normal)';
+        document.body.appendChild(themeToggle);
+        
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark-theme');
+            const icon = themeToggle.querySelector('i');
+            if (document.body.classList.contains('dark-theme')) {
+                icon.className = 'fas fa-sun';
+                themeToggle.style.background = 'var(--warning-color)';
+            } else {
+                icon.className = 'fas fa-moon';
+                themeToggle.style.background = 'var(--primary-color)';
+            }
+        });
+        
+        // ========== SMOOTH SCROLL ==========
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href === '#') return;
+                
+                const targetElement = document.querySelector(href);
+                if (targetElement) {
+                    e.preventDefault();
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // ========== ANIMATION AU SCROLL ==========
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animated');
+                    if (entry.target.classList.contains('attraction-card')) {
+                        entry.target.style.animationDelay = Math.random() * 0.5 + 's';
+                    }
+                }
+            });
+        }, observerOptions);
+        
+        // Observer les éléments à animer
+        document.querySelectorAll('.stat-card, .attraction-card, .sector-card, .tradition-card, .feature-card').forEach(el => {
+            observer.observe(el);
+        });
+        
+        // ========== INITIALISATION ==========
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('🚀 Page Monastir chargée');
+            checkImages();
+            
+            // Ajouter des délais d'animation différents pour chaque carte
+            document.querySelectorAll('.attraction-card').forEach((card, index) => {
+                card.style.animationDelay = `${index * 0.1}s`;
+            });
+            
+            // Animation spéciale pour le mausolée et le cinéma
+            const mausoleumCards = document.querySelectorAll('.mausoleum-effect');
+            const cinemaCards = document.querySelectorAll('.cinema-effect');
+            
+            mausoleumCards.forEach((card, index) => {
+                card.style.animationDelay = `${index * 1}s`;
+            });
+            
+            cinemaCards.forEach((card, index) => {
+                card.style.animationDelay = `${index * 1.5}s`;
+            });
+        });
+        
+        // ========== CONSOLE LOG UTILE ==========
+        console.log(`
+        🏛️ Monastir - Berceau de Bourguiba
+        📍 Structure des images :
+        - Dossier: photo/ (monastir1.jpg à monastir8.jpg)
+        
+        💡 Conseil :
+        1. Vérifiez que les images sont dans le dossier "photo/"
+        2. Noms: monastir1.jpg, monastir2.jpg, etc.
+        3. Taille optimale: 600x400px pour les cartes, 1200x800px pour le hero
+        
+        🎨 Couleurs dominantes : Bleu (#2980b9) pour la mer et le patrimoine
+        🎬 Éléments spécifiques : Effets cinéma et héritage Bourguiba
+        `);
+    </script>
+</body>
+</html>

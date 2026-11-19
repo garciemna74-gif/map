@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tunisie Interactive - Explorez les 24 gouvernorats</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" type="image/x-icon" href="image/OIP.webp">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation Élégante -->
+    <header class="main-header">
+        <div class="container header-container">
+            <div class="header-logo">
+                <a href="#" class="logo" onclick="showPage('home')">
+                    <div class="logo-icon">
+                        <i class="fas fa-map-marked-alt"></i>
+                    </div>
+                    <div class="logo-text">
+                        <span class="logo-title">Tunisie</span>
+                        <span class="logo-subtitle">Interactive</span>
+                    </div>
+                </a>
+            </div>
+
+            <nav class="header-nav">
+                <ul class="nav-list">
+                    <li class="nav-item">
+                        <a href="#" class="nav-link active" onclick="showPage('home')">
+                            <i class="fas fa-home"></i>
+                            <span>Accueil</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="carte.html" class="nav-link" onclick="showPage('map')">
+                            <i class="fas fa-map"></i>
+                            <span>Carte Interactive</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#video-section" class="nav-link">
+                            <i class="fas fa-play-circle"></i>
+                            <span>Vidéo</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#discover" class="nav-link">
+                            <i class="fas fa-compass"></i>
+                            <span>Découvrir</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="header-actions">
+                <button class="theme-toggle" id="themeToggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button class="mobile-toggle" id="mobileToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation Mobile -->
+    <div class="mobile-nav" id="mobileNav">
+        <div class="mobile-nav-header">
+            <div class="mobile-logo">
+                <i class="fas fa-map-marked-alt"></i>
+                <span>Tunisie Interactive</span>
+            </div>
+            <button class="mobile-close" id="mobileClose">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <nav class="mobile-nav-menu">
+            <a href="#" class="mobile-nav-link active" onclick="showPage('home'); closeMobileNav()">
+                <i class="fas fa-home"></i>
+                <span>Accueil</span>
+            </a>
+            <a href="carte.html" class="mobile-nav-link" onclick="showPage('map'); closeMobileNav()">
+                <i class="fas fa-map"></i>
+                <span>Carte Interactive</span>
+            </a>
+            <a href="#video-section" class="mobile-nav-link" onclick="closeMobileNav()">
+                <i class="fas fa-play-circle"></i>
+                                <span>Vidéo</span>
+            </a>
+            <a href="#discover" class="mobile-nav-link" onclick="closeMobileNav()">
+                <i class="fas fa-compass"></i>
+                <span>Découvrir</span>
+            </a>
+        </nav>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero-section" id="home">
+        <div class="hero-background">
+            <div class="hero-pattern"></div>
+        </div>
+
+        <div class="container hero-container">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    <span class="hero-title-line">Découvrez les 24</span>
+                    <span class="hero-title-line highlight">Gouvernorats</span>
+                    <span class="hero-title-line">Tunisiens</span>
+                </h1>
+                
+                <p class="hero-description">
+                    Un voyage numérique à travers l'histoire, la culture et les paysages magnifiques 
+                    de la Tunisie. Explorez chaque région avec notre carte interactive.
+                </p>
+                
+                <div class="hero-stats">
+                    <div class="hero-stat">
+                        <div class="stat-number" data-count="24">0</div>
+                        <div class="stat-label">Gouvernorats</div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="stat-number" data-count="8">0</div>
+                        <div class="stat-label">Sites UNESCO</div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="stat-number" data-count="12">0</div>
+                        <div class="stat-label">Millions d'habitants</div>
+                    </div>
+                </div>
+                
+                <div class="hero-cta">
+                    <a href="carte.html" class="cta-button primary-cta">
+                        <span>Explorer la Carte</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                    <a href="#discover" class="cta-button secondary-cta">
+                        <i class="fas fa-compass"></i>
+                        <span>Découvrir Plus</span>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="hero-image-container">
+                <div class="hero-image-wrapper">
+                    <img src="image/mosquee-sidi-bou-makhlouf.webp" 
+                         alt="Vue panoramique de la Tunisie" 
+                         class="hero-image">
+                    <div class="image-gradient"></div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="scroll-indicator">
+            <div class="scroll-line"></div>
+            <span>Défiler pour découvrir</span>
+        </div>
+    </section>
+
+    <!-- Section Découvrir -->
+    <section class="discover-section" id="discover">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">Explorez la Diversité</span>
+                <h2 class="section-title">La Tunisie en <span class="text-gradient">Détails</span></h2>
+                <p class="section-description">
+                    Découvrez les différentes facettes de la Tunisie à travers ses régions, 
+                    sa culture et ses traditions uniques.
+                </p>
+            </div>
+            
+            <div class="discover-grid">
+                <div class="discover-card">
+                    <div class="card-icon">
+                        <i class="fas fa-landmark"></i>
+                    </div>
+                    <h3>Histoire Millénaire</h3>
+                    <p>De Carthage aux médinas, plongez dans 3000 ans d'histoire riche et fascinante.</p>
+                    <div class="card-tags">
+                        <span class="tag">Carthage</span>
+                        <span class="tag">Amphithéâtres</span>
+                        <span class="tag">Médinas</span>
+                    </div>
+                </div>
+                
+                <div class="discover-card">
+                    <div class="card-icon">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <h3>Cuisine Authentique</h3>
+                    <p>Dégustez les saveurs uniques de la cuisine tunisienne, un mélange de traditions méditerranéennes.</p>
+                    <div class="card-tags">
+                        <span class="tag">Couscous</span>
+                        <span class="tag">Brik</span>
+                        <span class="tag">Pâtisseries</span>
+                    </div>
+                </div>
+                
+                <div class="discover-card">
+                    <div class="card-icon">
+                        <i class="fas fa-map-marked-alt"></i>
+                    </div>
+                    <h3>Géographie Diversifiée</h3>
+                    <p>Des plages méditerranéennes aux dunes du Sahara, découvrez des paysages époustouflants.</p>
+                    <div class="card-tags">
+                        <span class="tag">Sahara</span>
+                        <span class="tag">Côtes</span>
+                        <span class="tag">Montagnes</span>
+                    </div>
+                </div>
+                
+                <div class="discover-card">
+                    <div class="card-icon">
+                        <i class="fas fa-hands-helping"></i>
+                    </div>
+                    <h3>Hospitalité Légendaire</h3>
+                    <p>Rencontrez un peuple accueillant et chaleureux, fier de partager sa culture et ses traditions.</p>
+                    <div class="card-tags">
+                        <span class="tag">Accueil</span>
+                        <span class="tag">Traditions</span>
+                        <span class="tag">Artisanat</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Carte Interactive -->
+    <section class="map-section">
+        <div class="container">
+            <div class="section-header center">
+                <span class="section-subtitle">Navigation Intuitive</span>
+                <h2 class="section-title">Carte <span class="text-gradient">Interactive</span></h2>
+                <p class="section-description">
+                    Explorez chaque gouvernorat en détail avec notre carte interactive. 
+                    Cliquez pour découvrir les informations, photos et points d'intérêt.
+                </p>
+            </div>
+            
+            <div class="map-preview">
+                <div class="map-container">
+                    <div class="map-image">
+                        <img src="image/napolise.webp" 
+                             alt="Carte des gouvernorats de Tunisie">
+                        <div class="map-overlay"></div>
+                        <div class="map-highlight" style="top: 30%; left: 20%;">
+                        
+                           
+                        </div>
+                        <div class="map-highlight" style="top: 50%; left: 40%;">
+                           
+                           
+                        </div>
+                        <div class="map-highlight" style="top: 70%; left: 60%;">
+                           
+                           
+                        </div>
+                    </div>
+                    
+                    <div class="map-features">
+                        <div class="feature">
+                            <i class="fas fa-search-location"></i>
+                            <div>
+                                <h4>Recherche Rapide</h4>
+                                <p>Trouvez n'importe quel gouvernorat en quelques clics</p>
+                            </div>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-info-circle"></i>
+                            <div>
+                                <h4>Informations Complètes</h4>
+                                <p>Démographie, histoire, attractions touristiques</p>
+                            </div>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-images"></i>
+                            <div>
+                                <h4>Galerie Photos</h4>
+                                <p>Découvrez chaque région en images</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="map-cta">
+                    <a href="carte.html" class="cta-button primary-cta large">
+                        <i class="fas fa-map-marked-alt"></i>
+                        <span>Accéder à la Carte Interactive</span>
+                    </a>
+                    <p class="map-note">
+                        <i class="fas fa-lightbulb"></i>
+                        Compatible avec tous les appareils - Mobile, Tablet & Desktop
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Vidéo -->
+    <section class="video-section" id="video-section">
+        <div class="container">
+            <div class="section-header center">
+                <span class="section-subtitle">Immersion Visuelle</span>
+                <h2 class="section-title">Découvrez en <span class="text-gradient">Vidéo</span></h2>
+                <p class="section-description">
+                    Plongez au cœur de la Tunisie à travers des vidéos captivantes 
+                    qui vous transporteront dans chaque région.
+                </p>
+            </div>
+            
+            <div class="video-container">
+                <div class="video-player">
+                    <div class="video-wrapper">
+                        <div class="video-thumbnail">
+                            <img src="image/agriculture-siliana.webp" 
+                                 alt="Découvrir la Tunisie">
+                            <div class="video-play-button">
+                                <a href="https://youtu.be/MrwJz0uoERk" 
+                                   class="play-btn" 
+                                   target="_blank"
+                                   data-title="Découvrir la Tunisie">
+                                    <i class="fas fa-play"></i>
+                                </a>
+                            </div>
+                            <div class="video-overlay">
+                                <div class="video-info">
+                                    <h3>Découvrir la Tunisie</h3>
+                                    <p>Un voyage à travers les merveilles de la Tunisie</p>
+                                    <div class="video-meta">
+                                        <span><i class="fas fa-clock"></i> 5:30</span>
+                                        <span><i class="fas fa-eye"></i> HD</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="video-content">
+                    <h3>Contenus Vidéo Exclusifs</h3>
+                    <p>Découvrez notre collection de vidéos soigneusement sélectionnées pour vous offrir 
+                    une expérience immersive de la Tunisie.</p>
+                    
+                    <div class="video-list">
+                        <a href="https://youtu.be/8Mj6eT5CZY8" class="video-item" target="_blank">
+                            <div class="video-item-icon">
+                                <i class="fab fa-youtube"></i>
+                            </div>
+                            <div class="video-item-content">
+                                <h4>La Médina de Tunis</h4>
+                                <p>Explorez les trésors de la médina classée UNESCO</p>
+                            </div>
+                            <div class="video-item-action">
+                                <i class="fas fa-external-link-alt"></i>
+                            </div>
+                        </a>
+                        
+                        <a href="https://youtu.be/cmnwM3shNzA?t=43" class="video-item" target="_blank">
+                            <div class="video-item-icon">
+                                <i class="fab fa-youtube"></i>
+                            </div>
+                            <div class="video-item-content">
+                                <h4>Le Sahara Tunisien</h4>
+                                <p>Voyage au cœur des dunes et des oasis du désert</p>
+                            </div>
+                            <div class="video-item-action">
+                                <i class="fas fa-external-link-alt"></i>
+                            </div>
+                        </a>
+                        
+                        <a href="https://youtu.be/wrS3Qwi4Sck" class="video-item" target="_blank">
+                            <div class="video-item-icon">
+                                <i class="fab fa-youtube"></i>
+                            </div>
+                            <div class="video-item-content">
+                                <h4>Cuisine Tunisienne</h4>
+                                <p>Les secrets des plats traditionnels tunisiens</p>
+                            </div>
+                            <div class="video-item-action">
+                                <i class="fas fa-external-link-alt"></i>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Call to Action -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-card">
+                <div class="cta-content">
+                    <h2>Prêt à Explorer la Tunisie ?</h2>
+                    <p>Commencez votre voyage virtuel à travers les 24 gouvernorats dès maintenant. 
+                    Notre carte interactive vous attend avec toutes les informations nécessaires.</p>
+                    
+                    <div class="cta-buttons">
+                        <a href="carte.html" class="cta-button primary-cta">
+                            <i class="fas fa-map-marked-alt"></i>
+                            <span>Explorer la Carte</span>
+                        </a>
+                        <a href="#video-section" class="cta-button outline-cta">
+                            <i class="fas fa-play-circle"></i>
+                            <span>Voir les Vidéos</span>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="cta-image">
+                    <div class="cta-image-wrapper">
+                        <img src="image/carthage.webp" 
+                             alt="Désert Tunisien">
+                        <div class="cta-badge">
+                            <i class="fas fa-compass"></i>
+                            <span>Aventure Commence Ici</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="footer-logo">
+                        <i class="fas fa-map-marked-alt"></i>
+                        <div>
+                            <span class="footer-logo-title">Tunisie</span>
+                            <span class="footer-logo-subtitle">Interactive</span>
+                        </div>
+                    </div>
+                    <p class="footer-description">
+                        Votre guide numérique pour découvrir la richesse culturelle, 
+                        historique et géographique de la Tunisie.
+                    </p>
+                    
+                </div>
+                
+                <div class="footer-col">
+                    <h4 class="footer-title">Navigation</h4>
+                    <ul class="footer-links">
+                        <li><a href="#" onclick="showPage('home')">Accueil</a></li>
+                        <li><a href="carte.html" onclick="showPage('map')">Carte Interactive</a></li>
+                        <li><a href="#video-section">Vidéos</a></li>
+                        <li><a href="#discover">Découvrir</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4 class="footer-title">Contact</h4>
+                    <div class="footer-contact">
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Avenue Habib Bourguiba, Tunis</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <span>emnagarci@tunisie-interactive.tn</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <span>+216 51 799 433</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h4 class="footer-title">Newsletter</h4>
+                    <p class="footer-newsletter-text">
+                        Recevez les dernières actualités et découvertes sur la Tunisie.
+                    </p>
+                    <form class="newsletter-form">
+                        <div class="input-group">
+                            <input type="email" placeholder="Votre adresse email" required>
+                            <button type="submit">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </div>
+                        <p class="form-note">
+                            <i class="fas fa-lock"></i>
+                            Vos données sont sécurisées
+                        </p>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div class="footer-copyright">
+                    <p>&copy; 2024 Tunisie Interactive. Tous droits réservés.</p>
+                </div>
+                <div class="footer-legal">
+                    <a href="#">Politique de confidentialité</a>
+                    <a href="#">Conditions d'utilisation</a>
+                    <a href="#">Mentions légales</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+    <script>
+        // Gestion de la navigation mobile
+        const mobileToggle = document.getElementById('mobileToggle');
+        const mobileNav = document.getElementById('mobileNav');
+        const mobileClose = document.getElementById('mobileClose');
+        
+        function openMobileNav() {
+            mobileNav.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+        
+        function closeMobileNav() {
+            mobileNav.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+        
+        mobileToggle.addEventListener('click', openMobileNav);
+        mobileClose.addEventListener('click', closeMobileNav);
+        
+        // Fermer la navigation mobile en cliquant sur un lien
+        document.querySelectorAll('.mobile-nav-link').forEach(link => {
+            link.addEventListener('click', closeMobileNav);
+        });
+        
+        // Animation des statistiques
+        function animateCounter(element) {
+            const target = parseInt(element.getAttribute('data-count'));
+            const duration = 2000;
+            const step = target / (duration / 16);
+            let current = 0;
+            
+            const timer = setInterval(() => {
+                current += step;
+                if (current >= target) {
+                    element.textContent = target;
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(current);
+                }
+            }, 16);
+        }
+        
+        // Observer pour l'animation des statistiques
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const counters = entry.target.querySelectorAll('.stat-number');
+                    counters.forEach(counter => {
+                        animateCounter(counter);
+                    });
+                }
+            });
+        }, { threshold: 0.5 });
+        
+        observer.observe(document.querySelector('.hero-stats'));
+        
+        // Gestion du thème
+        const themeToggle = document.getElementById('themeToggle');
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark-theme');
+            const icon = themeToggle.querySelector('i');
+            if (document.body.classList.contains('dark-theme')) {
+                icon.className = 'fas fa-sun';
+            } else {
+                icon.className = 'fas fa-moon';
+            }
+        });
+        
+        // Navigation active
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function() {
+                document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+        
+        // Smooth scroll pour les ancres
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sousse - Perle du Sahel | Tunisie Interactive</title>
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="styleregion.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="../image/OIP.webp">
+    
+    <!-- Open Graph Meta Tags pour le partage -->
+    <meta property="og:title" content="Sousse - Perle du Sahel">
+    <meta property="og:description" content="Découvrez le gouvernorat de Sousse, capitale économique et touristique de la Tunisie">
+    <meta property="og:image" content="photo/sousse1.jpg">
+    <meta property="og:type" content="website">
+    
+    <style>
+        /* Styles spécifiques à Sousse */
+        .sousse-hero {
+            background: linear-gradient(rgba(44, 62, 80, 0.85), rgba(52, 152, 219, 0.8)),
+                       url('https://images.unsplash.com/photo-1548013146-72479768bada?ixlib=rb-1.2.1&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        
+        .beach-card .attraction-badge {
+            background: var(--gradient-accent);
+        }
+        
+        .historical-card .attraction-badge {
+            background: var(--gradient-secondary);
+        }
+        
+        .cultural-card .attraction-badge {
+            background: linear-gradient(135deg, #9b59b6, #8e44ad);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="region-header">
+        <div class="container header-container">
+            <a href="../index.html" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-map-marked-alt"></i>
+                </div>
+                <div class="logo-text">
+                    <span class="logo-title">Tunisie</span>
+                    <span class="logo-subtitle">Interactive</span>
+                </div>
+            </a>
+            
+            <nav class="region-nav">
+                <a href="../index.html">
+                    <i class="fas fa-home"></i>
+                    <span>Accueil</span>
+                </a>
+                <a href="../carte.html">
+                    <i class="fas fa-map"></i>
+                    <span>Carte Interactive</span>
+                </a>
+                <a href="sousse.html" class="active">
+                    <i class="fas fa-star"></i>
+                    <span>Sousse</span>
+                </a>
+                <a href="#gallery">
+                    <i class="fas fa-images"></i>
+                    <span>Galerie</span>
+                </a>
+            </nav>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Menu Mobile -->
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-header">
+            <div class="logo">
+                <i class="fas fa-map-marked-alt"></i>
+                <span>Tunisie Interactive</span>
+            </div>
+            <button class="mobile-menu-close" id="mobileMenuClose">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="mobile-menu-content">
+            <a href="../index.html">
+                <i class="fas fa-home"></i>
+                <span>Accueil</span>
+            </a>
+            <a href="../carte.html">
+                <i class="fas fa-map"></i>
+                <span>Carte Interactive</span>
+            </a>
+            <a href="sousse.html" class="active">
+                <i class="fas fa-star"></i>
+                <span>Sousse</span>
+            </a>
+            <a href="#gallery">
+                <i class="fas fa-images"></i>
+                <span>Galerie</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="region-hero sousse-hero">
+        <div class="hero-background-pattern"></div>
+        
+        <div class="hero-content">
+            <h1>Gouvernorat de Sousse</h1>
+            <p class="tagline">La perle du Sahel, capitale économique et touristique de la Tunisie</p>
+            
+            <div class="hero-breadcrumb">
+                <a href="../index.html">
+                    <i class="fas fa-home"></i>
+                    <span>Accueil</span>
+                </a>
+                <i class="fas fa-chevron-right"></i>
+                <a href="../carte.html">
+                    <i class="fas fa-map"></i>
+                    <span>Carte Interactive</span>
+                </a>
+                <i class="fas fa-chevron-right"></i>
+                <span>Sousse</span>
+            </div>
+            
+            <div class="scroll-indicator" onclick="scrollToContent()">
+                <div class="scroll-line"></div>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contenu Principal -->
+    <main class="region-content">
+        <div class="container">
+            <!-- Statistiques -->
+            <div class="section-title">
+                <h2>Sousse en <span class="highlight">Chiffres</span></h2>
+                <p class="subtitle">Découvrez les données clés de la capitale du Sahel tunisien</p>
+            </div>
+            
+            <div class="region-stats">
+                <div class="stat-card">
+                    <i class="fas fa-users stat-icon"></i>
+                    <span class="stat-number">674,971</span>
+                    <span class="stat-label">Habitants (2014)</span>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-ruler-combined stat-icon"></i>
+                    <span class="stat-number">2,669</span>
+                    <span class="stat-label">km² de superficie</span>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-city stat-icon"></i>
+                    <span class="stat-number">16</span>
+                    <span class="stat-label">Municipalités</span>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-umbrella-beach stat-icon"></i>
+                    <span class="stat-number">1ère</span>
+                    <span class="stat-label">Destination touristique</span>
+                </div>
+            </div>
+
+            <!-- Attractions Principales -->
+            <div class="section-title">
+                <h2>Patrimoine & <span class="highlight">Attractions</span></h2>
+                <p class="subtitle">Découvrez les trésors culturels et historiques de Sousse</p>
+            </div>
+            
+            <div class="attractions-grid">
+                <!-- Médina -->
+                <div class="attraction-card historical-card">
+                    <div class="attraction-image">
+                        <img src="photo/sousse1.jpg" alt="Médina de Sousse" loading="lazy">
+                    </div>
+                    <div class="attraction-content">
+                        <h3 class="attraction-title">Médina de Sousse</h3>
+                        <p class="attraction-description">
+                            Médina fortifiée du 9ème siècle classée au patrimoine mondial de l'UNESCO, 
+                            conservant une architecture arabo-musulmane exceptionnelle.
+                        </p>
+                        <div class="attraction-meta">
+                            <span><i class="fas fa-calendar"></i> IXe siècle</span>
+                            <span><i class="fas fa-archway"></i> Aghlabide</span>
+                            <span><i class="fas fa-star"></i> UNESCO</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ribat -->
+                <div class="attraction-card historical-card">
+                    <div class="attraction-image">
+                        <img src="photo/sousse2.jpg" alt="Ribat de Sousse" loading="lazy">
+               
+                    </div>
+                    <div class="attraction-content">
+                        <h3 class="attraction-title">Ribat de Sousse</h3>
+                        <p class="attraction-description">
+                            Monastère-forteresse du 8ème siècle, l'un des plus anciens et mieux conservés 
+                            du monde islamique avec une vue panoramique sur la ville.
+                        </p>
+                        <div class="attraction-meta">
+                            <span><i class="fas fa-fort-awesome"></i> 796 ap. J.-C.</span>
+                            <span><i class="fas fa-binoculars"></i> Vue panoramique</span>
+                            <span><i class="fas fa-history"></i> Monument historique</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Port El Kantaoui -->
+                <div class="attraction-card beach-card">
+                    <div class="attraction-image">
+                        <img src="photo/sousse3.jpg" alt="Port El Kantaoui" loading="lazy">
+                      
+                    </div>
+                    <div class="attraction-content">
+                        <h3 class="attraction-title">Port El Kantaoui</h3>
+                        <p class="attraction-description">
+                            Port de plaisance moderne construit dans le style arabo-andalou avec marina, 
+                            golfs 18 trous, et complexes hôteliers de luxe.
+                        </p>
+                        <div class="attraction-meta">
+                            <span><i class="fas fa-ship"></i> 340 places</span>
+                            <span><i class="fas fa-golf-ball"></i> Golfs</span>
+                            <span><i class="fas fa-hotel"></i> Tourisme</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Catacombes -->
+                <div class="attraction-card historical-card">
+                    <div class="attraction-image">
+                        <img src="photo/sousse4.jpg" alt="Catacombes de Sousse" loading="lazy">
+                    </div>
+                    <div class="attraction-content">
+                        <h3 class="attraction-title">Catacombes Chrétiennes</h3>
+                        <p class="attraction-description">
+                            Réseau souterrain de galeries funéraires du 2ème siècle, 
+                            cimetière antique unique en Afrique du Nord avec plus de 15,000 sépultures.
+                        </p>
+                        <div class="attraction-meta">
+                            <span><i class="fas fa-history"></i> IIe siècle</span>
+                            <span><i class="fas fa-skull"></i> 15k sépultures</span>
+                            <span><i class="fas fa-church"></i> Chrétien</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Galerie Photos -->
+            <div class="section-title" id="gallery">
+                <h2>Galerie <span class="highlight">Photos</span></h2>
+                <p class="subtitle">Explorez Sousse à travers nos plus belles images</p>
+            </div>
+            
+            <div class="photo-gallery">
+                <div class="gallery-grid">
+                    <div class="gallery-item" onclick="openModal('photo/sousse5.jpg', 'Plages de sable fin de Sousse')">
+                        <img src="photo/sousse5.jpg" alt="Plages de Sousse" loading="lazy">
+                        <div class="gallery-overlay">
+                            <span>Plages de sable fin</span>
+                        </div>
+                    </div>
+                    <div class="gallery-item" onclick="openModal('photo/sousse6.jpg', 'Marina moderne de Port El Kantaoui')">
+                        <img src="photo/sousse6.jpg" alt="Marina de Sousse" loading="lazy">
+                        <div class="gallery-overlay">
+                            <span>Marina moderne</span>
+                        </div>
+                    </div>
+                    <div class="gallery-item" onclick="openModal('photo/sousse7.jpg', 'Vie nocturne animée de Sousse')">
+                        <img src="photo/sousse7.jpg" alt="Vie nocturne" loading="lazy">
+                        <div class="gallery-overlay">
+                            <span>Vie nocturne animée</span>
+                        </div>
+                    </div>
+                    <div class="gallery-item" onclick="openModal('photo/sousse8.jpg', 'Marché traditionnel de la Médina')">
+                        <img src="photo/sousse8.jpg" alt="Marché de Sousse" loading="lazy">
+                        <div class="gallery-overlay">
+                            <span>Marché traditionnel</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Économie -->
+            <div class="section-title">
+                <h2>Économie & <span class="highlight">Développement</span></h2>
+                <p class="subtitle">Les moteurs économiques de la région</p>
+            </div>
+            
+            <div class="economy-grid">
+                <div class="sector-card">
+                    <i class="fas fa-umbrella-beach sector-icon"></i>
+                    <h3 class="sector-title">Tourisme Balnéaire</h3>
+                    <p class="sector-description">
+                        Première destination touristique de Tunisie avec plus de 200 hôtels 
+                        et stations balnéaires modernes attirant des millions de visiteurs annuels.
+                    </p>
+                </div>
+                <div class="sector-card">
+                    <i class="fas fa-industry sector-icon"></i>
+                    <h3 class="sector-title">Industrie Textile</h3>
+                    <p class="sector-description">
+                        Pôle industriel majeur avec des zones industrielles spécialisées 
+                        dans le textile et l'habillement pour l'exportation internationale.
+                    </p>
+                </div>
+                <div class="sector-card">
+                    <i class="fas fa-tractor sector-icon"></i>
+                    <h3 class="sector-title">Agriculture</h3>
+                    <p class="sector-description">
+                        Production d'olives, amandes, fruits et légumes. 
+                        Renommée pour son huile d'olive de qualité supérieure.
+                    </p>
+                </div>
+                <div class="sector-card">
+                    <i class="fas fa-ship sector-icon"></i>
+                    <h3 class="sector-title">Port Commercial</h3>
+                    <p class="sector-description">
+                        Port stratégique pour le commerce international et la pêche, 
+                        doté d'infrastructures portuaires modernes et efficaces.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Culture et Traditions -->
+            <div class="section-title">
+                <h2>Culture & <span class="highlight">Traditions</span></h2>
+                <p class="subtitle">L'âme culturelle de Sousse</p>
+            </div>
+            
+            <div class="traditions-grid">
+                <div class="tradition-card">
+                    <div class="tradition-icon">
+                        <i class="fas fa-music"></i>
+                    </div>
+                    <div class="tradition-content">
+                        <h4>Festivals et Événements</h4>
+                        <p>
+                            Festival International de Sousse (théâtre, musique, danse), 
+                            Festival Aoussou en été, et nombreux événements culturels tout au long de l'année.
+                        </p>
+                    </div>
+                </div>
+                <div class="tradition-card">
+                    <div class="tradition-icon">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <div class="tradition-content">
+                        <h4>Cuisine du Sahel</h4>
+                        <p>
+                            Spécialités : Couscous au poisson, Brik à l'œuf, Salade méchouia, 
+                            Pâtisseries orientales (baklawa, kaak warka, etc.).
+                        </p>
+                    </div>
+                </div>
+                <div class="tradition-card">
+                    <div class="tradition-icon">
+                        <i class="fas fa-tshirt"></i>
+                    </div>
+                    <div class="tradition-content">
+                        <h4>Artisanat Local</h4>
+                        <p>
+                            Tapis de laine, poterie traditionnelle, travail du cuir artisanal, 
+                            bijoux en argent, et vêtements brodés à la main.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Caractéristiques Spécifiques -->
+            <div class="section-title">
+                <h2>Spécificités <span class="highlight">Régionales</span></h2>
+                <p class="subtitle">Ce qui rend Sousse unique</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fas fa-sun feature-icon"></i>
+                    <h3 class="feature-title">Climat Méditerranéen</h3>
+                    <p class="feature-description">
+                        300 jours d'ensoleillement par an, hivers doux et étés chauds, 
+                        idéal pour le tourisme balnéaire toute l'année.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-graduation-cap feature-icon"></i>
+                    <h3 class="feature-title">Centre Universitaire</h3>
+                    <p class="feature-description">
+                        Université de Sousse avec plus de 40,000 étudiants dans diverses facultés : 
+                        médecine, sciences, technologie, et sciences économiques.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-heartbeat feature-icon"></i>
+                    <h3 class="feature-title">Pôle Médical</h3>
+                    <p class="feature-description">
+                        Centre hospitalo-universitaire Farhat Hached, l'un des plus grands hôpitaux 
+                        de Tunisie avec des spécialités médicales de pointe.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="region-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="footer-logo">
+                        <i class="fas fa-map-marked-alt"></i>
+                        <div>
+                            <span class="footer-logo-title">Tunisie</span>
+                            <span class="footer-logo-subtitle">Interactive</span>
+                        </div>
+                    </div>
+                    <p class="footer-description">
+                        Votre guide numérique pour découvrir la richesse culturelle, 
+                        historique et géographique de la Tunisie. Explorez chaque région 
+                        avec nos cartes interactives et contenus détaillés.
+                    </p>
+                    <div class="footer-social">
+                        <a href="#" aria-label="Facebook">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" aria-label="Instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" aria-label="Twitter">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" aria-label="YouTube">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Régions du Sahel</h4>
+                    <ul class="footer-links">
+                        <li><a href="monastir.html">Monastir</a></li>
+                        <li><a href="mahdia.html">Mahdia</a></li>
+                        <li><a href="sfax.html">Sfax</a></li>
+                        <li><a href="kairouan.html">Kairouan</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <div class="footer-contact">
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Avenue Habib Bourguiba, Sousse</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <span>emnagarci@tunisie-interactive.tn</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <span>+216 51 799 433</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div class="copyright">
+                    <p>&copy; 2024 Tunisie Interactive. Tous droits réservés.</p>
+                </div>
+                <a href="#" class="back-to-top" onclick="scrollToTop()">
+                    <i class="fas fa-arrow-up"></i>
+                    <span>Retour en haut</span>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal pour les images -->
+    <div class="modal" id="imageModal">
+        <span class="close-modal" onclick="closeModal()">&times;</span>
+        <div class="modal-content">
+            <img id="modalImage" src="" alt="">
+            <div id="modalCaption" style="color: white; text-align: center; padding: 15px; font-size: 1.2rem;"></div>
+        </div>
+    </div>
+
+    <script>
+        // Menu mobile
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mobileMenuClose = document.getElementById('mobileMenuClose');
+        
+        if (mobileMenuBtn) {
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            });
+        }
+        
+        if (mobileMenuClose) {
+            mobileMenuClose.addEventListener('click', () => {
+                mobileMenu.classList.remove('active');
+                document.body.style.overflow = '';
+            });
+        }
+        
+        // Fermer le menu en cliquant sur un lien
+        document.querySelectorAll('.mobile-menu-content a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('active');
+                document.body.style.overflow = '';
+            });
+        });
+        
+        // Fonctions pour le modal
+        function openModal(imageSrc, caption) {
+            const modal = document.getElementById('imageModal');
+            const modalImage = document.getElementById('modalImage');
+            const modalCaption = document.getElementById('modalCaption');
+            
+            modalImage.src = imageSrc;
+            modalImage.alt = caption;
+            modalCaption.textContent = caption;
+            modal.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+        
+        function closeModal() {
+            const modal = document.getElementById('imageModal');
+            modal.style.display = 'none';
+            document.body.style.overflow = '';
+        }
+        
+        // Fermer le modal avec ESC
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeModal();
+        });
+        
+        // Fermer le modal en cliquant à l'extérieur
+        document.getElementById('imageModal').addEventListener('click', (e) => {
+            if (e.target === document.getElementById('imageModal')) {
+                closeModal();
+            }
+        });
+        
+        // Scroll functions
+        function scrollToContent() {
+            document.querySelector('.region-content').scrollIntoView({ 
+                behavior: 'smooth' 
+            });
+        }
+        
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+        
+        // Thème sombre/clair
+        const themeToggle = document.createElement('button');
+        themeToggle.className = 'theme-toggle';
+        themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+        themeToggle.style.position = 'fixed';
+        themeToggle.style.bottom = '20px';
+        themeToggle.style.right = '20px';
+        themeToggle.style.zIndex = '1000';
+        themeToggle.style.width = '50px';
+        themeToggle.style.height = '50px';
+        themeToggle.style.borderRadius = '50%';
+        themeToggle.style.background = 'var(--primary-color)';
+        themeToggle.style.border = 'none';
+        themeToggle.style.color = 'white';
+        themeToggle.style.fontSize = '1.2rem';
+        themeToggle.style.cursor = 'pointer';
+        themeToggle.style.boxShadow = 'var(--shadow-md)';
+        themeToggle.style.transition = 'var(--transition-normal)';
+        document.body.appendChild(themeToggle);
+        
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark-theme');
+            const icon = themeToggle.querySelector('i');
+            if (document.body.classList.contains('dark-theme')) {
+                icon.className = 'fas fa-sun';
+                themeToggle.style.background = 'var(--warning-color)';
+            } else {
+                icon.className = 'fas fa-moon';
+                themeToggle.style.background = 'var(--primary-color)';
+            }
+        });
+        
+        // Smooth scroll pour les ancres
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href === '#') return;
+                
+                const targetElement = document.querySelector(href);
+                if (targetElement) {
+                    e.preventDefault();
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Lazy loading pour les images
+        if ('loading' in HTMLImageElement.prototype) {
+            const images = document.querySelectorAll('img[loading="lazy"]');
+            images.forEach(img => {
+                img.src = img.dataset.src;
+            });
+        }
+        
+        // Animation au défilement
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animated');
+                }
+            });
+        }, observerOptions);
+        
+        // Observer les éléments à animer
+        document.querySelectorAll('.stat-card, .attraction-card, .sector-card, .tradition-card, .feature-card').forEach(el => {
+            observer.observe(el);
+        });
+        
+        console.log('Page Sousse chargée avec succès');
+    </script>
+</body>
+</html>

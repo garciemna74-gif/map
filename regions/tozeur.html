@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tozeur - Perle du Désert | Tunisie Interactive</title>
+    
+    <!-- Styles modernisés -->
+    <link rel="stylesheet" href="styleregion.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="../image/OIP.webp">
+    
+    <!-- Styles spécifiques à Tozeur -->
+    <style>
+        .tozeur-hero {
+            background: 
+                linear-gradient(rgba(44, 62, 80, 0.85), rgba(52, 152, 219, 0.8)),
+                url('https://images.unsplash.com/photo-1509316785289-025f5b846b35?ixlib=rb-1.2.1&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        
+        .oasis-badge {
+            background: linear-gradient(135deg, #27ae60, #2ecc71);
+        }
+        
+        .architecture-badge {
+            background: linear-gradient(135deg, #d35400, #e67e22);
+        }
+        
+        .desert-badge {
+            background: linear-gradient(135deg, #f39c12, #f1c40f);
+        }
+        
+        .culture-badge {
+            background: linear-gradient(135deg, #8e44ad, #9b59b6);
+        }
+        
+        .date-badge {
+            background: linear-gradient(135deg, #c0392b, #e74c3c);
+        }
+        
+        /* Animation pour le désert */
+        @keyframes desertWind {
+            0%, 100% { transform: translateX(0); }
+            50% { transform: translateX(5px); }
+        }
+        
+        .desert-animation {
+            animation: desertWind 10s ease-in-out infinite;
+        }
+        
+        /* Style spécial pour les cartes oasis */
+        .oasis-card {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .oasis-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, rgba(39, 174, 96, 0.1), rgba(46, 204, 113, 0.1));
+            z-index: 1;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Modernisé -->
+    <header class="region-header">
+        <div class="container header-container">
+            <a href="../index.html" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-map-marked-alt"></i>
+                </div>
+                <div class="logo-text">
+                    <span class="logo-title">Tunisie</span>
+                    <span class="logo-subtitle">Interactive</span>
+                </div>
+            </a>
+            
+            <nav class="region-nav">
+                <a href="../index.html">
+                    <i class="fas fa-home"></i>
+                    <span>Accueil</span>
+                </a>
+                <a href="../carte.html">
+                    <i class="fas fa-map"></i>
+                    <span>Carte Interactive</span>
+                </a>
+                <a href="tozeur.html" class="active">
+                    <i class="fas fa-star"></i>
+                    <span>Tozeur</span>
+                </a>
+                <a href="#gallery">
+                    <i class="fas fa-images"></i>
+                    <span>Galerie</span>
+                </a>
+            </nav>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Menu Mobile -->
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-header">
+            <div class="logo">
+                <i class="fas fa-map-marked-alt"></i>
+                <span>Tunisie Interactive</span>
+            </div>
+            <button class="mobile-menu-close" id="mobileMenuClose">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="mobile-menu-content">
+            <a href="../index.html">
+                <i class="fas fa-home"></i>
+                <span>Accueil</span>
+            </a>
+            <a href="../carte.html">
+                <i class="fas fa-map"></i>
+                <span>Carte Interactive</span>
+            </a>
+            <a href="tozeur.html" class="active">
+                <i class="fas fa-star"></i>
+                <span>Tozeur</span>
+            </a>
+            <a href="#gallery">
+                <i class="fas fa-images"></i>
+                <span>Galerie</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Hero Section avec effet parallaxe -->
+    <section class="region-hero tozeur-hero desert-animation">
+        <div class="hero-background-pattern"></div>
+        
+        <div class="hero-content">
+            <h1>Gouvernorat de Tozeur</h1>
+            <p class="tagline">La perle du désert, capitale des oasis et de l'architecture en briques de terre</p>
+            
+            <div class="hero-breadcrumb">
+                <a href="../index.html">
+                    <i class="fas fa-home"></i>
+                    <span>Accueil</span>
+                </a>
+                <i class="fas fa-chevron-right"></i>
+                <a href="../carte.html">
+                    <i class="fas fa-map"></i>
+                    <span>Carte Interactive</span>
+                </a>
+                <i class="fas fa-chevron-right"></i>
+                <span>Tozeur</span>
+            </div>
+            
+            <div class="scroll-indicator" onclick="scrollToContent()">
+                <div class="scroll-line"></div>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contenu Principal -->
+    <main class="region-content">
+        <div class="container">
+            <!-- Statistiques -->
+            <div class="section-title">
+                <h2>Tozeur en <span class="highlight">Chiffres</span></h2>
+                <p class="subtitle">Les données clés de la capitale des oasis tunisiennes</p>
+            </div>
+            
+            <div class="region-stats">
+                <div class="stat-card">
+                    <i class="fas fa-users stat-icon"></i>
+                    <span class="stat-number">107,912</span>
+                    <span class="stat-label">Habitants (2014)</span>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-ruler-combined stat-icon"></i>
+                    <span class="stat-number">4,719</span>
+                    <span class="stat-label">km² de superficie</span>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-city stat-icon"></i>
+                    <span class="stat-number">5</span>
+                    <span class="stat-label">Municipalités</span>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-tree stat-icon"></i>
+                    <span class="stat-number">400K</span>
+                    <span class="stat-label">Palmiers dattiers</span>
+                </div>
+            </div>
+
+            <!-- Sites et Patrimoine -->
+            <div class="section-title">
+                <h2>Sites & <span class="highlight">Patrimoine</span></h2>
+                <p class="subtitle">Les trésors de l'architecture désertique et des oasis millénaires</p>
+            </div>
+            
+            <div class="attractions-grid">
+                <!-- Médina de Tozeur -->
+                <div class="attraction-card oasis-card">
+                    <div class="attraction-image">
+                        <img src="../image/madinatouzer.webp" 
+                             alt="Médina de Tozeur"
+                             onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1509316785289-025f5b846b35?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';">
+                        <div class="attraction-badge architecture-badge">Architecture Unique</div>
+                    </div>
+                    <div class="attraction-content">
+                        <h3 class="attraction-title">Médina de Tozeur</h3>
+                        <p class="attraction-description">
+                            Vieille ville célèbre pour son architecture en briques de terre aux motifs géométriques 
+                            uniques (briques pointées). Labyrinthe de ruelles couvertes et de passages voûtés 
+                            datant du 14ème siècle.
+                        </p>
+                        <div class="attraction-meta">
+                            <span><i class="fas fa-calendar"></i> XIVe siècle</span>
+                            <span><i class="fas fa-bricks"></i> Briques pointées</span>
+                            <span><i class="fas fa-route"></i> Ruelles labyrinthiques</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Oasis de Tozeur -->
+                <div class="attraction-card oasis-card">
+                    <div class="attraction-image">
+                        <img src="../image/oasisttt.webp" 
+                             alt="Oasis de Tozeur"
+                             onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1518837695005-2083093ee35b?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';">
+                        <div class="attraction-badge oasis-badge">Oasis Millénaire</div>
+                    </div>
+                    <div class="attraction-content">
+                        <h3 class="attraction-title">Oasis de Tozeur</h3>
+                        <p class="attraction-description">
+                            Une des plus belles oasis du monde avec plus de 400,000 palmiers. 
+                            Système d'irrigation traditionnel (séguias) datant du 13ème siècle. 
+                            Réserve de biosphère UNESCO classée.
+                        </p>
+                        <div class="attraction-meta">
+                            <span><i class="fas fa-tree"></i> 400K palmiers</span>
+                            <span><i class="fas fa-unesco"></i> UNESCO</span>
+                            <span><i class="fas fa-water"></i> Séguias</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chott el-Jérid -->
+                <div class="attraction-card">
+                    <div class="attraction-image">
+                        <img src="../image/chttt.webp" 
+                             alt="Chott el-Jérid"
+                             onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';">
+                        <div class="attraction-badge desert-badge">Lac Salé</div>
+                    </div>
+                    <div class="attraction-content">
+                        <h3 class="attraction-title">Chott el-Jérid</h3>
+                        <p class="attraction-description">
+                            Plus grand lac salé du Sahara tunisien (5,000 km²). Paysage lunaire 
+                            offrant des mirages spectaculaires. Traversée légendaire par la route 
+                            qui semble flotter sur l'eau.
+                        </p>
+                        <div class="attraction-meta">
+                            <span><i class="fas fa-ruler-horizontal"></i> 5,000 km²</span>
+                            <span><i class="fas fa-water"></i> Lac salé</span>
+                            <span><i class="fas fa-road"></i> Route mythique</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Musée Dar Cheraït -->
+                <div class="attraction-card">
+                    <div class="attraction-image">
+                        <img src="../image/musee-dar-cherait.webp" 
+                             alt="Musée Dar Cheraït"
+                             onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1506929562872-bb421503ef21?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';">
+                        <div class="attraction-badge culture-badge">Musée Ethnographique</div>
+                    </div>
+                    <div class="attraction-content">
+                        <h3 class="attraction-title">Musée Dar Cheraït</h3>
+                        <p class="attraction-description">
+                            Musée privé reconstituant la vie traditionnelle dans le sud tunisien. 
+                            Collections exceptionnelles d'objets traditionnels, de costumes, 
+                            d'architecture et d'artisanat du désert.
+                        </p>
+                        <div class="attraction-meta">
+                            <span><i class="fas fa-landmark"></i> Musée privé</span>
+                            <span><i class="fas fa-history"></i> Culture traditionnelle</span>
+                            <span><i class="fas fa-box-open"></i> Collection unique</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Galerie Photos -->
+            <div class="section-title" id="gallery">
+                <h2>Galerie <span class="highlight">Saharienne</span></h2>
+                <p class="subtitle">Les paysages époustouflants du désert tunisien</p>
+            </div>
+            
+            <div class="photo-gallery">
+                <div class="gallery-grid">
+                    <div class="gallery-item" onclick="openModal('https://images.unsplash.com/photo-1509316785289-025f5b846b35?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80', 'Architecture en briques pointées de Tozeur')">
+                        <img src="../image/tttt1.webp" 
+                             alt="Architecture en briques" 
+                             loading="lazy">
+                        <div class="gallery-overlay">
+                            <span>Architecture en briques</span>
+                        </div>
+                    </div>
+                    <div class="gallery-item" onclick="openModal('https://images.unsplash.com/photo-1518837695005-2083093ee35b?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80', 'Palmeraie luxuriante de Tozeur')">
+                        <img src="../image/ttt2.webp" 
+                             alt="Palmeraie" 
+                             loading="lazy">
+                        <div class="gallery-overlay">
+                            <span>Palmeraie luxuriante</span>
+                        </div>
+                    </div>
+                    <div class="gallery-item" onclick="openModal('https://images.unsplash.com/photo-1506929562872-bb421503ef21?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80', 'Marché aux dattes traditionnel')">
+                        <img src="../image/ttt3.jpg" 
+                             alt="Marché aux dattes" 
+                             loading="lazy">
+                        <div class="gallery-overlay">
+                            <span>Marché aux dattes</span>
+                        </div>
+                    </div>
+                    <div class="gallery-item" onclick="openModal('https://images.unsplash.com/photo-1518837695005-2083093ee35b?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80', 'Festival International du Sahara')">
+                        <img src="../image/ttt4.webp" 
+                             alt="Festival du Sahara" 
+                             loading="lazy">
+                        <div class="gallery-overlay">
+                            <span>Festival du Sahara</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Économie et Développement -->
+            <div class="section-title">
+                <h2>Économie <span class="highlight">Oasienne</span></h2>
+                <p class="subtitle">Les piliers du développement dans le désert</p>
+            </div>
+            
+            <div class="economy-grid">
+                <div class="sector-card">
+                    <i class="fas fa-tree sector-icon"></i>
+                    <h3 class="sector-title">Phœniciculture</h3>
+                    <p class="sector-description">
+                        Production de dattes Deglet Nour de qualité supérieure. Techniques de pollinisation 
+                        traditionnelles et modernes. Exportation internationale renommée.
+                    </p>
+                </div>
+                <div class="sector-card">
+                    <i class="fas fa-hotel sector-icon"></i>
+                    <h3 class="sector-title">Tourisme Saharien</h3>
+                    <p class="sector-description">
+                        Tourisme culturel, écotourisme, tourisme de santé (thalasso), tourisme d'aventure 
+                        (4x4, méharées) et tourisme de congrès international.
+                    </p>
+                </div>
+                <div class="sector-card">
+                    <i class="fas fa-industry sector-icon"></i>
+                    <h3 class="sector-title">Industrie Touristique</h3>
+                    <p class="sector-description">
+                        Hôtels de luxe, complexes touristiques, spas, centres de congrès et infrastructures 
+                        d'accueil de qualité internationale.
+                    </p>
+                </div>
+                <div class="sector-card">
+                    <i class="fas fa-hands sector-icon"></i>
+                    <h3 class="sector-title">Artisanat d'Art</h3>
+                    <p class="sector-description">
+                        Tapis berbères, poterie désertique, sculpture sur plâtre, bijoux en argent, 
+                        articles en cuir et produits dérivés du palmier.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Culture et Traditions -->
+            <div class="section-title">
+                <h2>Culture <span class="highlight">Saharienne</span></h2>
+                <p class="subtitle">Héritage millénaire des peuples du désert</p>
+            </div>
+            
+            <div class="traditions-grid">
+                <div class="tradition-card">
+                    <div class="tradition-icon">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <div class="tradition-content">
+                        <h4>Cuisine Oasienne</h4>
+                        <p>
+                            Plats typiques : Couscous aux dattes et à la viande séchée (kaddid), 
+                            Méchoui traditionnel, Pain tabouna, Salade oasienne, Pâtisseries aux dattes.
+                        </p>
+                    </div>
+                </div>
+                <div class="tradition-card">
+                    <div class="tradition-icon">
+                        <i class="fas fa-music"></i>
+                    </div>
+                    <div class="tradition-content">
+                        <h4>Festivals et Événements</h4>
+                        <p>
+                            Festival International des Oasis de Tozeur, Festival du Désert, 
+                            Festival des Dattes, Festival de Musique du Sahara, célébrations traditionnelles.
+                        </p>
+                    </div>
+                </div>
+                <div class="tradition-card">
+                    <div class="tradition-icon">
+                        <i class="fas fa-tshirt"></i>
+                    </div>
+                    <div class="tradition-content">
+                        <h4>Artisanat Traditionnel</h4>
+                        <p>
+                            Architecture en briques pointées, tissage de tapis (mergoum), poterie oasienne, 
+                            bijoux berbères, travail du cuir et du bois de palmier.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Nature et Environnement -->
+            <div class="section-title">
+                <h2>Nature <span class="highlight">Désertique</span></h2>
+                <p class="subtitle">Les merveilles de l'écosystème saharien</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fas fa-tree feature-icon"></i>
+                    <h3 class="feature-title">Oasis et Palmeraies</h3>
+                    <p class="feature-description">
+                        Écosystèmes uniques classés Réserve de Biosphère UNESCO. Systèmes d'irrigation 
+                        ancestraux (séguias) et biodiversité préservée d'importance mondiale.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-water feature-icon"></i>
+                    <h3 class="feature-title">Chott el-Jérid</h3>
+                    <p class="feature-description">
+                        Plus grand lac salé d'Afrique du Nord (5,000 km²). Paysages surréalistes, 
+                        observation des mirages et faune unique adaptée à la salinité extrême.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-mountain feature-icon"></i>
+                    <h3 class="feature-title">Désert et Dunes</h3>
+                    <p class="feature-description">
+                        Grand Erg Oriental, dunes de sable doré, montagnes désertiques et paysages 
+                        variés du Sahara tunisien offrant des expériences uniques.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Architecture Unique -->
+            <div class="section-title">
+                <h2>Architecture <span class="highlight">Unique</span></h2>
+                <p class="subtitle">L'art des briques pointées, signature de Tozeur</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fas fa-bricks feature-icon"></i>
+                    <h3 class="feature-title">Briques Pointées</h3>
+                    <p class="feature-description">
+                        Technique architecturale unique au monde utilisant des briques de terre 
+                        disposées en motifs géométriques complexes, créant des jeux d'ombre et de lumière.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-home feature-icon"></i>
+                    <h3 class="feature-title">Habitat Traditionnel</h3>
+                    <p class="feature-description">
+                        Maisons en briques de terre aux murs épais pour l'isolation thermique, 
+                        cours intérieures, et toits-terrasses adaptés au climat désertique.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-fan feature-icon"></i>
+                    <h3 class="feature-title">Ventilation Naturelle</h3>
+                    <p class="feature-description">
+                        Systèmes ingénieux de ventilation naturelle, passages voûtés, et 
+                        orientation optimale des bâtiments pour rafraîchir naturellement les intérieurs.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Production de Dattes -->
+            <div class="section-title">
+                <h2>Or <span class="highlight">Brun</span> du Désert</h2>
+                <p class="subtitle">La renommée mondiale des dattes Deglet Nour</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fas fa-seedling feature-icon"></i>
+                    <h3 class="feature-title">Culture Biologique</h3>
+                    <p class="feature-description">
+                        Techniques de culture traditionnelles préservées, pollinisation manuelle, 
+                        irrigation par séguias, et récolte respectueuse de l'environnement.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-award feature-icon"></i>
+                    <h3 class="feature-title">Qualité Supérieure</h3>
+                    <p class="feature-description">
+                        Dattes Deglet Nour renommées pour leur goût unique, leur texture fondante 
+                        et leur qualité nutritionnelle exceptionnelle, exportées dans le monde entier.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-shopping-basket feature-icon"></i>
+                    <h3 class="feature-title">Transformation et Commerce</h3>
+                    <p class="feature-description">
+                        Unités de transformation modernes, conditionnement sous vide, création de 
+                        produits dérivés (pâtes, confitures) et circuits de commerce équitable.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer Modernisé -->
+    <footer class="region-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="footer-logo">
+                        <i class="fas fa-map-marked-alt"></i>
+                        <div>
+                            <span class="footer-logo-title">Tunisie</span>
+                            <span class="footer-logo-subtitle">Interactive</span>
+                        </div>
+                    </div>
+                    <p class="footer-description">
+                        Explorez la richesse culturelle, historique et géographique de la Tunisie. 
+                        Découvrez chaque région avec nos guides détaillés et cartes interactives.
+                    </p>
+                    <div class="footer-social">
+                        <a href="#" aria-label="Facebook">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" aria-label="Instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" aria-label="Twitter">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" aria-label="YouTube">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Régions Sahariennes</h4>
+                    <ul class="footer-links">
+                        <li><a href="kebili.html">Kébili</a></li>
+                        <li><a href="tataouine.html">Tataouine</a></li>
+                        <li><a href="gabes.html">Gabès</a></li>
+                        <li><a href="mednine.html">Médenine</a></li>
+                        <li><a href="gafsa.html">Gafsa</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <div class="footer-contact">
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Tozeur, Tunisie</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <span>emnagarci@tunisie-interactive.tn</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <span>+216 51 799 433</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div class="copyright">
+                    <p>&copy; 2024 Tunisie Interactive. Tous droits réservés.</p>
+                </div>
+                <a href="#" class="back-to-top" onclick="scrollToTop()">
+                    <i class="fas fa-arrow-up"></i>
+                    <span>Retour en haut</span>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal pour les images -->
+    <div class="modal" id="imageModal">
+        <span class="close-modal" onclick="closeModal()">&times;</span>
+        <div class="modal-content">
+            <img id="modalImage" src="" alt="">
+            <div id="modalCaption" style="color: white; text-align: center; padding: 15px; font-size: 1.2rem;"></div>
+        </div>
+    </div>
+
+    <script>
+        // ========== MENU MOBILE ==========
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mobileMenuClose = document.getElementById('mobileMenuClose');
+        
+        if (mobileMenuBtn) {
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            });
+        }
+        
+        if (mobileMenuClose) {
+            mobileMenuClose.addEventListener('click', () => {
+                mobileMenu.classList.remove('active');
+                document.body.style.overflow = '';
+            });
+        }
+        
+        // Fermer le menu en cliquant sur un lien
+        document.querySelectorAll('.mobile-menu-content a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('active');
+                document.body.style.overflow = '';
+            });
+        });
+        
+        // ========== GESTION DES IMAGES ==========
+        function checkTozeurImages() {
+            console.log('🔍 Vérification des images Tozeur...');
+            
+            const images = document.querySelectorAll('img[src*="../images/"]');
+            images.forEach(img => {
+                const testImage = new Image();
+                testImage.onload = function() {
+                    console.log(`✅ Image chargée: ${img.src}`);
+                };
+                testImage.onerror = function() {
+                    console.warn(`⚠️ Image non trouvée: ${img.src}`);
+                    
+                    // Déterminer le type d'image pour choisir un fallback approprié
+                    const altText = img.alt.toLowerCase();
+                    let fallbackUrl;
+                    
+                    if (altText.includes('médina') || altText.includes('architecture') || altText.includes('brique')) {
+                        fallbackUrl = 'https://images.unsplash.com/photo-1509316785289-025f5b846b35?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';
+                    } else if (altText.includes('oasis') || altText.includes('palmeraie') || altText.includes('palmier')) {
+                        fallbackUrl = 'https://images.unsplash.com/photo-1518837695005-2083093ee35b?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';
+                    } else if (altText.includes('chott') || altText.includes('désert') || altText.includes('sable')) {
+                        fallbackUrl = 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';
+                    } else if (altText.includes('musée') || altText.includes('culture') || altText.includes('tradition')) {
+                        fallbackUrl = 'https://images.unsplash.com/photo-1506929562872-bb421503ef21?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';
+                    } else {
+                        fallbackUrl = 'https://images.unsplash.com/photo-1518837695005-2083093ee35b?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';
+                    }
+                    
+                    img.src = fallbackUrl;
+                };
+                testImage.src = img.src;
+            });
+        }
+        
+        // ========== MODAL PHOTOS ==========
+        function openModal(imageSrc, caption) {
+            const modal = document.getElementById('imageModal');
+            const modalImage = document.getElementById('modalImage');
+            const modalCaption = document.getElementById('modalCaption');
+            
+            // Vérifier si l'image existe
+            const testImage = new Image();
+            testImage.onload = function() {
+                modalImage.src = imageSrc;
+                modalImage.alt = caption;
+                modalCaption.textContent = caption;
+                modal.style.display = 'flex';
+                document.body.style.overflow = 'hidden';
+            };
+            testImage.onerror = function() {
+                // Si l'image n'existe pas, utiliser une image de fallback
+                modalImage.src = 'https://images.unsplash.com/photo-1509316785289-025f5b846b35?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80';
+                modalImage.alt = 'Paysage désertique de Tozeur';
+                modalCaption.textContent = 'Désert et oasis de Tozeur';
+                modal.style.display = 'flex';
+                document.body.style.overflow = 'hidden';
+            };
+            testImage.src = imageSrc;
+        }
+        
+        function closeModal() {
+            const modal = document.getElementById('imageModal');
+            modal.style.display = 'none';
+            document.body.style.overflow = '';
+        }
+        
+        // Fermer le modal avec ESC
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeModal();
+        });
+        
+        // Fermer le modal en cliquant à l'extérieur
+        document.getElementById('imageModal').addEventListener('click', (e) => {
+            if (e.target === document.getElementById('imageModal')) {
+                closeModal();
+            }
+        });
+        
+        // ========== SCROLL FUNCTIONS ==========
+        function scrollToContent() {
+            document.querySelector('.region-content').scrollIntoView({ 
+                behavior: 'smooth' 
+            });
+        }
+        
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+        
+        // ========== THÈME SOMBRE/CLAIR ==========
+        const themeToggle = document.createElement('button');
+        themeToggle.className = 'theme-toggle';
+        themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+        themeToggle.style.position = 'fixed';
+        themeToggle.style.bottom = '20px';
+        themeToggle.style.right = '20px';
+        themeToggle.style.zIndex = '1000';
+        themeToggle.style.width = '50px';
+        themeToggle.style.height = '50px';
+        themeToggle.style.borderRadius = '50%';
+        themeToggle.style.background = 'var(--primary-color)';
+        themeToggle.style.border = 'none';
+        themeToggle.style.color = 'white';
+        themeToggle.style.fontSize = '1.2rem';
+        themeToggle.style.cursor = 'pointer';
+        themeToggle.style.boxShadow = 'var(--shadow-md)';
+        themeToggle.style.transition = 'var(--transition-normal)';
+        document.body.appendChild(themeToggle);
+        
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark-theme');
+            const icon = themeToggle.querySelector('i');
+            if (document.body.classList.contains('dark-theme')) {
+                icon.className = 'fas fa-sun';
+                themeToggle.style.background = 'var(--warning-color)';
+            } else {
+                icon.className = 'fas fa-moon';
+                themeToggle.style.background = 'var(--primary-color)';
+            }
+        });
+        
+        // ========== SMOOTH SCROLL ==========
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href === '#') return;
+                
+                const targetElement = document.querySelector(href);
+                if (targetElement) {
+                    e.preventDefault();
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // ========== LAZY LOADING ==========
+        if ('loading' in HTMLImageElement.prototype) {
+            const images = document.querySelectorAll('img[loading="lazy"]');
+            images.forEach(img => {
+                img.src = img.dataset.src;
+            });
+        }
+        
+        // ========== ANIMATION AU SCROLL ==========
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animated');
+                    if (entry.target.classList.contains('attraction-card')) {
+                        entry.target.style.animationDelay = Math.random() * 0.5 + 's';
+                    }
+                }
+            });
+        }, observerOptions);
+        
+        // Observer les éléments à animer
+        document.querySelectorAll('.stat-card, .attraction-card, .sector-card, .tradition-card, .feature-card').forEach(el => {
+            observer.observe(el);
+        });
+        
+        // ========== INITIALISATION ==========
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('🚀 Page Tozeur chargée');
+            checkTozeurImages();
+            
+            // Ajouter des délais d'animation différents pour chaque carte
+            document.querySelectorAll('.attraction-card').forEach((card, index) => {
+                card.style.animationDelay = `${index * 0.1}s`;
+            });
+            
+            // Animation spéciale pour les cartes oasis
+            document.querySelectorAll('.oasis-card').forEach(card => {
+                card.style.animationDelay = '0.3s';
+            });
+        });
+        
+        // ========== CONSOLE LOG UTILE ==========
+        console.log(`
+        🌵 Tozeur - Perle du Désert
+        📍 Vérifiez la structure des dossiers :
+        - Fichier courant: ${window.location.pathname}
+        - Dossier images: ../images/
+        
+        💡 Conseils pour Tozeur :
+        1. Créez un dossier "images/tozeur/" pour vos photos
+        2. Images recommandées :
+           - tozeur-medina.jpg (architecture en briques)
+           - tozeur-oasis.jpg (palmeraie)
+           - chott-el-jerid.jpg (lac salé)
+           - dar-cherait.jpg (musée)
+           - tozeur-dattes.jpg (production de dattes)
+        3. Utilisez des images Unsplash comme fallback pour le désert
+        `);
+        
+    </script>
+</body>
+</html>

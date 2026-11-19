@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gafsa - Capitale du Phosphate | Tunisie Interactive</title>
+    
+    <!-- Styles modernisés -->
+    <link rel="stylesheet" href="styleregion.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Styles spécifiques Gafsa -->
+    <style>
+        .gafsa-hero {
+            background: 
+                linear-gradient(rgba(230, 126, 34, 0.85), rgba(211, 84, 0, 0.8)),
+                url('photo/gafsa1.jpg') no-repeat center center;
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        
+        .roman-badge {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+        }
+        
+        .oasis-badge {
+            background: linear-gradient(135deg, #27ae60, #2ecc71);
+        }
+        
+        .mine-badge {
+            background: linear-gradient(135deg, #95a5a6, #7f8c8d);
+        }
+        
+        .desert-badge {
+            background: linear-gradient(135deg, #f39c12, #e67e22);
+        }
+        
+        .thermal-badge {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+        }
+        
+        /* Animation pour le désert */
+        @keyframes desertWind {
+            0%, 100% { transform: translateX(0) scale(1); }
+            25% { transform: translateX(-3px) scale(1.01); }
+            75% { transform: translateX(3px) scale(0.99); }
+        }
+        
+        .desert-animation {
+            animation: desertWind 12s ease-in-out infinite;
+        }
+        
+        /* Effet pour les mines */
+        .mine-effect {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .mine-effect::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(149, 165, 166, 0.1), transparent);
+            animation: mineGlow 12s linear infinite;
+        }
+        
+        @keyframes mineGlow {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+        
+        /* Effet pour les oasis */
+        .oasis-effect {
+            position: relative;
+        }
+        
+        .oasis-effect::after {
+            content: '🌴';
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            font-size: 1.8rem;
+            opacity: 0.3;
+            animation: palmSway 5s ease-in-out infinite;
+        }
+        
+        @keyframes palmSway {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(5deg); }
+            75% { transform: rotate(-5deg); }
+        }
+        
+        /* Effet pour l'eau thermale */
+        .thermal-effect {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .thermal-effect::before {
+            content: '💧';
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            font-size: 1.5rem;
+            opacity: 0.3;
+            animation: bubbleRise 4s ease-in-out infinite;
+        }
+        
+        @keyframes bubbleRise {
+            0% { transform: translateY(0) scale(1); opacity: 0.3; }
+            50% { transform: translateY(-10px) scale(1.2); opacity: 0.6; }
+            100% { transform: translateY(-20px) scale(1); opacity: 0; }
+        }
+        
+        /* Effet pour le désert */
+        .sand-effect {
+            position: relative;
+        }
+        
+        .sand-effect::after {
+            content: '🏜️';
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-size: 1.5rem;
+            opacity: 0.3;
+            animation: sandDrift 8s ease-in-out infinite;
+        }
+        
+        @keyframes sandDrift {
+            0%, 100% { transform: translateX(0); }
+            50% { transform: translateX(5px); }
+        }
+        
+        /* Effet pour les dattes */
+        .date-effect {
+            position: relative;
+        }
+        
+        .date-effect::before {
+            content: '🌴';
+            position: absolute;
+            bottom: 10px;
+            left: 10px;
+            font-size: 1.2rem;
+            opacity: 0.3;
+            animation: dateGrow 6s ease-in-out infinite;
+        }
+        
+        @keyframes dateGrow {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        /* Couleurs spécifiques pour Gafsa */
+        .highlight {
+            color: #e67e22;
+        }
+        
+        .stat-card {
+            border-top: 4px solid #e67e22;
+        }
+        
+        .attraction-card:hover {
+            box-shadow: 0 10px 30px rgba(230, 126, 34, 0.2);
+        }
+        
+        /* Effet pour le phosphate */
+        .phosphate-effect {
+            position: relative;
+        }
+        
+        .phosphate-effect::after {
+            content: '💎';
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-size: 1.5rem;
+            opacity: 0.3;
+            animation: phosphateGlitter 3s ease-in-out infinite;
+        }
+        
+        @keyframes phosphateGlitter {
+            0%, 100% { transform: scale(1); opacity: 0.3; }
+            50% { transform: scale(1.2); opacity: 0.7; }
+        }
+        
+        /* Effet pour les montagnes */
+        .mountain-effect {
+            position: relative;
+        }
+        
+        .mountain-effect::before {
+            content: '⛰️';
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            font-size: 2rem;
+            opacity: 0.2;
+            animation: mountainPeak 10s ease-in-out infinite;
+        }
+        
+        @keyframes mountainPeak {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Modernisé -->
+    <header class="region-header">
+        <div class="container header-container">
+            <a href="../index.html" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-map-marked-alt"></i>
+                </div>
+                <div class="logo-text">
+                    <span class="logo-title">Tunisie</span>
+                    <span class="logo-subtitle">Interactive</span>
+                </div>
+            </a>
+            
+            <nav class="region-nav">
+                <a href="../index.html">
+                    <i class="fas fa-home"></i>
+                    <span>Accueil</span>
+                </a>
+                <a href="../carte.html">
+                    <i class="fas fa-map"></i>
+                    <span>Carte Interactive</span>
+                </a>
+                <a href="gafsa.html" class="active">
+                    <i class="fas fa-mountain"></i>
+                    <span>Gafsa</span>
+                </a>
+                <a href="#gallery">
+                    <i class="fas fa-images"></i>
+                    <span>Galerie</span>
+                </a>
+            </nav>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Menu Mobile -->
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-header">
+            <div class="logo">
+                <i class="fas fa-map-marked-alt"></i>
+                <span>Tunisie Interactive</span>
+            </div>
+            <button class="mobile-menu-close" id="mobileMenuClose">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="mobile-menu-content">
+            <a href="../index.html">
+                <i class="fas fa-home"></i>
+                <span>Accueil</span>
+            </a>
+            <a href="../carte.html">
+                <i class="fas fa-map"></i>
+                <span>Carte Interactive</span>
+            </a>
+            <a href="gafsa.html" class="active">
+                <i class="fas fa-mountain"></i>
+                <span>Gafsa</span>
+            </a>
+            <a href="#gallery">
+                <i class="fas fa-images"></i>
+                <span>Galerie</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Hero Section avec effet parallaxe -->
+    <section class="region-hero gafsa-hero desert-animation">
+        <div class="hero-background-pattern"></div>
+        
+        <div class="hero-content">
+            <h1>Gouvernorat de Gafsa</h1>
+            <p class="tagline">Capitale du phosphate et porte du désert tunisien</p>
+            
+            <div class="hero-breadcrumb">
+                <a href="../index.html">
+                    <i class="fas fa-home"></i>
+                    <span>Accueil</span>
+                </a>
+                <i class="fas fa-chevron-right"></i>
+                <a href="../carte.html">
+                    <i class="fas fa-map"></i>
+                    <span>Carte Interactive</span>
+                </a>
+                <i class="fas fa-chevron-right"></i>
+                <span>Gafsa</span>
+            </div>
+            
+            <div class="scroll-indicator" onclick="scrollToContent()">
+                <div class="scroll-line"></div>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contenu Principal -->
+    <main class="region-content">
+        <div class="container">
+            <!-- Statistiques -->
+            <div class="section-title">
+                <h2>Gafsa en <span class="highlight">Chiffres</span></h2>
+                <p class="subtitle">Découvrez les données clés de la capitale du phosphate</p>
+            </div>
+            
+            <div class="region-stats">
+                <div class="stat-card">
+                    <i class="fas fa-users stat-icon"></i>
+                    <span class="stat-number">337,331</span>
+                    <span class="stat-label">Habitants (2014)</span>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-ruler-combined stat-icon"></i>
+                    <span class="stat-number">8,990</span>
+                    <span class="stat-label">km² de superficie</span>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-city stat-icon"></i>
+                    <span class="stat-number">11</span>
+                    <span class="stat-label">Municipalités</span>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-gem stat-icon"></i>
+                    <span class="stat-number">1er</span>
+                    <span class="stat-label">Producteur phosphate</span>
+                </div>
+            </div>
+
+            <!-- Sites Historiques et Naturels -->
+            <div class="section-title">
+                <h2>Patrimoine <span class="highlight">Saharien</span></h2>
+                <p class="subtitle">Oasis, vestiges romains et richesses minières</p>
+            </div>
+            
+            <div class="attractions-grid">
+                <!-- Piscines Romaines -->
+                <div class="attraction-card thermal-effect">
+                    <div class="attraction-image">
+                        <img src="photo/gafsa1.jpg" 
+                             alt="Piscines Romaines"
+                             onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';">
+                        <div class="attraction-badge roman-badge">Site Archéologique</div>
+                    </div>
+                    <div class="attraction-content">
+                        <h3 class="attraction-title">Piscines Romaines</h3>
+                        <p class="attraction-description">
+                            Bassins romains du 2ème siècle encore alimentés par des sources 
+                            chaudes naturelles. Eaux aux propriétés thérapeutiques uniques, 
+                            témoignage de l'occupation romaine dans la région saharienne.
+                        </p>
+                        <div class="attraction-meta">
+                            <span><i class="fas fa-history"></i> IIe siècle</span>
+                            <span><i class="fas fa-temperature-high"></i> Eaux thermales</span>
+                            <span><i class="fas fa-spa"></i> Propriétés thérapeutiques</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kasbah de Gafsa -->
+                <div class="attraction-card">
+                    <div class="attraction-image">
+                        <img src="photo/gafsa2.jpg" 
+                             alt="Kasbah de Gafsa"
+                             onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1564507592333-c60657eea523?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';">
+                        <div class="attraction-badge desert-badge">Forteresse Historique</div>
+                    </div>
+                    <div class="attraction-content">
+                        <h3 class="attraction-title">Kasbah de Gafsa</h3>
+                        <p class="attraction-description">
+                            Forteresse byzantine du 6ème siècle modifiée par les Arabes. 
+                            Centre historique de la ville ancienne, point stratégique 
+                            défensif sur la route des caravanes sahariennes.
+                        </p>
+                        <div class="attraction-meta">
+                            <span><i class="fas fa-fort"></i> VIe siècle</span>
+                            <span><i class="fas fa-hill-rockslide"></i> Point stratégique</span>
+                            <span><i class="fas fa-landmark"></i> Architecture byzantine</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Oasis de Gafsa -->
+                <div class="attraction-card oasis-effect date-effect">
+                    <div class="attraction-image">
+                        <img src="photo/gafsa3.jpg" 
+                             alt="Oasis de Gafsa"
+                             onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1578326457399-7d5ec1666c02?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';">
+                        <div class="attraction-badge oasis-badge">Oasis Naturelle</div>
+                    </div>
+                    <div class="attraction-content">
+                        <h3 class="attraction-title">Oasis de Gafsa</h3>
+                        <p class="attraction-description">
+                            Vaste palmeraie historique avec système d'irrigation traditionnel 
+                            (foggara). Agriculture oasienne préservée, écosystème unique en 
+                            milieu aride, production de dattes de qualité.
+                        </p>
+                        <div class="attraction-meta">
+                            <span><i class="fas fa-palm-tree"></i> Palmeraie historique</span>
+                            <span><i class="fas fa-tint"></i> Système foggara</span>
+                            <span><i class="fas fa-seedling"></i> Agriculture oasienne</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mines de Phosphate -->
+                <div class="attraction-card mine-effect phosphate-effect">
+                    <div class="attraction-image">
+                        <img src="photo/gafsa4.jpg" 
+                             alt="Mines de Phosphate"
+                             onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1544027993-37dbfe43562a?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';">
+                        <div class="attraction-badge mine-badge">Richesses Minières</div>
+                    </div>
+                    <div class="attraction-content">
+                        <h3 class="attraction-title">Mines de Phosphate</h3>
+                        <p class="attraction-description">
+                            Principales mines de phosphate de Tunisie. Bassin minier historique 
+                            créé en 1886, moteur économique de la région. Premier producteur 
+                            national avec des réserves importantes.
+                        </p>
+                        <div class="attraction-meta">
+                            <span><i class="fas fa-mountain"></i> Depuis 1886</span>
+                            <span><i class="fas fa-industry"></i> Production minière</span>
+                            <span><i class="fas fa-chart-line"></i> 1er producteur national</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Galerie Photos -->
+            <div class="section-title" id="gallery">
+                <h2>Galerie <span class="highlight">Saharienne</span></h2>
+                <p class="subtitle">Entre désert, oasis et patrimoine minier</p>
+            </div>
+            
+            <div class="photo-gallery">
+                <div class="gallery-grid">
+                    <div class="gallery-item" onclick="openModal('photo/gafsa5.jpg', 'Paysages désertiques de Gafsa')">
+                        <img src="photo/gafsa5.jpg" 
+                             alt="Désert" 
+                             loading="lazy"
+                             onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1505118380757-91f5f5632de0?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';">
+                        <div class="gallery-overlay">
+                            <span>Paysages désertiques</span>
+                        </div>
+                    </div>
+                    <div class="gallery-item" onclick="openModal('photo/gafsa6.jpg', 'Palmeraies de Gafsa')">
+                        <img src="photo/gafsa6.jpg" 
+                             alt="Palmeraie" 
+                             loading="lazy"
+                             onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1578326457399-7d5ec1666c02?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';">
+                        <div class="gallery-overlay">
+                            <span>Palmeraies verdoyantes</span>
+                        </div>
+                    </div>
+                    <div class="gallery-item" onclick="openModal('photo/gafsa7.jpg', 'Artisanat local de Gafsa')">
+                        <img src="photo/gafsa7.jpg" 
+                             alt="Artisanat" 
+                             loading="lazy"
+                             onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1561361513-2d000a50f0dc?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';">
+                        <div class="gallery-overlay">
+                            <span>Artisanat traditionnel</span>
+                        </div>
+                    </div>
+                    <div class="gallery-item" onclick="openModal('photo/gafsa8.jpg', 'Vieille ville de Gafsa')">
+                        <img src="photo/gafsa8.jpg" 
+                             alt="Vieille ville" 
+                             loading="lazy"
+                             onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1561501878-aabd62634533?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';">
+                        <div class="gallery-overlay">
+                            <span>Architecture traditionnelle</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mines et Économie -->
+            <div class="section-title">
+                <h2>Mines <span class="highlight">&</span> Économie</h2>
+                <p class="subtitle">Capital minier, oasis agricole et tourisme saharien</p>
+            </div>
+            
+            <div class="economy-grid">
+                <div class="sector-card phosphate-effect">
+                    <i class="fas fa-gem sector-icon"></i>
+                    <h3 class="sector-title">Phosphate</h3>
+                    <p class="sector-description">
+                        Premier producteur national, réserves importantes, industrie 
+                        minière historique depuis 1886. Moteur économique de la région.
+                    </p>
+                </div>
+                <div class="sector-card">
+                    <i class="fas fa-cube sector-icon"></i>
+                    <h3 class="sector-title">Transformation Chimique</h3>
+                    <p class="sector-description">
+                        Unités de transformation, engrais phosphatés, acide phosphorique, 
+                        produits dérivés. Chaîne de valeur complète.
+                    </p>
+                </div>
+                <div class="sector-card date-effect">
+                    <i class="fas fa-wheat sector-icon"></i>
+                    <h3 class="sector-title">Agriculture Oasienne</h3>
+                    <p class="sector-description">
+                        Dattes de qualité, cultures maraîchères, élevage ovin, agriculture 
+                        en milieu aride. Savoir-faire ancestral préservé.
+                    </p>
+                </div>
+                <div class="sector-card sand-effect">
+                    <i class="fas fa-hotel sector-icon"></i>
+                    <h3 class="sector-title">Tourisme Saharien</h3>
+                    <p class="sector-description">
+                        Porte du désert, excursions dans le Grand Erg, tourisme d'aventure, 
+                        découverte du Sahara. Destination pour amateurs de grands espaces.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Culture et Traditions Sahariennes -->
+            <div class="section-title">
+                <h2>Culture <span class="highlight">Saharienne</span></h2>
+                <p class="subtitle">Héritage nomade, traditions bédouines et arts du désert</p>
+            </div>
+            
+            <div class="traditions-grid">
+                <div class="tradition-card">
+                    <div class="tradition-icon">
+                        <i class="fas fa-camel"></i>
+                    </div>
+                    <div class="tradition-content">
+                        <h4>Nomadisme et Traditions</h4>
+                        <p>
+                            Héritage nomade, élevage de dromadaires, connaissance du désert, 
+                            traditions bédouines. Mode de vie adapté aux conditions extrêmes.
+                        </p>
+                    </div>
+                </div>
+                <div class="tradition-card">
+                    <div class="tradition-icon">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <div class="tradition-content">
+                        <h4>Cuisine Saharienne</h4>
+                        <p>
+                            Plats traditionnels : Couscous au mouton, Méchoui, Pain traditionnel, 
+                            Dattes variétés locales. Saveurs épicées et parfumées.
+                        </p>
+                    </div>
+                </div>
+                <div class="tradition-card">
+                    <div class="tradition-icon">
+                        <i class="fas fa-music"></i>
+                    </div>
+                    <div class="tradition-content">
+                        <h4>Musique et Festivals</h4>
+                        <p>
+                            Musique saharienne, festival du désert, poésie bédouine, arts 
+                            traditionnels du Sud. Expression artistique unique.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Nature et Environnement -->
+            <div class="section-title">
+                <h2>Nature <span class="highlight">&</span> Environnement</h2>
+                <p class="subtitle">Écosystèmes uniques en milieu aride</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card oasis-effect">
+                    <i class="fas fa-palm-tree feature-icon"></i>
+                    <h3 class="feature-title">Oasis et Palmeraies</h3>
+                    <p class="feature-description">
+                        Systèmes oasiens préservés, agriculture traditionnelle, écosystème 
+                        unique en milieu aride. Îlots de verdure dans le désert.
+                    </p>
+                </div>
+                <div class="feature-card mountain-effect">
+                    <i class="fas fa-mountain feature-icon"></i>
+                    <h3 class="feature-title">Montagnes et Djebels</h3>
+                    <p class="feature-description">
+                        Djebel Orbata, Djebel Bou Ramli, paysages montagneux, formations 
+                        géologiques uniques. Frontière naturelle avec le désert.
+                    </p>
+                </div>
+                <div class="feature-card thermal-effect">
+                    <i class="fas fa-water feature-icon"></i>
+                    <h3 class="feature-title">Sources Thermales</h3>
+                    <p class="feature-description">
+                        Eaux chaudes naturelles, propriétés thérapeutiques, stations 
+                        thermales traditionnelles. Ressource précieuse en milieu aride.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Histoire et Archéologie -->
+            <div class="section-title">
+                <h2>Histoire <span class="highlight">Antique</span></h2>
+                <p class="subtitle">Des Romains aux caravanes sahariennes</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fas fa-history feature-icon"></i>
+                    <h3 class="feature-title">Période Romaine</h3>
+                    <p class="feature-description">
+                        Cité romaine importante sur la route des caravanes, piscines thermales, 
+                        agriculture oasienne développée. Poste avancé de l'Empire.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-route feature-icon"></i>
+                    <h3 class="feature-title">Route des Caravanes</h3>
+                    <p class="feature-description">
+                        Point stratégique sur les routes commerciales transsahariennes. 
+                        Échange d'or, de sel et d'esclaves entre l'Afrique subsaharienne 
+                        et la Méditerranée.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-fort feature-icon"></i>
+                    <h3 class="feature-title">Forteresses Byzantines</h3>
+                    <p class="feature-description">
+                        Kasbahs et forteresses défensives contre les invasions. Architecture 
+                        militaire adaptée aux conditions désertiques.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Tourisme et Loisirs -->
+            <div class="section-title">
+                <h2>Tourisme <span class="highlight">d'Aventure</span></h2>
+                <p class="subtitle">Destination pour explorateurs du désert</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card sand-effect">
+                    <i class="fas fa-camel feature-icon"></i>
+                    <h3 class="feature-title">Excursions Désertiques</h3>
+                    <p class="feature-description">
+                        Randonnées chamelières, bivouacs dans le désert, observation des 
+                        étoiles, découverte des ergs et regs du Sahara tunisien.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-spa feature-icon"></i>
+                    <h3 class="feature-title">Thermalisme</h3>
+                    <p class="feature-description">
+                        Cure thermale dans les sources chaudes naturelles, propriétés 
+                        thérapeutiques reconnues, bien-être en milieu saharien.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-binoculars feature-icon"></i>
+                    <h3 class="feature-title">Observation Géologique</h3>
+                    <p class="feature-description">
+                        Formations géologiques uniques, mines à ciel ouvert, paysages 
+                        lunaires, découverte des richesses minières de la région.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Climat et Environnement -->
+            <div class="section-title">
+                <h2>Climat <span class="highlight">Saharien</span></h2>
+                <p class="subtitle">Conditions extrêmes et adaptation</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fas fa-sun feature-icon"></i>
+                    <h3 class="feature-title">Climat Aride</h3>
+                    <p class="feature-description">
+                        Étés très chauds (jusqu'à 45°C), hivers froids la nuit, faible 
+                        humidité, ensoleillement exceptionnel (plus de 300 jours/an).
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-wind feature-icon"></i>
+                    <h3 class="feature-title">Vents du Désert</h3>
+                    <p class="feature-description">
+                        Sirocco (vent chaud et sec), vents de sable, adaptation architecturale 
+                        traditionnelle (maisons aux murs épais, petites fenêtres).
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-tint feature-icon"></i>
+                    <h3 class="feature-title">Ressources en Eau</h3>
+                    <p class="feature-description">
+                        Sources thermales, nappes fossiles, système d'irrigation traditionnel 
+                        (foggara). Gestion ancestrale de l'eau en milieu aride.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Artisanat et Savoir-faire -->
+            <div class="section-title">
+                <h2>Artisanat <span class="highlight">Local</span></h2>
+                <p class="subtitle">Traditions préservées en milieu saharien</p>
+            </div>
+            
+            <div class="traditions-grid">
+                <div class="tradition-card">
+                    <div class="tradition-icon">
+                        <i class="fas fa-tshirt"></i>
+                    </div>
+                    <div class="tradition-content">
+                        <h4>Tapis et Tissages</h4>
+                        <p>
+                            Tapis bédouins aux motifs géométriques, tissages en laine de 
+                            dromadaire, couvertures traditionnelles, vêtements sahariens.
+                        </p>
+                    </div>
+                </div>
+                <div class="tradition-card">
+                    <div class="tradition-icon">
+                        <i class="fas fa-gem"></i>
+                    </div>
+                    <div class="tradition-content">
+                        <h4>Bijoux et Orfèvrerie</h4>
+                        <p>
+                            Bijoux en argent traditionnels, parures bédouines, travail 
+                            du métal précieux, symboles et motifs sahariens.
+                        </p>
+                    </div>
+                </div>
+                <div class="tradition-card">
+                    <div class="tradition-icon">
+                        <i class="fas fa-hands"></i>
+                    </div>
+                    <div class="tradition-content">
+                        <h4>Vannerie et Poterie</h4>
+                        <p>
+                            Vannerie en palmier dattier, poterie utilitaire décorée, 
+                            objets du quotidien adaptés au mode de vie nomade.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer Modernisé -->
+    <footer class="region-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="footer-logo">
+                        <i class="fas fa-map-marked-alt"></i>
+                        <div>
+                            <span class="footer-logo-title">Tunisie</span>
+                            <span class="footer-logo-subtitle">Interactive</span>
+                        </div>
+                    </div>
+                    <p class="footer-description">
+                        Explorez la richesse culturelle, <br> historique et géographique de la Tunisie. <br>
+                        Découvrez chaque région avec  <br> nos guides détaillés et cartes interactives.
+                    </p>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Régions du Sud-Ouest</h4>
+                    <ul class="footer-links">
+                        <li><a href="kasserine.html">Kasserine</a></li>
+                        <li><a href="tozeur.html">Tozeur</a></li>
+                        <li><a href="kebili.html">Kébili</a></li>
+                        <li><a href="tataouine.html">Tataouine</a></li>
+                        <li><a href="medenine.html">Médenine</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <div class="footer-contact">
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Gafsa, Tunisie</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                             <span>emnagarci@tunisie-interactive.tn</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <span>+216 51799433</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div class="copyright">
+                    <p>&copy; 2024 Tunisie Interactive. Tous droits réservés.</p>
+                </div>
+                <a href="#" class="back-to-top" onclick="scrollToTop()">
+                    <i class="fas fa-arrow-up"></i>
+                    <span>Retour en haut</span>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal pour les images -->
+    <div class="modal" id="imageModal">
+        <span class="close-modal" onclick="closeModal()">&times;</span>
+        <div class="modal-content">
+            <img id="modalImage" src="" alt="">
+            <div id="modalCaption" style="color: white; text-align: center; padding: 15px; font-size: 1.2rem;"></div>
+        </div>
+    </div>
+
+    <script>
+        // ========== MENU MOBILE ==========
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mobileMenuClose = document.getElementById('mobileMenuClose');
+        
+        if (mobileMenuBtn) {
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            });
+        }
+        
+        if (mobileMenuClose) {
+            mobileMenuClose.addEventListener('click', () => {
+                mobileMenu.classList.remove('active');
+                document.body.style.overflow = '';
+            });
+        }
+        
+        // Fermer le menu en cliquant sur un lien
+        document.querySelectorAll('.mobile-menu-content a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('active');
+                document.body.style.overflow = '';
+            });
+        });
+        
+        // ========== GESTION DES IMAGES ==========
+        function checkImages() {
+            console.log('🔍 Vérification des images Gafsa...');
+            
+            const images = document.querySelectorAll('img[src*="photo/"]');
+            images.forEach(img => {
+                const testImage = new Image();
+                testImage.onload = function() {
+                    console.log(`✅ Image chargée: ${img.src}`);
+                };
+                testImage.onerror = function() {
+                    console.warn(`⚠️ Image non trouvée: ${img.src}`);
+                    
+                    // Déterminer le type d'image pour choisir un fallback approprié
+                    const altText = img.alt.toLowerCase();
+                    let fallbackUrl;
+                    
+                    if (altText.includes('piscine') || altText.includes('romain')) {
+                        fallbackUrl = 'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';
+                    } else if (altText.includes('kasbah') || altText.includes('forteresse')) {
+                        fallbackUrl = 'https://images.unsplash.com/photo-1564507592333-c60657eea523?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';
+                    } else if (altText.includes('oasis') || altText.includes('palmeraie')) {
+                        fallbackUrl = 'https://images.unsplash.com/photo-1578326457399-7d5ec1666c02?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';
+                    } else if (altText.includes('mine') || altText.includes('phosphate')) {
+                        fallbackUrl = 'https://images.unsplash.com/photo-1544027993-37dbfe43562a?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';
+                    } else if (altText.includes('désert') || altText.includes('sahara')) {
+                        fallbackUrl = 'https://images.unsplash.com/photo-1505118380757-91f5f5632de0?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';
+                    } else if (altText.includes('palmeraie') || altText.includes('verdoyant')) {
+                        fallbackUrl = 'https://images.unsplash.com/photo-1578326457399-7d5ec1666c02?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';
+                    } else if (altText.includes('artisanat') || altText.includes('traditionnel')) {
+                        fallbackUrl = 'https://images.unsplash.com/photo-1561361513-2d000a50f0dc?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';
+                    } else if (altText.includes('architecture') || altText.includes('ville')) {
+                        fallbackUrl = 'https://images.unsplash.com/photo-1561501878-aabd62634533?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';
+                    } else {
+                        fallbackUrl = 'https://images.unsplash.com/photo-1505118380757-91f5f5632de0?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';
+                    }
+                    
+                    img.src = fallbackUrl;
+                };
+                testImage.src = img.src;
+            });
+        }
+        
+        // ========== MODAL PHOTOS ==========
+        function openModal(imageSrc, caption) {
+            const modal = document.getElementById('imageModal');
+            const modalImage = document.getElementById('modalImage');
+            const modalCaption = document.getElementById('modalCaption');
+            
+            // Vérifier si l'image existe
+            const testImage = new Image();
+            testImage.onload = function() {
+                modalImage.src = imageSrc;
+                modalImage.alt = caption;
+                modalCaption.textContent = caption;
+                modal.style.display = 'flex';
+                document.body.style.overflow = 'hidden';
+            };
+            testImage.onerror = function() {
+                // Si l'image n'existe pas, utiliser une image de fallback
+                modalImage.src = 'https://images.unsplash.com/photo-1505118380757-91f5f5632de0?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80';
+                modalImage.alt = 'Gafsa, Tunisie';
+                modalCaption.textContent = caption || 'Gafsa, capitale du phosphate';
+                modal.style.display = 'flex';
+                document.body.style.overflow = 'hidden';
+            };
+            testImage.src = imageSrc;
+        }
+        
+        function closeModal() {
+            const modal = document.getElementById('imageModal');
+            modal.style.display = 'none';
+            document.body.style.overflow = '';
+        }
+        
+        // Fermer le modal avec ESC
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeModal();
+        });
+        
+        // Fermer le modal en cliquant à l'extérieur
+        document.getElementById('imageModal').addEventListener('click', (e) => {
+            if (e.target === document.getElementById('imageModal')) {
+                closeModal();
+            }
+        });
+        
+        // ========== SCROLL FUNCTIONS ==========
+        function scrollToContent() {
+            document.querySelector('.region-content').scrollIntoView({ 
+                behavior: 'smooth' 
+            });
+        }
+        
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+        
+        // ========== THÈME SOMBRE/CLAIR ==========
+        const themeToggle = document.createElement('button');
+        themeToggle.className = 'theme-toggle';
+        themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+        themeToggle.style.position = 'fixed';
+        themeToggle.style.bottom = '20px';
+        themeToggle.style.right = '20px';
+        themeToggle.style.zIndex = '1000';
+        themeToggle.style.width = '50px';
+        themeToggle.style.height = '50px';
+        themeToggle.style.borderRadius = '50%';
+        themeToggle.style.background = '#e67e22';
+        themeToggle.style.border = 'none';
+        themeToggle.style.color = 'white';
+        themeToggle.style.fontSize = '1.2rem';
+        themeToggle.style.cursor = 'pointer';
+        themeToggle.style.boxShadow = '0 4px 15px rgba(230, 126, 34, 0.3)';
+        themeToggle.style.transition = 'all 0.3s ease';
+        document.body.appendChild(themeToggle);
+        
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark-theme');
+            const icon = themeToggle.querySelector('i');
+            if (document.body.classList.contains('dark-theme')) {
+                icon.className = 'fas fa-sun';
+                themeToggle.style.background = '#f39c12';
+            } else {
+                icon.className = 'fas fa-moon';
+                themeToggle.style.background = '#e67e22';
+            }
+        });
+        
+        // ========== SMOOTH SCROLL ==========
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href === '#') return;
+                
+                const targetElement = document.querySelector(href);
+                if (targetElement) {
+                    e.preventDefault();
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // ========== ANIMATION AU SCROLL ==========
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animated');
+                    if (entry.target.classList.contains('attraction-card')) {
+                        entry.target.style.animationDelay = Math.random() * 0.5 + 's';
+                    }
+                }
+            });
+        }, observerOptions);
+        
+        // Observer les éléments à animer
+        document.querySelectorAll('.stat-card, .attraction-card, .sector-card, .tradition-card, .feature-card').forEach(el => {
+            observer.observe(el);
+        });
+        
+        // ========== INITIALISATION ==========
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('🏜️ Page Gafsa chargée');
+            checkImages();
+            
+            // Ajouter des délais d'animation différents pour chaque carte
+            document.querySelectorAll('.attraction-card').forEach((card, index) => {
+                card.style.animationDelay = `${index * 0.1}s`;
+            });
+            
+            // Animation spéciale pour les effets
+            const effects = document.querySelectorAll('.thermal-effect, .oasis-effect, .mine-effect');
+            
+            effects.forEach((card, index) => {
+                card.style.animationDelay = `${index * 1}s`;
+            });
+        });
+        
+        // ========== CONSOLE LOG UTILE ==========
+        console.log(`
+        🏜️ Gafsa - Capitale du Phosphate
+        📍 Structure des images :
+        - Dossier: photo/ (gafsa1.jpg à gafsa8.jpg)
+        
+        💡 Conseil :
+        1. Vérifiez que les images sont dans le dossier "photo/"
+        2. Noms: gafsa1.jpg, gafsa2.jpg, etc.
+        3. Taille optimale: 600x400px pour les cartes, 1200x800px pour le hero
+        
+        🎨 Couleurs dominantes : Orange (#e67e22) pour le désert et gris (#95a5a6) pour les mines
+        🌵 Éléments spécifiques : Effets désert, oasis, mines, sources thermales
+        🏛️ Patrimoine : Piscines romaines, Kasbah, Oasis, Mines de phosphate
+        ⛏️ Économie : 1er producteur de phosphate en Tunisie
+        🐫 Culture : Traditions sahariennes, nomadisme, artisanat du désert
+        `);
+    </script>
+</body>
+</html>

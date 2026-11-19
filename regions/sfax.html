@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sfax - Capitale du Sud Tunisien | Tunisie Interactive</title>
+    
+    <!-- Styles modernisés -->
+    <link rel="stylesheet" href="styleregion.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Styles spécifiques Sfax -->
+    <style>
+        .sfax-hero {
+            background: 
+                linear-gradient(rgba(41, 128, 185, 0.85), rgba(52, 152, 219, 0.8)),
+                url('../image/port-sfax.webp') no-repeat center center;
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        
+        .historic-badge {
+            background: linear-gradient(135deg, #8e44ad, #9b59b6);
+        }
+        
+        .fortress-badge {
+            background: linear-gradient(135deg, #d35400, #e67e22);
+        }
+        
+        .religious-badge {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+        }
+        
+        .commercial-badge {
+            background: linear-gradient(135deg, #27ae60, #2ecc71);
+        }
+        
+        .olive-badge {
+            background: linear-gradient(135deg, #f39c12, #f1c40f);
+        }
+        
+        /* Animation pour les vagues de la mer */
+        @keyframes seaWaves {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+        
+        .sea-animation {
+            animation: seaWaves 6s ease-in-out infinite;
+        }
+        
+        /* Effet spécial pour le port */
+        .port-effect {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .port-effect::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+            animation: portLight 4s linear infinite;
+        }
+        
+        @keyframes portLight {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+        
+        /* Couleurs bleues spécifiques pour Sfax */
+        .highlight {
+            color: #2980b9;
+        }
+        
+        .stat-card {
+            border-top: 4px solid #2980b9;
+        }
+        
+        .attraction-card:hover {
+            box-shadow: 0 10px 30px rgba(41, 128, 185, 0.2);
+        }
+        
+        /* Effet pour les oliviers */
+        .olive-tree-effect {
+            position: relative;
+        }
+        
+        .olive-tree-effect::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, #f39c12, #27ae60, #f39c12);
+            animation: oliveGradient 3s linear infinite;
+        }
+        
+        @keyframes oliveGradient {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 100% 50%; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Modernisé -->
+    <header class="region-header">
+        <div class="container header-container">
+            <a href="../index.html" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-map-marked-alt"></i>
+                </div>
+                <div class="logo-text">
+                    <span class="logo-title">Tunisie</span>
+                    <span class="logo-subtitle">Interactive</span>
+                </div>
+            </a>
+            
+            <nav class="region-nav">
+                <a href="../index.html">
+                    <i class="fas fa-home"></i>
+                    <span>Accueil</span>
+                </a>
+                <a href="../carte.html">
+                    <i class="fas fa-map"></i>
+                    <span>Carte Interactive</span>
+                </a>
+                <a href="sfax.html" class="active">
+                    <i class="fas fa-industry"></i>
+                    <span>Sfax</span>
+                </a>
+                <a href="#gallery">
+                    <i class="fas fa-images"></i>
+                    <span>Galerie</span>
+                </a>
+            </nav>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Menu Mobile -->
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-header">
+            <div class="logo">
+                <i class="fas fa-map-marked-alt"></i>
+                <span>Tunisie Interactive</span>
+            </div>
+            <button class="mobile-menu-close" id="mobileMenuClose">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="mobile-menu-content">
+            <a href="../index.html">
+                <i class="fas fa-home"></i>
+                <span>Accueil</span>
+            </a>
+            <a href="../carte.html">
+                <i class="fas fa-map"></i>
+                <span>Carte Interactive</span>
+            </a>
+            <a href="sfax.html" class="active">
+                <i class="fas fa-industry"></i>
+                <span>Sfax</span>
+            </a>
+            <a href="#gallery">
+                <i class="fas fa-images"></i>
+                <span>Galerie</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Hero Section avec effet parallaxe -->
+    <section class="region-hero sfax-hero sea-animation">
+        <div class="hero-background-pattern"></div>
+        
+        <div class="hero-content">
+            <h1>Gouvernorat de Sfax</h1>
+            <p class="tagline">La capitale du sud, carrefour économique et berceau de la culture oléicole tunisienne</p>
+            
+            <div class="hero-breadcrumb">
+                <a href="../index.html">
+                    <i class="fas fa-home"></i>
+                    <span>Accueil</span>
+                </a>
+                <i class="fas fa-chevron-right"></i>
+                <a href="../carte.html">
+                    <i class="fas fa-map"></i>
+                    <span>Carte Interactive</span>
+                </a>
+                <i class="fas fa-chevron-right"></i>
+                <span>Sfax</span>
+            </div>
+            
+            <div class="scroll-indicator" onclick="scrollToContent()">
+                <div class="scroll-line"></div>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contenu Principal -->
+    <main class="region-content">
+        <div class="container">
+            <!-- Statistiques -->
+            <div class="section-title">
+                <h2>Sfax en <span class="highlight">Chiffres</span></h2>
+                <p class="subtitle">Découvrez les données clés de la deuxième ville de Tunisie</p>
+            </div>
+            
+            <div class="region-stats">
+                <div class="stat-card">
+                    <i class="fas fa-users stat-icon"></i>
+                    <span class="stat-number">955,421</span>
+                    <span class="stat-label">Habitants (2014)</span>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-ruler-combined stat-icon"></i>
+                    <span class="stat-number">7,545</span>
+                    <span class="stat-label">km² de superficie</span>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-city stat-icon"></i>
+                    <span class="stat-number">16</span>
+                    <span class="stat-label">Municipalités</span>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-industry stat-icon"></i>
+                    <span class="stat-number">2ème</span>
+                    <span class="stat-label">Pôle économique</span>
+                </div>
+            </div>
+
+            <!-- Sites et Patrimoine -->
+            <div class="section-title">
+                <h2>Patrimoine <span class="highlight">Historique</span></h2>
+                <p class="subtitle">Trésors architecturaux et sites emblématiques de la capitale du sud</p>
+            </div>
+            
+            <div class="attractions-grid">
+                <!-- Médina de Sfax -->
+                <div class="attraction-card">
+                    <div class="attraction-image">
+                        <img src="../image/medina-sfax.png" 
+                             alt="Médina de Sfax"
+                             onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1578575437130-527eed3abbec?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';">
+                        <div class="attraction-badge historic-badge">Patrimoine Historique</div>
+                    </div>
+                    <div class="attraction-content">
+                        <h3 class="attraction-title">Médina de Sfax</h3>
+                        <p class="attraction-description">
+                            Vieille ville entourée de remparts datant du 9ème siècle. Architecture arabo-musulmane 
+                            bien préservée avec ses souks traditionnels, ses ruelles étroites et ses portes historiques, 
+                            témoin du riche passé commercial de la ville.
+                        </p>
+                        <div class="attraction-meta">
+                            <span><i class="fas fa-calendar"></i> IXe siècle</span>
+                            <span><i class="fas fa-wall"></i> Remparts préservés</span>
+                            <span><i class="fas fa-store"></i> Souks traditionnels</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kasbah de Sfax -->
+                <div class="attraction-card">
+                    <div class="attraction-image">
+                        <img src="../image/kasbah-sfax.jpg" 
+                             alt="Kasbah de Sfax"
+                             onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1591951425189-6b1d06c9e9f4?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';">
+                        <div class="attraction-badge fortress-badge">Forteresse Historique</div>
+                    </div>
+                    <div class="attraction-content">
+                        <h3 class="attraction-title">Kasbah de Sfax</h3>
+                        <p class="attraction-description">
+                            Citadelle historique construite au 11ème siècle. Ancien centre du pouvoir militaire 
+                            et administratif, aujourd'hui transformée en musée archéologique abritant des collections 
+                            puniques, romaines et islamiques.
+                        </p>
+                        <div class="attraction-meta">
+                            <span><i class="fas fa-history"></i> XIe siècle</span>
+                            <span><i class="fas fa-landmark"></i> Musée archéologique</span>
+                            <span><i class="fas fa-fort-awesome"></i> Architecture militaire</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Grande Mosquée de Sfax -->
+                <div class="attraction-card">
+                    <div class="attraction-image">
+                        <img src="../image/grande-mosquee-sfax.webp" 
+                             alt="Grande Mosquée de Sfax"
+                             onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1558603666-13e2c4d630ae?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';">
+                        <div class="attraction-badge religious-badge">Patrimoine Religieux</div>
+                    </div>
+                    <div class="attraction-content">
+                        <h3 class="attraction-title">Grande Mosquée de Sfax</h3>
+                        <p class="attraction-description">
+                            Mosquée historique fondée en 849, l'une des plus anciennes de Tunisie. 
+                            Architecture aghlabide caractéristique avec son minaret carré, son vaste patio 
+                            et sa salle de prière aux colonnes antiques réutilisées.
+                        </p>
+                        <div class="attraction-meta">
+                            <span><i class="fas fa-history"></i> Fondée en 849</span>
+                            <span><i class="fas fa-mosque"></i> Architecture aghlabide</span>
+                            <span><i class="fas fa-pray"></i> Centre spirituel</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Port de Sfax -->
+                <div class="attraction-card port-effect">
+                    <div class="attraction-image">
+                        <img src="../image/port-sfax.webp" 
+                             alt="Port de Sfax"
+                             onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1589519160732-57fc498494f8?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';">
+                        <div class="attraction-badge commercial-badge">Port Commercial</div>
+                    </div>
+                    <div class="attraction-content">
+                        <h3 class="attraction-title">Port de Sfax</h3>
+                        <p class="attraction-description">
+                            Deuxième port commercial de Tunisie. Centre vital pour le commerce des phosphates, 
+                            de l'huile d'olive et des produits manufacturés. Plateforme logistique essentielle 
+                            pour l'économie nationale et régionale.
+                        </p>
+                        <div class="attraction-meta">
+                            <span><i class="fas fa-ship"></i> Port commercial</span>
+                            <span><i class="fas fa-trade"></i> Centre d'exportation</span>
+                            <span><i class="fas fa-anchor"></i> Plateforme logistique</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Galerie Photos -->
+            <div class="section-title" id="gallery">
+                <h2>Galerie <span class="highlight">Économique</span></h2>
+                <p class="subtitle">Entre oliveraies ancestrales et industries modernes</p>
+            </div>
+            
+            <div class="photo-gallery">
+                <div class="gallery-grid">
+                    <div class="gallery-item" onclick="openModal('../image/sfax/oliviers-sfax.jpg', 'Vergers d\'oliviers centenaires de Sfax')">
+                        <img src="../image/cotes-sfax.webp"
+                             alt="Vergers d'oliviers" 
+                             loading="lazy"
+                             onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1606206591475-3c6d39d69d3c?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';">
+                        <div class="gallery-overlay">
+                            <span>Vergers d'oliviers</span>
+                        </div>
+                    </div>
+                    <div class="gallery-item" onclick="openModal('../image/sfax/souks-sfax.jpg', 'Souks traditionnels de la Médina')">
+                        <img src="../image/port-sfax.webp" 
+                             alt="Souks traditionnels" 
+                             loading="lazy"
+                             onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1578575437130-527eed3abbec?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';">
+                        <div class="gallery-overlay">
+                            <span>Souks traditionnels</span>
+                        </div>
+                    </div>
+                    <div class="gallery-item" onclick="openModal('../image/sfax/industrie-sfax.jpg', 'Zones industrielles modernes')">
+                        <img src="../image/souks-sfax.webp" 
+                             alt="Zones industrielles" 
+                             loading="lazy"
+                             onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1518837695005-2083093ee35b?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';">
+                        <div class="gallery-overlay">
+                            <span>Zones industrielles</span>
+                        </div>
+                    </div>
+                    <div class="gallery-item" onclick="openModal('../image/sfax/cotes-sfax.jpg', 'Côtes méditerranéennes de Sfax')">
+                        <img src="../image/kasbah-sfax.jpg" 
+                             alt="Côtes méditerranéennes" 
+                             loading="lazy"
+                             onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1506929562872-bb421503ef21?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';">
+                        <div class="gallery-overlay">
+                            <span>Côtes méditerranéennes</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Économie et Développement -->
+            <div class="section-title">
+                <h2>Économie <span class="highlight">Diversifiée</span></h2>
+                <p class="subtitle">Deuxième pôle économique de la Tunisie</p>
+            </div>
+            
+            <div class="economy-grid">
+                <div class="sector-card">
+                    <i class="fas fa-industry sector-icon"></i>
+                    <h3 class="sector-title">Industrie Diversifiée</h3>
+                    <p class="sector-description">
+                        Deuxième pôle industriel de Tunisie : agroalimentaire, chimie, mécanique, 
+                        textile et industries manufacturières. Zone industrielle intégrée et moderne.
+                    </p>
+                </div>
+                <div class="sector-card olive-tree-effect">
+                    <i class="fas fa-oil-can sector-icon"></i>
+                    <h3 class="sector-title">Oléculture</h3>
+                    <p class="sector-description">
+                        Première région productrice d'huile d'olive en Tunisie. Plus de 50 millions 
+                        d'oliviers, huileries modernes et traditionnelles, exportation mondiale.
+                    </p>
+                </div>
+                <div class="sector-card">
+                    <i class="fas fa-fish sector-icon"></i>
+                    <h3 class="sector-title">Pêche et Aquaculture</h3>
+                    <p class="sector-description">
+                        Port de pêche important, transformation des produits de la mer, aquaculture 
+                        développée et conserveries de poisson pour l'export.
+                    </p>
+                </div>
+                <div class="sector-card">
+                    <i class="fas fa-trade sector-icon"></i>
+                    <h3 class="sector-title">Commerce et Export</h3>
+                    <p class="sector-description">
+                        Port commercial stratégique, exportation de phosphates, d'huile d'olive, 
+                        de produits agricoles et manufacturés vers l'Europe et l'Afrique.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Culture et Traditions -->
+            <div class="section-title">
+                <h2>Culture <span class="highlight">Sfaxienne</span></h2>
+                <p class="subtitle">Héritage marchand et traditions oléicoles</p>
+            </div>
+            
+            <div class="traditions-grid">
+                <div class="tradition-card">
+                    <div class="tradition-icon">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <div class="tradition-content">
+                        <h4>Cuisine Sfaxienne</h4>
+                        <p>
+                            Plats typiques : Couscous au poisson, Brik sfaxien, Chorba, Mloukhia, 
+                            Makrouth (gâteau à la datte), Poisson grillé aux épices, cuisine 
+                            influencée par la mer et les produits locaux.
+                        </p>
+                    </div>
+                </div>
+                <div class="tradition-card">
+                    <div class="tradition-icon">
+                        <i class="fas fa-music"></i>
+                    </div>
+                    <div class="tradition-content">
+                        <h4>Festivals et Traditions</h4>
+                        <p>
+                            Festival International de Sfax, Festival de l'Huile d'Olive, 
+                            Foire Commerciale Internationale, Festival de la Mer, 
+                            Festival des Arts Traditionnels.
+                        </p>
+                    </div>
+                </div>
+                <div class="tradition-card">
+                    <div class="tradition-icon">
+                        <i class="fas fa-tshirt"></i>
+                    </div>
+                    <div class="tradition-content">
+                        <h4>Artisanat Local</h4>
+                        <p>
+                            Poterie traditionnelle, travail du cuir, broderie, menuiserie, 
+                            produits dérivés de l'olivier (savons, cosmétiques), objets 
+                            en palmier et vannerie.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Nature et Environnement -->
+            <div class="section-title">
+                <h2>Nature <span class="highlight">&</span> Environnement</h2>
+                <p class="subtitle">Entre mer Méditerranée et oliveraies</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fas fa-tree feature-icon"></i>
+                    <h3 class="feature-title">Vergers d'Oliviers</h3>
+                    <p class="feature-description">
+                        Paysages dominés par les oliveraies, système agricole traditionnel 
+                        et moderne de culture de l'olivier, forêt d'oliviers parmi les plus 
+                        étendues au monde.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-water feature-icon"></i>
+                    <h3 class="feature-title">Côtes et Îles</h3>
+                    <p class="feature-description">
+                        Littoral méditerranéen, îles de Kerkennah (archipel préservé), 
+                        plages de sable fin, criques sauvages et écosystèmes marins riches 
+                        en biodiversité.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-leaf feature-icon"></i>
+                    <h3 class="feature-title">Zones Humides</h3>
+                    <p class="feature-description">
+                        Sebkha de Sidi Mansour, zones humides importantes pour la migration 
+                        des oiseaux, biodiversité spécifique et écosystèmes fragiles à préserver.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Îles de Kerkennah -->
+            <div class="section-title">
+                <h2>Îles <span class="highlight">de Kerkennah</span></h2>
+                <p class="subtitle">Archipel préservé au large de Sfax</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fas fa-island-tropical feature-icon"></i>
+                    <h3 class="feature-title">Archipel Naturel</h3>
+                    <p class="feature-description">
+                        Archipel de 2 îles principales et 10 îlots. Écosystèmes marins préservés, 
+                        pêche traditionnelle aux charfias, plages de sable fin et eaux turquoise.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-fish feature-icon"></i>
+                    <h3 class="feature-title">Pêche Traditionnelle</h3>
+                    <p class="feature-description">
+                        Techniques de pêche ancestrales (charfias), pêche au poulpe, aquaculture 
+                        traditionnelle et transformation artisanale des produits de la mer.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-umbrella-beach feature-icon"></i>
+                    <h3 class="feature-title">Tourisme Durable</h3>
+                    <p class="feature-description">
+                        Écotourisme, tourisme balnéaire préservé, hébergements traditionnels, 
+                        découverte de la culture insulaire et des traditions des pêcheurs.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Éducation et Innovation -->
+            <div class="section-title">
+                <h2>Éducation <span class="highlight">&</span> Innovation</h2>
+                <p class="subtitle">Pôle universitaire et technologique du sud</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fas fa-university feature-icon"></i>
+                    <h3 class="feature-title">Université de Sfax</h3>
+                    <p class="feature-description">
+                        Université publique importante avec facultés de médecine, d'ingénierie, 
+                        de sciences économiques et de lettres. Centre de recherche reconnu.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-flask feature-icon"></i>
+                    <h3 class="feature-title">Recherche et Développement</h3>
+                    <p class="feature-description">
+                        Centres de recherche en oléiculture, biotechnologie, technologies 
+                        de l'information et énergies renouvelables. Partenariats industrie-recherche.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-cogs feature-icon"></i>
+                    <h3 class="feature-title">Technopôle</h3>
+                    <p class="feature-description">
+                        Technopôle de Sfax accueillant startups et entreprises innovantes 
+                        dans les technologies de l'information, biotechnologie et énergies vertes.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer Modernisé -->
+    <footer class="region-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="footer-logo">
+                        <i class="fas fa-map-marked-alt"></i>
+                        <div>
+                            <span class="footer-logo-title">Tunisie</span>
+                            <span class="footer-logo-subtitle">Interactive</span>
+                        </div>
+                    </div>
+                    <p class="footer-description">
+                        Explorez la richesse culturelle, <br> historique et géographique de la Tunisie. <br>
+                        Découvrez chaque région avec  <br> nos guides détaillés et cartes interactives.
+                    </p>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Régions Côtières</h4>
+                    <ul class="footer-links">
+                        <li><a href="sousse.html">Sousse</a></li>
+                        <li><a href="monastir.html">Monastir</a></li>
+                        <li><a href="mahdia.html">Mahdia</a></li>
+                        <li><a href="gabes.html">Gabès</a></li>
+                        <li><a href="medenine.html">Médenine</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <div class="footer-contact">
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Sfax, Tunisie</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                             <span>emnagarci@tunisie-interactive.tn</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <span>+216 51799433</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div class="copyright">
+                    <p>&copy; 2024 Tunisie Interactive. Tous droits réservés.</p>
+                </div>
+                <a href="#" class="back-to-top" onclick="scrollToTop()">
+                    <i class="fas fa-arrow-up"></i>
+                    <span>Retour en haut</span>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal pour les images -->
+    <div class="modal" id="imageModal">
+        <span class="close-modal" onclick="closeModal()">&times;</span>
+        <div class="modal-content">
+            <img id="modalImage" src="" alt="">
+            <div id="modalCaption" style="color: white; text-align: center; padding: 15px; font-size: 1.2rem;"></div>
+        </div>
+    </div>
+
+    <script>
+        // ========== MENU MOBILE ==========
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mobileMenuClose = document.getElementById('mobileMenuClose');
+        
+        if (mobileMenuBtn) {
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            });
+        }
+        
+        if (mobileMenuClose) {
+            mobileMenuClose.addEventListener('click', () => {
+                mobileMenu.classList.remove('active');
+                document.body.style.overflow = '';
+            });
+        }
+        
+        // Fermer le menu en cliquant sur un lien
+        document.querySelectorAll('.mobile-menu-content a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('active');
+                document.body.style.overflow = '';
+            });
+        });
+        
+        // ========== GESTION DES IMAGES ==========
+        function checkImages() {
+            console.log('🔍 Vérification des images Sfax...');
+            
+            const images = document.querySelectorAll('img[src*="../image/"]');
+            images.forEach(img => {
+                const testImage = new Image();
+                testImage.onload = function() {
+                    console.log(`✅ Image chargée: ${img.src}`);
+                };
+                testImage.onerror = function() {
+                    console.warn(`⚠️ Image non trouvée: ${img.src}`);
+                    
+                    // Déterminer le type d'image pour choisir un fallback approprié
+                    const altText = img.alt.toLowerCase();
+                    let fallbackUrl;
+                    
+                    if (altText.includes('médina') || altText.includes('historique')) {
+                        fallbackUrl = 'https://images.unsplash.com/photo-1578575437130-527eed3abbec?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';
+                    } else if (altText.includes('kasbah') || altText.includes('forteresse')) {
+                        fallbackUrl = 'https://images.unsplash.com/photo-1591951425189-6b1d06c9e9f4?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';
+                    } else if (altText.includes('mosquée') || altText.includes('religieux')) {
+                        fallbackUrl = 'https://images.unsplash.com/photo-1558603666-13e2c4d630ae?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';
+                    } else if (altText.includes('port') || altText.includes('commercial')) {
+                        fallbackUrl = 'https://images.unsplash.com/photo-1589519160732-57fc498494f8?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';
+                    } else if (altText.includes('olivier') || altText.includes('verger')) {
+                        fallbackUrl = 'https://images.unsplash.com/photo-1606206591475-3c6d39d69d3c?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';
+                    } else if (altText.includes('souk') || altText.includes('traditionnel')) {
+                        fallbackUrl = 'https://images.unsplash.com/photo-1578575437130-527eed3abbec?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';
+                    } else if (altText.includes('industrie') || altText.includes('moderne')) {
+                        fallbackUrl = 'https://images.unsplash.com/photo-1518837695005-2083093ee35b?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';
+                    } else if (altText.includes('côte') || altText.includes('méditerranéen')) {
+                        fallbackUrl = 'https://images.unsplash.com/photo-1506929562872-bb421503ef21?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';
+                    } else {
+                        fallbackUrl = 'https://images.unsplash.com/photo-1589519160732-57fc498494f8?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';
+                    }
+                    
+                    img.src = fallbackUrl;
+                };
+                testImage.src = img.src;
+            });
+        }
+        
+        // ========== MODAL PHOTOS ==========
+        function openModal(imageSrc, caption) {
+            const modal = document.getElementById('imageModal');
+            const modalImage = document.getElementById('modalImage');
+            const modalCaption = document.getElementById('modalCaption');
+            
+            // Vérifier si l'image existe
+            const testImage = new Image();
+            testImage.onload = function() {
+                modalImage.src = imageSrc;
+                modalImage.alt = caption;
+                modalCaption.textContent = caption;
+                modal.style.display = 'flex';
+                document.body.style.overflow = 'hidden';
+            };
+            testImage.onerror = function() {
+                // Si l'image n'existe pas, utiliser une image de fallback
+                modalImage.src = 'https://images.unsplash.com/photo-1589519160732-57fc498494f8?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80';
+                modalImage.alt = 'Port de Sfax';
+                modalCaption.textContent = caption || 'Sfax, capitale économique du sud';
+                modal.style.display = 'flex';
+                document.body.style.overflow = 'hidden';
+            };
+            testImage.src = imageSrc;
+        }
+        
+        function closeModal() {
+            const modal = document.getElementById('imageModal');
+            modal.style.display = 'none';
+            document.body.style.overflow = '';
+        }
+        
+        // Fermer le modal avec ESC
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeModal();
+        });
+        
+        // Fermer le modal en cliquant à l'extérieur
+        document.getElementById('imageModal').addEventListener('click', (e) => {
+            if (e.target === document.getElementById('imageModal')) {
+                closeModal();
+            }
+        });
+        
+        // ========== SCROLL FUNCTIONS ==========
+        function scrollToContent() {
+            document.querySelector('.region-content').scrollIntoView({ 
+                behavior: 'smooth' 
+            });
+        }
+        
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+        
+        // ========== THÈME SOMBRE/CLAIR ==========
+        const themeToggle = document.createElement('button');
+        themeToggle.className = 'theme-toggle';
+        themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+        themeToggle.style.position = 'fixed';
+        themeToggle.style.bottom = '20px';
+        themeToggle.style.right = '20px';
+        themeToggle.style.zIndex = '1000';
+        themeToggle.style.width = '50px';
+        themeToggle.style.height = '50px';
+        themeToggle.style.borderRadius = '50%';
+        themeToggle.style.background = 'var(--primary-color)';
+        themeToggle.style.border = 'none';
+        themeToggle.style.color = 'white';
+        themeToggle.style.fontSize = '1.2rem';
+        themeToggle.style.cursor = 'pointer';
+        themeToggle.style.boxShadow = 'var(--shadow-md)';
+        themeToggle.style.transition = 'var(--transition-normal)';
+        document.body.appendChild(themeToggle);
+        
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark-theme');
+            const icon = themeToggle.querySelector('i');
+            if (document.body.classList.contains('dark-theme')) {
+                icon.className = 'fas fa-sun';
+                themeToggle.style.background = 'var(--warning-color)';
+            } else {
+                icon.className = 'fas fa-moon';
+                themeToggle.style.background = 'var(--primary-color)';
+            }
+        });
+        
+        // ========== SMOOTH SCROLL ==========
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href === '#') return;
+                
+                const targetElement = document.querySelector(href);
+                if (targetElement) {
+                    e.preventDefault();
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // ========== ANIMATION AU SCROLL ==========
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animated');
+                    if (entry.target.classList.contains('attraction-card')) {
+                        entry.target.style.animationDelay = Math.random() * 0.5 + 's';
+                    }
+                }
+            });
+        }, observerOptions);
+        
+        // Observer les éléments à animer
+        document.querySelectorAll('.stat-card, .attraction-card, .sector-card, .tradition-card, .feature-card').forEach(el => {
+            observer.observe(el);
+        });
+        
+        // ========== INITIALISATION ==========
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('🚀 Page Sfax chargée');
+            checkImages();
+            
+            // Ajouter des délais d'animation différents pour chaque carte
+            document.querySelectorAll('.attraction-card').forEach((card, index) => {
+                card.style.animationDelay = `${index * 0.1}s`;
+            });
+            
+            // Animation spéciale pour le port
+            const portCards = document.querySelectorAll('.port-effect');
+            portCards.forEach((card, index) => {
+                card.style.animationDelay = `${index * 1}s`;
+            });
+        });
+        
+        // ========== CONSOLE LOG UTILE ==========
+        console.log(`
+        🏭 Sfax - Capitale Économique du Sud
+        📍 Structure recommandée :
+        - Dossier images: ../image/sfax/ (pour les photos spécifiques)
+        - Images principales dans ../image/ (medina-sfax.png, etc.)
+        
+        💡 Conseil :
+        1. Organisez les images de Sfax dans un sous-dossier "sfax/"
+        2. Taille optimale: 600x400px pour les cartes, 1200x800px pour le hero
+        3. Vérifiez les chemins d'accès aux images dans la console
+        
+        🎨 Couleurs dominantes : Bleu (#2980b9) pour la mer et l'industrie
+        🫒 Éléments spécifiques : Or (#f39c12) pour l'oléiculture
+        `);
+    </script>
+</body>
+</html>

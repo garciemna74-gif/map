@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kébili - Royaume des Oasis | Tunisie Interactive</title>
+    
+    <!-- Styles modernisés -->
+    <link rel="stylesheet" href="styleregion.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Styles spécifiques Kébili -->
+    <style>
+        .kebili-hero {
+            background: 
+                linear-gradient(rgba(243, 156, 18, 0.85), rgba(230, 126, 34, 0.8)),
+                url('../image/oasis-kebili.webp') no-repeat center center;
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        
+        .oasis-badge {
+            background: linear-gradient(135deg, #27ae60, #2ecc71);
+        }
+        
+        .desert-badge {
+            background: linear-gradient(135deg, #f39c12, #f1c40f);
+        }
+        
+        .saltlake-badge {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+        }
+        
+        .ksar-badge {
+            background: linear-gradient(135deg, #8e44ad, #9b59b6);
+        }
+        
+        .date-badge {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+        }
+        
+        /* Animation pour les dunes de sable */
+        @keyframes duneShift {
+            0%, 100% { transform: translateX(0) translateY(0); }
+            25% { transform: translateX(-3px) translateY(1px); }
+            75% { transform: translateX(3px) translateY(-1px); }
+        }
+        
+        .dune-animation {
+            animation: duneShift 12s ease-in-out infinite;
+        }
+        
+        /* Effet pour les palmiers */
+        .palm-effect {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .palm-effect::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(39, 174, 96, 0.1), transparent);
+            animation: palmShade 8s linear infinite;
+        }
+        
+        @keyframes palmShade {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+        
+        /* Effet pour les dattes */
+        .date-effect {
+            position: relative;
+        }
+        
+        .date-effect::after {
+            content: '🌴';
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            font-size: 1.8rem;
+            opacity: 0.3;
+            animation: dateSwing 5s ease-in-out infinite;
+        }
+        
+        @keyframes dateSwing {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(5deg); }
+            75% { transform: rotate(-5deg); }
+        }
+        
+        /* Effet pour le chott (mirages) */
+        .chott-effect {
+            position: relative;
+        }
+        
+        .chott-effect::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            animation: mirage 6s linear infinite;
+        }
+        
+        @keyframes mirage {
+            0% { transform: translateX(-100%) skewX(-15deg); }
+            100% { transform: translateX(100%) skewX(-15deg); }
+        }
+        
+        /* Couleurs spécifiques pour Kébili */
+        .highlight {
+            color: #d68910;
+        }
+        
+        .stat-card {
+            border-top: 4px solid #d68910;
+        }
+        
+        .attraction-card:hover {
+            box-shadow: 0 10px 30px rgba(214, 137, 16, 0.2);
+        }
+        
+        /* Effet pour les dromadaires */
+        .camel-effect {
+            position: relative;
+        }
+        
+        .camel-effect::after {
+            content: '🐪';
+            position: absolute;
+            top: -15px;
+            right: -15px;
+            font-size: 2rem;
+            opacity: 0.2;
+            animation: camelWalk 6s linear infinite;
+        }
+        
+        @keyframes camelWalk {
+            0% { transform: translateX(0) translateY(0); }
+            100% { transform: translateX(-100px) translateY(0); }
+        }
+        
+        /* Effet pour l'artisanat */
+        .craft-effect {
+            position: relative;
+        }
+        
+        .craft-effect::before {
+            content: '🧵';
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            font-size: 1.5rem;
+            opacity: 0.3;
+            animation: craftWeave 4s ease-in-out infinite;
+        }
+        
+        @keyframes craftWeave {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Modernisé -->
+    <header class="region-header">
+        <div class="container header-container">
+            <a href="../index.html" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-map-marked-alt"></i>
+                </div>
+                <div class="logo-text">
+                    <span class="logo-title">Tunisie</span>
+                    <span class="logo-subtitle">Interactive</span>
+                </div>
+            </a>
+            
+            <nav class="region-nav">
+                <a href="../index.html">
+                    <i class="fas fa-home"></i>
+                    <span>Accueil</span>
+                </a>
+                <a href="../carte.html">
+                    <i class="fas fa-map"></i>
+                    <span>Carte Interactive</span>
+                </a>
+                <a href="kebili.html" class="active">
+                    <i class="fas fa-tree"></i>
+                    <span>Kébili</span>
+                </a>
+                <a href="#gallery">
+                    <i class="fas fa-images"></i>
+                    <span>Galerie</span>
+                </a>
+            </nav>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Menu Mobile -->
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-header">
+            <div class="logo">
+                <i class="fas fa-map-marked-alt"></i>
+                <span>Tunisie Interactive</span>
+            </div>
+            <button class="mobile-menu-close" id="mobileMenuClose">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="mobile-menu-content">
+            <a href="../index.html">
+                <i class="fas fa-home"></i>
+                <span>Accueil</span>
+            </a>
+            <a href="../carte.html">
+                <i class="fas fa-map"></i>
+                <span>Carte Interactive</span>
+            </a>
+            <a href="kebili.html" class="active">
+                <i class="fas fa-tree"></i>
+                <span>Kébili</span>
+            </a>
+            <a href="#gallery">
+                <i class="fas fa-images"></i>
+                <span>Galerie</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Hero Section avec effet parallaxe -->
+    <section class="region-hero kebili-hero dune-animation">
+        <div class="hero-background-pattern"></div>
+        
+        <div class="hero-content">
+            <h1>Gouvernorat de Kébili</h1>
+            <p class="tagline">Le royaume des oasis et des dattes Deglet Nour, perle du Sahara tunisien</p>
+            
+            <div class="hero-breadcrumb">
+                <a href="../index.html">
+                    <i class="fas fa-home"></i>
+                    <span>Accueil</span>
+                </a>
+                <i class="fas fa-chevron-right"></i>
+                <a href="../carte.html">
+                    <i class="fas fa-map"></i>
+                    <span>Carte Interactive</span>
+                </a>
+                <i class="fas fa-chevron-right"></i>
+                <span>Kébili</span>
+            </div>
+            
+            <div class="scroll-indicator" onclick="scrollToContent()">
+                <div class="scroll-line"></div>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contenu Principal -->
+    <main class="region-content">
+        <div class="container">
+            <!-- Statistiques -->
+            <div class="section-title">
+                <h2>Kébili en <span class="highlight">Chiffres</span></h2>
+                <p class="subtitle">Découvrez les données clés du royaume des oasis</p>
+            </div>
+            
+            <div class="region-stats">
+                <div class="stat-card">
+                    <i class="fas fa-users stat-icon"></i>
+                    <span class="stat-number">156,961</span>
+                    <span class="stat-label">Habitants (2014)</span>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-ruler-combined stat-icon"></i>
+                    <span class="stat-number">22,454</span>
+                    <span class="stat-label">km² de superficie</span>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-city stat-icon"></i>
+                    <span class="stat-number">5</span>
+                    <span class="stat-label">Municipalités</span>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-tree stat-icon"></i>
+                    <span class="stat-number">1.5M</span>
+                    <span class="stat-label">Palmiers dattiers</span>
+                </div>
+            </div>
+
+            <!-- Sites et Patrimoine -->
+            <div class="section-title">
+                <h2>Patrimoine <span class="highlight">Oasien</span></h2>
+                <p class="subtitle">Oasis millénaires, chotts spectaculaires et architecture saharienne</p>
+            </div>
+            
+            <div class="attractions-grid">
+                <!-- Oasis de Kébili -->
+                <div class="attraction-card palm-effect">
+                    <div class="attraction-image">
+                        <img src="../image/ooogbeli.webp" 
+                             alt="Oasis de Kébili"
+                             onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1552465011-b4e30bf7349d?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';">
+                        <div class="attraction-badge oasis-badge">Oasis Millénaire</div>
+                    </div>
+                    <div class="attraction-content">
+                        <h3 class="attraction-title">Oasis de Kébili</h3>
+                        <p class="attraction-description">
+                            Une des plus anciennes oasis du monde, datant de plus de 200,000 ans. 
+                            Système d'irrigation traditionnel (foggaras) et architecture en pisé préservée. 
+                            Écosystème unique où la vie jaillit du désert grâce à une gestion ancestrale de l'eau.
+                        </p>
+                        <div class="attraction-meta">
+                            <span><i class="fas fa-calendar"></i> 200,000 ans</span>
+                            <span><i class="fas fa-water"></i> Foggaras traditionnels</span>
+                            <span><i class="fas fa-history"></i> Patrimoine mondial</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Douz -->
+                <div class="attraction-card camel-effect">
+                    <div class="attraction-image">
+                        <img src="../image/douz-kebili.webp" 
+                             alt="Douz"
+                             onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1503220317375-aaad61436b1b?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';">
+                        <div class="attraction-badge desert-badge">Porte du Sahara</div>
+                    </div>
+                    <div class="attraction-content">
+                        <h3 class="attraction-title">Douz</h3>
+                        <p class="attraction-description">
+                            Ville oasis surnommée "la Porte du Sahara". Célèbre pour son festival international 
+                            du Sahara, son marché aux dromadaires et son artisanat nomade. Point de départ 
+                            idéal pour les excursions dans le Grand Erg Oriental.
+                        </p>
+                        <div class="attraction-meta">
+                            <span><i class="fas fa-camel"></i> Festival du Sahara</span>
+                            <span><i class="fas fa-umbrella-beach"></i> Dunes de sable</span>
+                            <span><i class="fas fa-store"></i> Marché traditionnel</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chott el-Jérid -->
+                <div class="attraction-card chott-effect">
+                    <div class="attraction-image">
+                        <img src="../image/chott-el-jerid.webp" 
+                             alt="Chott el-Jérid"
+                             onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1505118380757-91f5f5632de0?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';">
+                        <div class="attraction-badge saltlake-badge">Lac Salé</div>
+                    </div>
+                    <div class="attraction-content">
+                        <h3 class="attraction-title">Chott el-Jérid</h3>
+                        <p class="attraction-description">
+                            Plus grand lac salé du Sahara tunisien (5,000 km²). Site naturel exceptionnel 
+                            offrant des mirages et des paysages lunaires, surtout au coucher du soleil. 
+                            Écosystème unique abritant une faune et flore adaptées à la salinité extrême.
+                        </p>
+                        <div class="attraction-meta">
+                            <span><i class="fas fa-ruler-horizontal"></i> 5,000 km²</span>
+                            <span><i class="fas fa-water"></i> Lac salé saisonnier</span>
+                            <span><i class="fas fa-eye"></i> Effets de mirage</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ksour de Kébili -->
+                <div class="attraction-card">
+                    <div class="attraction-image">
+                        <img src="../image/ksar-kebili.jpg" 
+                             alt="Ksour de Kébili"
+                             onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';">
+                        <div class="attraction-badge ksar-badge">Architecture Berbère</div>
+                    </div>
+                    <div class="attraction-content">
+                        <h3 class="attraction-title">Ksour de Kébili</h3>
+                        <p class="attraction-description">
+                            Greniers fortifiés traditionnels (ksour) utilisés pour stocker les récoltes. 
+                            Architecture en pisé adaptée au climat désertique, témoin du génie berbère 
+                            dans la conservation des ressources alimentaires en milieu aride.
+                        </p>
+                        <div class="attraction-meta">
+                            <span><i class="fas fa-warehouse"></i> Greniers collectifs</span>
+                            <span><i class="fas fa-history"></i> Architecture traditionnelle</span>
+                            <span><i class="fas fa-shield-alt"></i> Système défensif</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Galerie Photos -->
+            <div class="section-title" id="gallery">
+                <h2>Galerie <span class="highlight">Saharienne</span></h2>
+                <p class="subtitle">Entre palmeraies luxuriantes et paysages désertiques</p>
+            </div>
+            
+            <div class="photo-gallery">
+                <div class="gallery-grid">
+                    <div class="gallery-item" onclick="openModal('../image/palmeraie-kebili.jpg', 'Palmeraies de Kébili')">
+                        <img src="../image/palmeraie-kebili.jpg" 
+                             alt="Palmeraies" 
+                             loading="lazy"
+                             onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1552465011-b4e30bf7349d?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';">
+                        <div class="gallery-overlay">
+                            <span>Palmeraies luxuriantes</span>
+                        </div>
+                    </div>
+                    <div class="gallery-item" onclick="openModal('../image/recolte-dattes.webp', 'Récolte des dattes Deglet Nour')">
+                        <img src="../image/recolte-dattes.webp" 
+                             alt="Récolte des dattes" 
+                             loading="lazy"
+                             onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1597843786271-1027c3c4f0a5?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';">
+                        <div class="gallery-overlay">
+                            <span>Récolte des dattes</span>
+                        </div>
+                    </div>
+                    <div class="gallery-item" onclick="openModal('../image/oasis-kebili.webp', 'Vie oasienne traditionnelle')">
+                        <img src="../image/oasis-kebili.webp" 
+                             alt="Vie oasienne" 
+                             loading="lazy"
+                             onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';">
+                        <div class="gallery-overlay">
+                            <span>Vie oasienne</span>
+                        </div>
+                    </div>
+                    <div class="gallery-item" onclick="openModal('../image/artisanat-kebili.webp', 'Artisanat traditionnel')">
+                        <img src="../image/artisanat-kebili.webp" 
+                             alt="Artisanat" 
+                             loading="lazy"
+                             onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1561361513-2d000a50f0dc?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';">
+                        <div class="gallery-overlay">
+                            <span>Artisanat local</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Économie et Développement -->
+            <div class="section-title">
+                <h2>Économie <span class="highlight">&</span> Développement</h2>
+                <p class="subtitle">Entre traditions ancestrales et développement moderne</p>
+            </div>
+            
+            <div class="economy-grid">
+                <div class="sector-card date-effect">
+                    <i class="fas fa-tree sector-icon"></i>
+                    <h3 class="sector-title">Phoeniciculture</h3>
+                    <p class="sector-description">
+                        Première région productrice de dattes Deglet Nour en Tunisie. Plus de 1.5 million 
+                        de palmiers dattiers et techniques de culture traditionnelles préservées depuis 
+                        des générations.
+                    </p>
+                </div>
+                <div class="sector-card">
+                    <i class="fas fa-seedling sector-icon"></i>
+                    <h3 class="sector-title">Agriculture Oasienne</h3>
+                    <p class="sector-description">
+                        Culture maraîchère sous palmiers (légumes primeurs), arboriculture (grenadiers, 
+                        abricotiers) et systèmes d'irrigation ancestraux (foggaras) optimisant la ressource en eau.
+                    </p>
+                </div>
+                <div class="sector-card">
+                    <i class="fas fa-hotel sector-icon"></i>
+                    <h3 class="sector-title">Tourisme Saharien</h3>
+                    <p class="sector-description">
+                        Tourisme écologique dans les dunes, randonnées chamelières, tourisme thermal 
+                        (sources chaudes) et tourisme culturel berbère dans le respect des traditions locales.
+                    </p>
+                </div>
+                <div class="sector-card">
+                    <i class="fas fa-industry sector-icon"></i>
+                    <h3 class="sector-title">Transformation</h3>
+                    <p class="sector-description">
+                        Unités de conditionnement et de transformation des dattes, conserveries modernes, 
+                        production de dattes fourrées et dérivés du palmier valorisant la production locale.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Culture et Traditions -->
+            <div class="section-title">
+                <h2>Culture <span class="highlight">&</span> Traditions</h2>
+                <p class="subtitle">Héritage oasien millénaire et vie saharienne</p>
+            </div>
+            
+            <div class="traditions-grid">
+                <div class="tradition-card craft-effect">
+                    <div class="tradition-icon">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <div class="tradition-content">
+                        <h4>Cuisine Oasienne</h4>
+                        <p>
+                            Plats typiques : Couscous aux dattes sucré-salé, Méchoui de mouton, Pain tabouna 
+                            cuit sous sable, Dattes farcies aux amandes, Baghrir (crêpes), Thé aux pignons 
+                            et menthe fraîche.
+                        </p>
+                    </div>
+                </div>
+                <div class="tradition-card">
+                    <div class="tradition-icon">
+                        <i class="fas fa-music"></i>
+                    </div>
+                    <div class="tradition-content">
+                        <h4>Festivals et Traditions</h4>
+                        <p>
+                            Festival International du Sahara de Douz, Fête des Dattes annuelle, Moussem des Oasis, 
+                            Cérémonies traditionnelles berbères et courses de dromadaires dans les dunes.
+                        </p>
+                    </div>
+                </div>
+                <div class="tradition-card">
+                    <div class="tradition-icon">
+                        <i class="fas fa-tshirt"></i>
+                    </div>
+                    <div class="tradition-content">
+                        <h4>Artisanat Local</h4>
+                        <p>
+                            Tapis berbères aux motifs géométriques, vannerie en feuilles de palmier tressées, 
+                            poterie oasienne, bijoux en argent filigrané, vêtements traditionnels brodés de fils d'or.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Nature et Environnement -->
+            <div class="section-title">
+                <h2>Nature <span class="highlight">&</span> Environnement</h2>
+                <p class="subtitle">Écosystèmes sahariens uniques et fragiles</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fas fa-tree feature-icon"></i>
+                    <h3 class="feature-title">Oasis et Palmeraies</h3>
+                    <p class="feature-description">
+                        Écosystèmes uniques avec systèmes d'irrigation ancestraux (foggaras). Biodiversité 
+                        préservée sous couvert palmier créant des microclimats au cœur du désert.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-water feature-icon"></i>
+                    <h3 class="feature-title">Chotts et Zones Humides</h3>
+                    <p class="feature-description">
+                        Chott el-Jérid et Chott el-Gharsa, lacs salés abritant une faune et flore adaptées 
+                        à la salinité élevée. Sites d'observation ornithologique et paysages surréalistes.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-wind feature-icon"></i>
+                    <h3 class="feature-title">Dunes et Erg Oriental</h3>
+                    <p class="feature-description">
+                        Grandes dunes de sable du Grand Erg Oriental, paysages désertiques variés et 
+                        écosystèmes sahariens fragiles à préserver. Terrain de jeu pour les amateurs 
+                        d'aventure et de photographie.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Dattes Deglet Nour -->
+            <div class="section-title">
+                <h2>Or <span class="highlight">Blond</span> du Sahara</h2>
+                <p class="subtitle">La datte Deglet Nour, trésor national</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fas fa-award feature-icon"></i>
+                    <h3 class="feature-title">Qualité Exceptionnelle</h3>
+                    <p class="feature-description">
+                        Datte Deglet Nour ("Doigt de Lumière") réputée pour sa texture fondante, sa saveur 
+                        délicate et sa richesse nutritionnelle. Label de qualité reconnu internationalement.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-seedling feature-icon"></i>
+                    <h3 class="feature-title">Culture Traditionnelle</h3>
+                    <p class="feature-description">
+                        Techniques ancestrales de pollinisation manuelle, irrigation par foggaras, récolte 
+                        minutieuse à la main. Savoir-faire transmis de génération en génération dans les oasis.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-globe feature-icon"></i>
+                    <h3 class="feature-title">Exportation Mondiale</h3>
+                    <p class="feature-description">
+                        Premier produit d'exportation agricole tunisien. Commercialisée dans plus de 60 pays, 
+                        la datte Deglet Nour est un ambassadeur de la Tunisie à travers le monde.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Tourisme et Aventure -->
+            <div class="section-title">
+                <h2>Aventure <span class="highlight">Saharienne</span></h2>
+                <p class="subtitle">Expériences uniques dans le désert tunisien</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fas fa-camel feature-icon"></i>
+                    <h3 class="feature-title">Randonnées Chamelières</h3>
+                    <p class="feature-description">
+                        Treks dans les dunes à dos de dromadaire, nuits sous les étoiles dans des bivouacs 
+                        traditionnels, découverte du mode de vie nomade et des techniques de survie en milieu désertique.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-car feature-icon"></i>
+                    <h3 class="feature-title">Excursions 4x4</h3>
+                    <p class="feature-description">
+                        Circuits dans le Grand Erg Oriental, traversée du Chott el-Jérid, découverte des 
+                        oasis isolées et des sites naturels spectaculaires accessibles uniquement en véhicule tout-terrain.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-campground feature-icon"></i>
+                    <h3 class="feature-title">Écotourisme</h3>
+                    <p class="feature-description">
+                        Tourisme responsable respectueux de l'environnement désertique fragile, découverte 
+                        des écosystèmes oasiens, participation à la préservation du patrimoine naturel et culturel.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Architecture et Urbanisme -->
+            <div class="section-title">
+                <h2>Architecture <span class="highlight">Saharienne</span></h2>
+                <p class="subtitle">Génie constructif adapté au milieu désertique</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fas fa-home feature-icon"></i>
+                    <h3 class="feature-title">Habitat Oasien</h3>
+                    <p class="feature-description">
+                        Maisons en pisé (terre crue) aux murs épais pour l'isolation thermique, cours 
+                        intérieures ombragées, architecture bioclimatique naturelle adaptée aux extrêmes 
+                        de température du désert.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-water feature-icon"></i>
+                    <h3 class="feature-title">Systèmes Hydrauliques</h3>
+                    <p class="feature-description">
+                        Foggaras (galeries drainantes souterraines), puits traditionnels, seguias (canaux 
+                        d'irrigation), techniques ancestrales de gestion et de partage de l'eau en milieu aride.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-warehouse feature-icon"></i>
+                    <h3 class="feature-title">Ksour et Ghorfas</h3>
+                    <p class="feature-description">
+                        Greniers collectifs fortifiés pour le stockage des récoltes et des biens précieux. 
+                        Architecture défensive témoignant de l'organisation sociale des communautés oasiennes.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer Modernisé -->
+    <footer class="region-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="footer-logo">
+                        <i class="fas fa-map-marked-alt"></i>
+                        <div>
+                            <span class="footer-logo-title">Tunisie</span>
+                            <span class="footer-logo-subtitle">Interactive</span>
+                        </div>
+                    </div>
+                    <p class="footer-description">
+                        Explorez la richesse culturelle, <br> historique et géographique de la Tunisie. <br>
+                        Découvrez chaque région avec  <br> nos guides détaillés et cartes interactives.
+                    </p>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Régions Sahariennes</h4>
+                    <ul class="footer-links">
+                        <li><a href="tataouine.html">Tataouine</a></li>
+                        <li><a href="mednine.html">Médenine</a></li>
+                        <li><a href="tozeur.html">Tozeur</a></li>
+                        <li><a href="gabes.html">Gabès</a></li>
+                        <li><a href="zarzis.html">Zarzis</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <div class="footer-contact">
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Kébili, Tunisie</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <span>emnagarci@tunisie-interactive.tn</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <span>+216 51799433</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div class="copyright">
+                    <p>&copy; 2024 Tunisie Interactive. Tous droits réservés.</p>
+                </div>
+                <a href="#" class="back-to-top" onclick="scrollToTop()">
+                    <i class="fas fa-arrow-up"></i>
+                    <span>Retour en haut</span>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal pour les images -->
+    <div class="modal" id="imageModal">
+        <span class="close-modal" onclick="closeModal()">&times;</span>
+        <div class="modal-content">
+            <img id="modalImage" src="" alt="">
+            <div id="modalCaption" style="color: white; text-align: center; padding: 15px; font-size: 1.2rem;"></div>
+        </div>
+    </div>
+
+    <script>
+        // ========== MENU MOBILE ==========
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mobileMenuClose = document.getElementById('mobileMenuClose');
+        
+        if (mobileMenuBtn) {
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            });
+        }
+        
+        if (mobileMenuClose) {
+            mobileMenuClose.addEventListener('click', () => {
+                mobileMenu.classList.remove('active');
+                document.body.style.overflow = '';
+            });
+        }
+        
+        // Fermer le menu en cliquant sur un lien
+        document.querySelectorAll('.mobile-menu-content a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('active');
+                document.body.style.overflow = '';
+            });
+        });
+        
+        // ========== GESTION DES IMAGES ==========
+        function checkImages() {
+            console.log('🔍 Vérification des images Kébili...');
+            
+            const images = document.querySelectorAll('img[src*="../image/"]');
+            images.forEach(img => {
+                const testImage = new Image();
+                testImage.onload = function() {
+                    console.log(`✅ Image chargée: ${img.src}`);
+                };
+                testImage.onerror = function() {
+                    console.warn(`⚠️ Image non trouvée: ${img.src}`);
+                    
+                    // Déterminer le type d'image pour choisir un fallback approprié
+                    const altText = img.alt.toLowerCase();
+                    let fallbackUrl;
+                    
+                    if (altText.includes('oasis') || altText.includes('kebili')) {
+                        fallbackUrl = 'https://images.unsplash.com/photo-1552465011-b4e30bf7349d?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';
+                    } else if (altText.includes('douz') || altText.includes('sahara')) {
+                        fallbackUrl = 'https://images.unsplash.com/photo-1503220317375-aaad61436b1b?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';
+                    } else if (altText.includes('chott') || altText.includes('jerid')) {
+                        fallbackUrl = 'https://images.unsplash.com/photo-1505118380757-91f5f5632de0?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';
+                    } else if (altText.includes('ksour') || altText.includes('ksar')) {
+                        fallbackUrl = 'https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';
+                    } else if (altText.includes('palmeraie') || altText.includes('luxuriantes')) {
+                        fallbackUrl = 'https://images.unsplash.com/photo-1552465011-b4e30bf7349d?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';
+                    } else if (altText.includes('récolte') || altText.includes('dattes')) {
+                        fallbackUrl = 'https://images.unsplash.com/photo-1597843786271-1027c3c4f0a5?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';
+                    } else if (altText.includes('vie') || altText.includes('oasienne')) {
+                        fallbackUrl = 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';
+                    } else if (altText.includes('artisanat') || altText.includes('local')) {
+                        fallbackUrl = 'https://images.unsplash.com/photo-1561361513-2d000a50f0dc?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';
+                    } else {
+                        fallbackUrl = 'https://images.unsplash.com/photo-1552465011-b4e30bf7349d?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';
+                    }
+                    
+                    img.src = fallbackUrl;
+                };
+                testImage.src = img.src;
+            });
+        }
+        
+        // ========== MODAL PHOTOS ==========
+        function openModal(imageSrc, caption) {
+            const modal = document.getElementById('imageModal');
+            const modalImage = document.getElementById('modalImage');
+            const modalCaption = document.getElementById('modalCaption');
+            
+            // Vérifier si l'image existe
+            const testImage = new Image();
+            testImage.onload = function() {
+                modalImage.src = imageSrc;
+                modalImage.alt = caption;
+                modalCaption.textContent = caption;
+                modal.style.display = 'flex';
+                document.body.style.overflow = 'hidden';
+            };
+            testImage.onerror = function() {
+                // Si l'image n'existe pas, utiliser une image de fallback
+                modalImage.src = 'https://images.unsplash.com/photo-1552465011-b4e30bf7349d?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80';
+                modalImage.alt = 'Kébili, Tunisie';
+                modalCaption.textContent = caption || 'Kébili, royaume des oasis';
+                modal.style.display = 'flex';
+                document.body.style.overflow = 'hidden';
+            };
+            testImage.src = imageSrc;
+        }
+        
+        function closeModal() {
+            const modal = document.getElementById('imageModal');
+            modal.style.display = 'none';
+            document.body.style.overflow = '';
+        }
+        
+        // Fermer le modal avec ESC
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeModal();
+        });
+        
+        // Fermer le modal en cliquant à l'extérieur
+        document.getElementById('imageModal').addEventListener('click', (e) => {
+            if (e.target === document.getElementById('imageModal')) {
+                closeModal();
+            }
+        });
+        
+        // ========== SCROLL FUNCTIONS ==========
+        function scrollToContent() {
+            document.querySelector('.region-content').scrollIntoView({ 
+                behavior: 'smooth' 
+            });
+        }
+        
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+        
+        // ========== THÈME SOMBRE/CLAIR ==========
+        const themeToggle = document.createElement('button');
+        themeToggle.className = 'theme-toggle';
+        themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+        themeToggle.style.position = 'fixed';
+        themeToggle.style.bottom = '20px';
+        themeToggle.style.right = '20px';
+        themeToggle.style.zIndex = '1000';
+        themeToggle.style.width = '50px';
+        themeToggle.style.height = '50px';
+        themeToggle.style.borderRadius = '50%';
+        themeToggle.style.background = '#d68910';
+        themeToggle.style.border = 'none';
+        themeToggle.style.color = 'white';
+        themeToggle.style.fontSize = '1.2rem';
+        themeToggle.style.cursor = 'pointer';
+        themeToggle.style.boxShadow = '0 4px 15px rgba(214, 137, 16, 0.3)';
+        themeToggle.style.transition = 'all 0.3s ease';
+        document.body.appendChild(themeToggle);
+        
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark-theme');
+            const icon = themeToggle.querySelector('i');
+            if (document.body.classList.contains('dark-theme')) {
+                icon.className = 'fas fa-sun';
+                themeToggle.style.background = '#f39c12';
+            } else {
+                icon.className = 'fas fa-moon';
+                themeToggle.style.background = '#d68910';
+            }
+        });
+        
+        // ========== SMOOTH SCROLL ==========
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href === '#') return;
+                
+                const targetElement = document.querySelector(href);
+                if (targetElement) {
+                    e.preventDefault();
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // ========== ANIMATION AU SCROLL ==========
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animated');
+                    if (entry.target.classList.contains('attraction-card')) {
+                        entry.target.style.animationDelay = Math.random() * 0.5 + 's';
+                    }
+                }
+            });
+        }, observerOptions);
+        
+        // Observer les éléments à animer
+        document.querySelectorAll('.stat-card, .attraction-card, .sector-card, .tradition-card, .feature-card').forEach(el => {
+            observer.observe(el);
+        });
+        
+        // ========== INITIALISATION ==========
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('🌴 Page Kébili chargée');
+            checkImages();
+            
+            // Ajouter des délais d'animation différents pour chaque carte
+            document.querySelectorAll('.attraction-card').forEach((card, index) => {
+                card.style.animationDelay = `${index * 0.1}s`;
+            });
+            
+            // Animation spéciale pour les effets de palmier et de chott
+            const palmEffects = document.querySelectorAll('.palm-effect');
+            const chottEffects = document.querySelectorAll('.chott-effect');
+            
+            palmEffects.forEach((card, index) => {
+                card.style.animationDelay = `${index * 1}s`;
+            });
+            
+            chottEffects.forEach((card, index) => {
+                card.style.animationDelay = `${index * 1.5}s`;
+            });
+        });
+        
+        // ========== CONSOLE LOG UTILE ==========
+        console.log(`
+        🌴 Kébili - Royaume des Oasis
+        📍 Structure des images :
+        - Dossier: ../image/ (oasis-kebili.webp, douz-kebili.webp, etc.)
+        
+        💡 Conseil :
+        1. Vérifiez que les images sont dans le dossier "../image/"
+        2. Noms des fichiers: 
+           - oasis-kebili.webp
+           - douz-kebili.webp
+           - chott-el-jerid.webp
+           - ksar-kebili.jpg
+           - palmeraie-kebili.jpg
+           - etc.
+        3. Taille optimale: 600x400px pour les cartes, 1200x800px pour le hero
+        
+        🎨 Couleurs dominantes : Orange doré (#d68910) pour le désert et les dattes
+        🌵 Éléments spécifiques : Effets dunes, palmiers, mirages, dromadaires
+        🏜️ Patrimoine : Oasis millénaire, Douz "Porte du Sahara", Chott el-Jérid, Ksour berbères
+        `);
+    </script>
+</body>
+</html>

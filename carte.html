@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carte Interactive - Tunisie Interactive</title>
+    <!-- IMPORTANT: Charger d'abord le CSS principal, puis le CSS spécifique à la carte -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style1.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="image/OIP.webp">
+</head>
+<body>
+    <!-- Header -->
+    <header class="main-header">
+        <div class="container header-container">
+            <div class="header-logo">
+                <a href="index.html" class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-map-marked-alt"></i>
+                    </div>
+                    <div class="logo-text">
+                        <span class="logo-title">Tunisie</span>
+                        <span class="logo-subtitle">Interactive</span>
+                    </div>
+                </a>
+            </div>
+
+            <nav class="header-nav">
+                <ul class="nav-list">
+                    <li class="nav-item">
+                        <a href="index.html" class="nav-link">
+                            <i class="fas fa-home"></i>
+                            <span>Accueil</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="carte.html" class="nav-link active">
+                            <i class="fas fa-map"></i>
+                            <span>Carte Interactive</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="index.html#video-section" class="nav-link">
+                            <i class="fas fa-play-circle"></i>
+                            <span>Vidéo</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="index.html#discover" class="nav-link">
+                            <i class="fas fa-compass"></i>
+                            <span>Découvrir</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="header-actions">
+                <button class="theme-toggle" id="themeToggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button class="mobile-toggle" id="mobileToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation Mobile -->
+    <div class="mobile-nav" id="mobileNav">
+        <div class="mobile-nav-header">
+            <div class="mobile-logo">
+                <i class="fas fa-map-marked-alt"></i>
+                <span>Tunisie Interactive</span>
+            </div>
+            <button class="mobile-close" id="mobileClose">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <nav class="mobile-nav-menu">
+            <a href="index.html" class="mobile-nav-link">
+                <i class="fas fa-home"></i>
+                <span>Accueil</span>
+            </a>
+            <a href="carte.html" class="mobile-nav-link active">
+                <i class="fas fa-map"></i>
+                <span>Carte Interactive</span>
+            </a>
+            <a href="index.html#video-section" class="mobile-nav-link">
+                <i class="fas fa-play-circle"></i>
+                <span>Vidéo</span>
+            </a>
+            <a href="index.html#discover" class="mobile-nav-link">
+                <i class="fas fa-compass"></i>
+                <span>Découvrir</span>
+            </a>
+        </nav>
+    </div>
+
+    <!-- Section Carte Interactive -->
+    <section class="carte-section">
+        <div class="container">
+            <div class="carte-container">
+                <div class="carte-header">
+                    <span class="section-subtitle">Navigation Interactive</span>
+                    <h1 class="section-title">Carte Interactive de <span class="text-gradient">la Tunisie</span></h1>
+                    <p class="section-description">
+                        Explorez les 24 gouvernorats tunisiens en cliquant sur la carte interactive ci-dessous
+                    </p>
+                </div>
+                
+                <div class="carte-wrapper">
+                    <!-- Conteneur de la carte avec l'image map -->
+                    <div class="carte-image-container">
+                        <img src="image/carte de tunisie.webp" 
+                             alt="Carte des gouvernorats de Tunisie" 
+                             id="tunisiaMap" 
+                             usemap="#regions">
+                        
+                        <!-- Tooltip pour afficher le nom du gouvernorat -->
+                        <div class="carte-tooltip" id="mapTooltip"></div>
+                        
+                        <!-- Image Map avec les coordonnées EXACTES (non modifiées) -->
+                        <map name="regions">
+                           <area shape="rect" coords="216,51,235,32"  href="regions/ariana.html" alt="Ariana">
+                    <area shape="poly" coords="207,72,205,82,232,94,237,71,232,65" href="regions/benarous.html" alt="Ben arous">
+                    <area shape="rect" coords="177,92,140,64" href="regions/beja.html" alt="Béja">
+                    <area shape="rect" coords="156,19,209,43"  href="regions/bizerte.html" alt="Bizerte">
+                    <area shape="rect" coords="214,376,179,320" href="regions/gabes.html" alt="Gabes">
+                    <area shape="rect" coords="147,300,77,265" href="regions/gafsa.html" alt="Gafsa">
+                    <area shape="rect" coords="79,68,132,92" href="regions/jendouba.html" alt="Jendouba">
+                    <area shape="rect" coords="220,186,175,155"href="regions/kairouan.html" alt="kairouan">
+                    <area shape="rect" coords="135,226,86,191" href="regions/kasserine.html" alt="Kasserine">
+                    <area shape="rect" coords="130,149,81,114" href="regions/kef.html" alt="Kef">
+                    <area shape="rect" coords="164,433,70,354" href="regions/kebili.html" alt="Kebili">
+                    <area shape="rect" coords="284,207,237,188" href="regions/mahdia.html" alt="Mahdia">
+                    <area shape="rect" coords="219,84,237,69" href="regions/manouba.html" alt="Manouba">
+                    <area shape="poly" coords="239,376,299,360,327,447" href="regions/mednine.html" alt="Medenine">
+                    <area shape="rect" coords="298,177,259,160" href="regions/monastir.html" alt="Monastir">
+                    <area shape="rect" coords="250,88,286,52" href="regions/nabeul.html" alt="Nabeul">
+                    <area shape="rect" coords="262,264,209,238" href="regions/sfax.html" alt="Sfax">
+                    <area shape="rect" coords="194,271,159,215"  href="regions/sidibouzid.html" alt="Sidi bouzid">
+                    <area shape="rect" coords="178,135,143,113" href="regions/siliana.html" alt="Siliana">
+                    <area shape="rect" coords="250,167,233,118" href="regions/sousse.html" alt="Sousse">
+                    <area shape="rect" coords="229,616,146,452" href="regions/tatouaine.html" alt="Tataouine">
+                    <area shape="circle" coords="46,331,31" href="regions/tozeur.html" alt="Tozeur">
+                    <area shape="rect" coords="216,68,234,53" href="regions/tunis.html" alt="Tunis">
+                    <area shape="rect" coords="192,117,226,93" href="regions/Zaghouan.html" alt="Zaghouan">
+                        </map>
+                    </div>
+                </div>
+                
+                <div class="carte-instructions">
+                    <i class="fas fa-mouse-pointer"></i>
+                    <p>Cliquez sur un gouvernorat de la carte pour explorer ses informations détaillées</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="footer-logo">
+                        <i class="fas fa-map-marked-alt"></i>
+                        <div>
+                            <span class="footer-logo-title">Tunisie</span>
+                            <span class="footer-logo-subtitle">Interactive</span>
+                        </div>
+                    </div>
+                    <p class="footer-description">
+                        Votre guide numérique pour découvrir la richesse culturelle, 
+                        historique et géographique de la Tunisie.
+                    </p>
+                </div>
+                
+                <div class="footer-col">
+                    <h4 class="footer-title">Navigation</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Accueil</a></li>
+                        <li><a href="carte.html">Carte Interactive</a></li>
+                        <li><a href="index.html#video-section">Vidéos</a></li>
+                        <li><a href="index.html#discover">Découvrir</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4 class="footer-title">Contact</h4>
+                    <div class="footer-contact">
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Avenue Habib Bourguiba, Tunis</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <span>emnagarci@tunisie-interactive.tn</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <span>+216 51 799 433</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h4 class="footer-title">Newsletter</h4>
+                    <p class="footer-newsletter-text">
+                        Recevez les dernières actualités et découvertes sur la Tunisie.
+                    </p>
+                    <form class="newsletter-form">
+                        <div class="input-group">
+                            <input type="email" placeholder="Votre adresse email" required>
+                            <button type="submit">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </div>
+                        <p class="form-note">
+                            <i class="fas fa-lock"></i>
+                            Vos données sont sécurisées
+                        </p>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div class="footer-copyright">
+                    <p>&copy; 2024 Tunisie Interactive. Tous droits réservés.</p>
+                </div>
+                <div class="footer-legal">
+                    <a href="#">Politique de confidentialité</a>
+                    <a href="#">Conditions d'utilisation</a>
+                    <a href="#">Mentions légales</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // ===== GESTION DU MENU MOBILE =====
+            const mobileToggle = document.getElementById('mobileToggle');
+            const mobileNav = document.getElementById('mobileNav');
+            const mobileClose = document.getElementById('mobileClose');
+            
+            function openMobileNav() {
+                mobileNav.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+            
+            function closeMobileNav() {
+                mobileNav.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+            
+            mobileToggle.addEventListener('click', openMobileNav);
+            mobileClose.addEventListener('click', closeMobileNav);
+            
+            // Fermer la navigation mobile en cliquant sur un lien
+            document.querySelectorAll('.mobile-nav-link').forEach(link => {
+                link.addEventListener('click', closeMobileNav);
+            });
+            
+            // ===== GESTION DU THÈME =====
+            const themeToggle = document.getElementById('themeToggle');
+            
+            // Charger le thème sauvegardé
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'dark') {
+                document.body.classList.add('dark-theme');
+                themeToggle.querySelector('i').className = 'fas fa-sun';
+            }
+            
+            themeToggle.addEventListener('click', () => {
+                document.body.classList.toggle('dark-theme');
+                const icon = themeToggle.querySelector('i');
+                if (document.body.classList.contains('dark-theme')) {
+                    icon.className = 'fas fa-sun';
+                    localStorage.setItem('theme', 'dark');
+                } else {
+                    icon.className = 'fas fa-moon';
+                    localStorage.setItem('theme', 'light');
+                }
+            });
+            
+            // ===== GESTION DE LA CARTE INTERACTIVE =====
+            const map = document.getElementById('tunisiaMap');
+            const tooltip = document.getElementById('mapTooltip');
+            const areas = document.querySelectorAll('area');
+            
+            // Gestion des zones cliquables (areas)
+            areas.forEach(area => {
+                // Afficher le tooltip au survol
+                area.addEventListener('mouseenter', function(e) {
+                    const region = this.getAttribute('alt');
+                    const coords = this.getAttribute('coords').split(',');
+                    
+                    // Calcul de la position pour le tooltip
+                    let x = 0, y = 0, count = 0;
+                    
+                    if (this.getAttribute('shape') === 'circle') {
+                        // Pour les cercles: prendre le centre
+                        x = parseInt(coords[0]);
+                        y = parseInt(coords[1]);
+                    } else {
+                        // Pour les polygones: calculer le centre moyen
+                        for (let i = 0; i < coords.length; i += 2) {
+                            if (coords[i + 1]) {
+                                x += parseInt(coords[i]);
+                                y += parseInt(coords[i + 1]);
+                                count++;
+                            }
+                        }
+                        if (count > 0) {
+                            x = Math.round(x / count);
+                            y = Math.round(y / count);
+                        }
+                    }
+                    
+                    // Obtenir les dimensions de l'image
+                    const rect = map.getBoundingClientRect();
+                    const scaleX = rect.width / map.naturalWidth;
+                    const scaleY = rect.height / map.naturalHeight;
+                    
+                    // Ajuster les coordonnées selon l'échelle
+                    const adjustedX = x * scaleX;
+                    const adjustedY = y * scaleY;
+                    
+                    // Positionner le tooltip
+                    tooltip.textContent = region;
+                    tooltip.style.left = adjustedX + 'px';
+                    tooltip.style.top = (adjustedY - 40) + 'px';
+                    tooltip.style.opacity = '1';
+                    
+                    // Effet de highlight sur la carte
+                    map.style.filter = 'brightness(1.05)';
+                });
+                
+                area.addEventListener('mouseleave', function() {
+                    tooltip.style.opacity = '0';
+                    map.style.filter = 'brightness(1)';
+                });
+                
+                // Effet de clic
+                area.addEventListener('click', function(e) {
+                    const region = this.getAttribute('alt');
+                    console.log('Navigation vers:', region);
+                });
+            });
+            
+            // Recalculer la position du tooltip lors du redimensionnement
+            let resizeTimer;
+            window.addEventListener('resize', function() {
+                clearTimeout(resizeTimer);
+                resizeTimer = setTimeout(function() {
+                    tooltip.style.opacity = '0';
+                }, 250);
+            });
+            
+            // ===== SMOOTH SCROLL =====
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    const href = this.getAttribute('href');
+                    if (href === '#') return;
+                    
+                    const targetElement = document.querySelector(href);
+                    if (targetElement) {
+                        e.preventDefault();
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+            
+            // ===== NAVIGATION ACTIVE =====
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', function() {
+                    document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+        });
+        
+    </script>
+</body>
+</html>

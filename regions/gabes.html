@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gabès - Oasis Littorale Unique | Tunisie Interactive</title>
+    
+    <!-- Styles modernisés -->
+    <link rel="stylesheet" href="styleregion.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Styles spécifiques Gabès -->
+    <style>
+        .gabes-hero {
+            background: 
+                linear-gradient(rgba(153, 196, 84, 0.85), rgba(234, 236, 103, 0.8)),
+                url('../image/oasis\ gabes.jpg') no-repeat center center;
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        
+        .oasis-badge {
+            background: linear-gradient(135deg, #27ae60, #2ecc71);
+        }
+        
+        .cultural-badge {
+            background: linear-gradient(135deg, #9b59b6, #8e44ad);
+        }
+        
+        .troglodyte-badge {
+            background: linear-gradient(135deg, #e67e22, #d35400);
+        }
+        
+        .port-badge {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+        }
+        
+        .industry-badge {
+            background: linear-gradient(135deg, #95a5a6, #7f8c8d);
+        }
+        
+        /* Animation pour l'oasis */
+        @keyframes oasisSway {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            25% { transform: translateY(-3px) rotate(-1deg); }
+            75% { transform: translateY(3px) rotate(1deg); }
+        }
+        
+        .oasis-animation {
+            animation: oasisSway 15s ease-in-out infinite;
+        }
+        
+        /* Effet pour l'eau des oasis */
+        .water-effect {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .water-effect::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(52, 152, 219, 0.1), transparent);
+            animation: waterFlow 8s linear infinite;
+        }
+        
+        @keyframes waterFlow {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+        
+        /* Effet pour les palmiers */
+        .palm-effect {
+            position: relative;
+        }
+        
+        .palm-effect::after {
+            content: '🌴';
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            font-size: 1.8rem;
+            opacity: 0.3;
+            animation: palmSway 6s ease-in-out infinite;
+        }
+        
+        @keyframes palmSway {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(5deg); }
+            75% { transform: rotate(-5deg); }
+        }
+        
+        /* Effet pour la mer */
+        .sea-effect {
+            position: relative;
+        }
+        
+        .sea-effect::before {
+            content: '🌊';
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            font-size: 1.5rem;
+            opacity: 0.3;
+            animation: waveMotion 4s ease-in-out infinite;
+        }
+        
+        @keyframes waveMotion {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-5px) rotate(5deg); }
+        }
+        
+        /* Effet pour les habitations troglodytes */
+        .cave-effect {
+            position: relative;
+        }
+        
+        .cave-effect::after {
+            content: '🕳️';
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            font-size: 1.5rem;
+            opacity: 0.3;
+            animation: caveGlow 5s ease-in-out infinite;
+        }
+        
+        @keyframes caveGlow {
+            0%, 100% { transform: scale(1); opacity: 0.3; }
+            50% { transform: scale(1.2); opacity: 0.6; }
+        }
+        
+        /* Effet pour l'industrie chimique */
+        .industry-effect {
+            position: relative;
+        }
+        
+        .industry-effect::before {
+            content: '⚗️';
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-size: 1.5rem;
+            opacity: 0.3;
+            animation: chemistryBubble 4s ease-in-out infinite;
+        }
+        
+        @keyframes chemistryBubble {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-5px) scale(1.1); }
+        }
+        
+        /* Couleurs spécifiques pour Gabès */
+        .highlight {
+            color: #2ecc71;
+        }
+        
+        .stat-card {
+            border-top: 4px solid #2ecc71;
+        }
+        
+        .attraction-card:hover {
+            box-shadow: 0 10px 30px rgba(46, 204, 113, 0.2);
+        }
+        
+        /* Effet pour les dattes */
+        .date-effect {
+            position: relative;
+        }
+        
+        .date-effect::after {
+            content: '🌴';
+            position: absolute;
+            bottom: 10px;
+            left: 10px;
+            font-size: 1.2rem;
+            opacity: 0.3;
+            animation: dateGrow 6s ease-in-out infinite;
+        }
+        
+        @keyframes dateGrow {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        /* Effet pour les poissons */
+        .fish-effect {
+            position: relative;
+        }
+        
+        .fish-effect::before {
+            content: '🐠';
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-size: 1.5rem;
+            opacity: 0.3;
+            animation: fishSwim 5s ease-in-out infinite;
+        }
+        
+        @keyframes fishSwim {
+            0%, 100% { transform: translateX(0) rotate(0deg); }
+            25% { transform: translateX(5px) rotate(10deg); }
+            75% { transform: translateX(-5px) rotate(-10deg); }
+        }
+        
+        /* Effet pour les étoiles (Star Wars) */
+        .star-effect {
+            position: relative;
+        }
+        
+        .star-effect::after {
+            content: '⭐';
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            font-size: 1.2rem;
+            opacity: 0.3;
+            animation: starTwinkle 3s ease-in-out infinite;
+        }
+        
+        @keyframes starTwinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.2); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Modernisé -->
+    <header class="region-header">
+        <div class="container header-container">
+            <a href="../index.html" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-map-marked-alt"></i>
+                </div>
+                <div class="logo-text">
+                    <span class="logo-title">Tunisie</span>
+                    <span class="logo-subtitle">Interactive</span>
+                </div>
+            </a>
+            
+            <nav class="region-nav">
+                <a href="../index.html">
+                    <i class="fas fa-home"></i>
+                    <span>Accueil</span>
+                </a>
+                <a href="../carte.html">
+                    <i class="fas fa-map"></i>
+                    <span>Carte Interactive</span>
+                </a>
+                <a href="gabes.html" class="active">
+                    <i class="fas fa-tree"></i>
+                    <span>Gabès</span>
+                </a>
+                <a href="#gallery">
+                    <i class="fas fa-images"></i>
+                    <span>Galerie</span>
+                </a>
+            </nav>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Menu Mobile -->
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-header">
+            <div class="logo">
+                <i class="fas fa-map-marked-alt"></i>
+                <span>Tunisie Interactive</span>
+            </div>
+            <button class="mobile-menu-close" id="mobileMenuClose">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="mobile-menu-content">
+            <a href="../index.html">
+                <i class="fas fa-home"></i>
+                <span>Accueil</span>
+            </a>
+            <a href="../carte.html">
+                <i class="fas fa-map"></i>
+                <span>Carte Interactive</span>
+            </a>
+            <a href="gabes.html" class="active">
+                <i class="fas fa-tree"></i>
+                <span>Gabès</span>
+            </a>
+            <a href="#gallery">
+                <i class="fas fa-images"></i>
+                    <span>Galerie</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Hero Section avec effet parallaxe -->
+    <section class="region-hero gabes-hero oasis-animation">
+        <div class="hero-background-pattern"></div>
+        
+        <div class="hero-content">
+            <h1>Gouvernorat de Gabès</h1>
+            <p class="tagline">La seule oasis littorale de la Méditerranée, où le désert rencontre la mer</p>
+            
+            <div class="hero-breadcrumb">
+                <a href="../index.html">
+                    <i class="fas fa-home"></i>
+                    <span>Accueil</span>
+                </a>
+                <i class="fas fa-chevron-right"></i>
+                <a href="../carte.html">
+                    <i class="fas fa-map"></i>
+                    <span>Carte Interactive</span>
+                </a>
+                <i class="fas fa-chevron-right"></i>
+                <span>Gabès</span>
+            </div>
+            
+            <div class="scroll-indicator" onclick="scrollToContent()">
+                <div class="scroll-line"></div>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contenu Principal -->
+    <main class="region-content">
+        <div class="container">
+            <!-- Statistiques -->
+            <div class="section-title">
+                <h2>Gabès en <span class="highlight">Chiffres</span></h2>
+                <p class="subtitle">Découvrez les données clés de l'oasis littorale unique au monde</p>
+            </div>
+            
+            <div class="region-stats">
+                <div class="stat-card">
+                    <i class="fas fa-users stat-icon"></i>
+                    <span class="stat-number">374,300</span>
+                    <span class="stat-label">Habitants (2014)</span>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-ruler-combined stat-icon"></i>
+                    <span class="stat-number">7,175</span>
+                    <span class="stat-label">km² de superficie</span>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-city stat-icon"></i>
+                    <span class="stat-number">10</span>
+                    <span class="stat-label">Municipalités</span>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-tree stat-icon"></i>
+                    <span class="stat-number">300K</span>
+                    <span class="stat-label">Palmiers dattiers</span>
+                </div>
+            </div>
+
+            <!-- Sites et Patrimoine -->
+            <div class="section-title">
+                <h2>Patrimoine <span class="highlight">Exceptionnel</span></h2>
+                <p class="subtitle">Oasis unique, médina historique et habitat troglodyte</p>
+            </div>
+            
+            <div class="attractions-grid">
+                <!-- Oasis Littorale -->
+                <div class="attraction-card water-effect palm-effect">
+                    <div class="attraction-image">
+                        <img src="../image/oasis gabes.jpg" 
+                             alt="Oasis littorale de Gabès"
+                             onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1578326457399-7d5ec1666c02?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';">
+                        <div class="attraction-badge oasis-badge">Oasis Unique</div>
+                    </div>
+                    <div class="attraction-content">
+                        <h3 class="attraction-title">Oasis Littorale de Gabès</h3>
+                        <p class="attraction-description">
+                            Unique oasis au monde à s'ouvrir directement sur la mer Méditerranée. 
+                            Système d'irrigation traditionnel avec cultures étagées : palmiers 
+                            dattiers, arbres fruitiers et cultures maraîchères en symbiose.
+                        </p>
+                        <div class="attraction-meta">
+                            <span><i class="fas fa-water"></i> Au bord de la mer</span>
+                            <span><i class="fas fa-tree"></i> Cultures étagées</span>
+                            <span><i class="fas fa-globe"></i> Unique au monde</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Médina de Gabès -->
+                <div class="attraction-card">
+                    <div class="attraction-image">
+                        <img src="../image/madina.webp" 
+                             alt="Médina de Gabès"
+                             onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1561501878-aabd62634533?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';">
+                        <div class="attraction-badge cultural-badge">Vieille Ville</div>
+                    </div>
+                    <div class="attraction-content">
+                        <h3 class="attraction-title">Médina de Gabès</h3>
+                        <p class="attraction-description">
+                            Vieille ville historique avec son souk traditionnel, ses ruelles 
+                            étroites et son architecture caractéristique du sud tunisien. 
+                            Centre commercial et artisanal de la région depuis des siècles.
+                        </p>
+                        <div class="attraction-meta">
+                            <span><i class="fas fa-history"></i> Architecture traditionnelle</span>
+                            <span><i class="fas fa-shopping-cart"></i> Souk animé</span>
+                            <span><i class="fas fa-landmark"></i> Patrimoine historique</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Matmata -->
+                <div class="attraction-card cave-effect star-effect">
+                    <div class="attraction-image">
+                        <img src="../image/matmata.jpg" 
+                             alt="Matmata"
+                             onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';">
+                        <div class="attraction-badge troglodyte-badge">Habitat Troglodyte</div>
+                    </div>
+                    <div class="attraction-content">
+                        <h3 class="attraction-title">Matmata</h3>
+                        <p class="attraction-description">
+                            Village berbère célèbre pour ses habitations troglodytiques creusées 
+                            dans la terre. Célèbre pour avoir servi de décor au film "Star Wars" 
+                            (planète Tatooine). Architecture adaptée au climat désertique.
+                        </p>
+                        <div class="attraction-meta">
+                            <span><i class="fas fa-film"></i> Décor Star Wars</span>
+                            <span><i class="fas fa-home"></i> Habitat troglodyte</span>
+                            <span><i class="fas fa-users"></i> Culture berbère</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Port de Gabès -->
+                <div class="attraction-card sea-effect">
+                    <div class="attraction-image">
+                        <img src="../image/portg.webp" 
+                             alt="Port de Gabès"
+                             onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1507525428034-b723cf961d3e?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';">
+                        <div class="attraction-badge port-badge">Port Industriel</div>
+                    </div>
+                    <div class="attraction-content">
+                        <h3 class="attraction-title">Port de Gabès</h3>
+                        <p class="attraction-description">
+                            Principal port du sud tunisien et deuxième port industriel du pays. 
+                            Point stratégique pour l'exportation des phosphates et des produits 
+                            chimiques. Infrastructure moderne et importante activité économique.
+                        </p>
+                        <div class="attraction-meta">
+                            <span><i class="fas fa-ship"></i> Port industriel</span>
+                            <span><i class="fas fa-industry"></i> Exportation phosphates</span>
+                            <span><i class="fas fa-anchor"></i> 2ème port national</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Galerie Photos -->
+            <div class="section-title" id="gallery">
+                <h2>Galerie <span class="highlight">Littorale</span></h2>
+                <p class="subtitle">Entre oasis verdoyantes, côtes méditerranéennes et traditions vivantes</p>
+            </div>
+            
+            <div class="photo-gallery">
+                <div class="gallery-grid">
+                    <div class="gallery-item" onclick="openModal('photo/gabes5.jpg', 'Paysage de l\'oasis littorale de Gabès')">
+                        <img src="../image/g1.jpg" 
+                             alt="Paysage de l'oasis" 
+                             loading="lazy"
+                             onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1578326457399-7d5ec1666c02?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';">
+                        <div class="gallery-overlay">
+                            <span>Paysage de l'oasis</span>
+                        </div>
+                    </div>
+                    <div class="gallery-item" onclick="openModal('photo/gabes6.jpg', 'Côtes méditerranéennes de Gabès')">
+                        <img src="../image/g2.webp" 
+                             alt="Côtes" 
+                             loading="lazy"
+                             onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1507525428034-b723cf961d3e?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';">
+                        <div class="gallery-overlay">
+                            <span>Côtes méditerranéennes</span>
+                        </div>
+                    </div>
+                    <div class="gallery-item" onclick="openModal('photo/gabes7.jpg', 'Artisanat local de Gabès')">
+                        <img src="../image/g3.jpg" 
+                             alt="Artisanat" 
+                             loading="lazy"
+                             onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1561361513-2d000a50f0dc?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';">
+                        <div class="gallery-overlay">
+                            <span>Artisanat local</span>
+                        </div>
+                    </div>
+                    <div class="gallery-item" onclick="openModal('photo/gabes8.jpg', 'Agriculture oasienne de Gabès')">
+                        <img src="../image/g4.webp" 
+                             alt="Agriculture" 
+                             loading="lazy"
+                             onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1500382017468-9049fed747ef?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';">
+                        <div class="gallery-overlay">
+                            <span>Agriculture oasienne</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Économie et Développement -->
+            <div class="section-title">
+                <h2>Économie <span class="highlight">&</span> Développement</h2>
+                <p class="subtitle">Pôle industriel, agriculture oasienne et pêche traditionnelle</p>
+            </div>
+            
+            <div class="economy-grid">
+                <div class="sector-card industry-effect">
+                    <i class="fas fa-industry sector-icon"></i>
+                    <h3 class="sector-title">Industrie Chimique</h3>
+                    <p class="sector-description">
+                        Premier pôle chimique de Tunisie avec le Groupe Chimique Tunisien (GCT). 
+                        Production d'engrais phosphates et dérivés chimiques. Moteur économique régional.
+                    </p>
+                </div>
+                <div class="sector-card date-effect">
+                    <i class="fas fa-tree sector-icon"></i>
+                    <h3 class="sector-title">Agriculture Oasienne</h3>
+                    <p class="sector-description">
+                        Production de dattes Deglet Nour, cultures maraîchères sous palmiers, 
+                        arboriculture (grenadiers, abricotiers) et horticulture. Savoir-faire ancestral.
+                    </p>
+                </div>
+                <div class="sector-card fish-effect">
+                    <i class="fas fa-fish sector-icon"></i>
+                    <h3 class="sector-title">Pêche et Aquaculture</h3>
+                    <p class="sector-description">
+                        Port de pêche important, aquaculture (élevage de poissons et de crustacés) 
+                        et transformation des produits de la mer. Tradition maritime vivante.
+                    </p>
+                </div>
+                <div class="sector-card">
+                    <i class="fas fa-hotel sector-icon"></i>
+                    <h3 class="sector-title">Tourisme</h3>
+                    <p class="sector-description">
+                        Tourisme écologique (oasis), tourisme culturel (habitat troglodyte), 
+                        tourisme balnéaire et tourisme industriel. Destination diversifiée.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Culture et Traditions -->
+            <div class="section-title">
+                <h2>Culture <span class="highlight">&</span> Traditions</h2>
+                <p class="subtitle">Héritage berbère, festivals colorés et savoir-faire artisanal</p>
+            </div>
+            
+            <div class="traditions-grid">
+                <div class="tradition-card">
+                    <div class="tradition-icon">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <div class="tradition-content">
+                        <h4>Cuisine du Sud</h4>
+                        <p>
+                            Plats typiques : Couscous au poisson, Méchoui, Salade méchouia, 
+                            Pain tabouna, Dattes fourrées, Poisson grillé aux épices. Saveurs méditerranéennes et sahariennes.
+                        </p>
+                    </div>
+                </div>
+                <div class="tradition-card">
+                    <div class="tradition-icon">
+                        <i class="fas fa-music"></i>
+                    </div>
+                    <div class="tradition-content">
+                        <h4>Festivals et Traditions</h4>
+                        <p>
+                            Festival International des Oasis de Gabès, Fête des Dattes, 
+                            Festival de la Mer, Célébrations traditionnelles berbères. Vie culturelle riche.
+                        </p>
+                    </div>
+                </div>
+                <div class="tradition-card">
+                    <div class="tradition-icon">
+                        <i class="fas fa-tshirt"></i>
+                    </div>
+                    <div class="tradition-content">
+                        <h4>Artisanat Local</h4>
+                        <p>
+                            Poterie traditionnelle, vannerie en palmier, tissage de tapis, 
+                            bijoux en argent, vêtements brodés et produits en cuir. Savoir-faire préservé.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Nature et Environnement -->
+            <div class="section-title">
+                <h2>Nature <span class="highlight">&</span> Environnement</h2>
+                <p class="subtitle">Écosystèmes uniques entre mer, oasis et désert</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card palm-effect">
+                    <i class="fas fa-tree feature-icon"></i>
+                    <h3 class="feature-title">Oasis Littorale</h3>
+                    <p class="feature-description">
+                        Écosystème unique au monde combinant oasis et littoral méditerranéen. 
+                        Systèmes d'irrigation traditionnels et biodiversité spécifique. Patrimoine naturel exceptionnel.
+                    </p>
+                </div>
+                <div class="feature-card sea-effect">
+                    <i class="fas fa-water feature-icon"></i>
+                    <h3 class="feature-title">Littoral Méditerranéen</h3>
+                    <p class="feature-description">
+                        Plages de sable fin, côtes rocheuses, îles (Djerba) et écosystèmes 
+                        marins riches en biodiversité. Interface terre-mer préservée.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-mountain feature-icon"></i>
+                    <h3 class="feature-title">Montagnes et Désert</h3>
+                    <p class="feature-description">
+                        Chaîne montagneuse du Djebel, désert du Sahara, paysages variés 
+                        allant de la mer au désert. Gradient écologique unique.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Climat -->
+            <div class="section-title">
+                <h2>Climat <span class="highlight">Méditerranéen</span></h2>
+                <p class="subtitle">Entre influences maritimes et désertiques</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fas fa-sun feature-icon"></i>
+                    <h3 class="feature-title">Climat Tempéré</h3>
+                    <p class="feature-description">
+                        Hivers doux (12-18°C), étés chauds (25-35°C), influence modératrice 
+                        de la mer Méditerranée. Ensoleillement généreux toute l'année.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-wind feature-icon"></i>
+                    <h3 class="feature-title">Vents Réguliers</h3>
+                    <p class="feature-description">
+                        Vents marins tempérés, sirocco occasionnel venant du Sahara, 
+                        brise marine quotidienne. Conditions idéales pour l'agriculture oasienne.
+                    </p>
+                </div>
+                <div class="feature-card water-effect">
+                    <i class="fas fa-tint feature-icon"></i>
+                    <h3 class="feature-title">Ressources en Eau</h3>
+                    <p class="feature-description">
+                        Sources naturelles, nappes phréatiques, système d'irrigation traditionnel, 
+                        gestion durable de l'eau en milieu semi-aride.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Tourisme et Loisirs -->
+            <div class="section-title">
+                <h2>Tourisme <span class="highlight">Diversifié</span></h2>
+                <p class="subtitle">Destination aux multiples facettes</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fas fa-spa feature-icon"></i>
+                    <h3 class="feature-title">Tourisme de Bien-être</h3>
+                    <p class="feature-description">
+                        Source thermale naturelle, air pur des oasis, produits locaux sains. 
+                        Destination pour cures et retraites santé.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-camera feature-icon"></i>
+                    <h3 class="feature-title">Tourisme Culturel</h3>
+                    <p class="feature-description">
+                        Visite des habitats troglodytes, découverte des traditions berbères, 
+                        exploration des souks historiques. Immersion culturelle authentique.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-leaf feature-icon"></i>
+                    <h3 class="feature-title">Écotourisme</h3>
+                    <p class="feature-description">
+                        Randonnées dans les oasis, observation de la biodiversité, découverte 
+                        des systèmes agricoles traditionnels. Tourisme responsable et durable.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Artisanat et Savoir-faire -->
+            <div class="section-title">
+                <h2>Artisanat <span class="highlight">Traditionnel</span></h2>
+                <p class="subtitle">Savoir-faire ancestral préservé</p>
+            </div>
+            
+            <div class="traditions-grid">
+                <div class="tradition-card">
+                    <div class="tradition-icon">
+                        <i class="fas fa-mortar-pestle"></i>
+                    </div>
+                    <div class="tradition-content">
+                        <h4>Poterie de Guellala</h4>
+                        <p>
+                            Poterie utilitaire et décorative, techniques ancestrales, argile locale, 
+                            motifs traditionnels. Centre artisanal renommé.
+                        </p>
+                    </div>
+                </div>
+                <div class="tradition-card">
+                    <div class="tradition-icon">
+                        <i class="fas fa-basket-shopping"></i>
+                    </div>
+                    <div class="tradition-content">
+                        <h4>Vannerie en Palmier</h4>
+                        <p>
+                            Vannerie fine en feuilles de palmier, objets utilitaires et décoratifs, 
+                            techniques transmises de génération en génération.
+                        </p>
+                    </div>
+                </div>
+                <div class="tradition-card">
+                    <div class="tradition-icon">
+                        <i class="fas fa-gem"></i>
+                    </div>
+                    <div class="tradition-content">
+                        <h4>Bijoux Berbères</h4>
+                        <p>
+                            Bijoux en argent massif, techniques de fonte traditionnelle, symboles 
+                            ancestraux, parures de cérémonie.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer Modernisé -->
+    <footer class="region-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="footer-logo">
+                        <i class="fas fa-map-marked-alt"></i>
+                        <div>
+                            <span class="footer-logo-title">Tunisie</span>
+                            <span class="footer-logo-subtitle">Interactive</span>
+                        </div>
+                    </div>
+                    <p class="footer-description">
+                        Explorez la richesse culturelle, <br> historique et géographique de la Tunisie. <br>
+                        Découvrez chaque région avec  <br> nos guides détaillés et cartes interactives.
+                    </p>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Régions du Sud-Est</h4>
+                    <ul class="footer-links">
+                        <li><a href="medenine.html">Médenine</a></li>
+                        <li><a href="tataouine.html">Tataouine</a></li>
+                        <li><a href="kebili.html">Kébili</a></li>
+                        <li><a href="tozeur.html">Tozeur</a></li>
+                        <li><a href="gafsa.html">Gafsa</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <div class="footer-contact">
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Gabès, Tunisie</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <span>emnagarci@tunisie-interactive.tn</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <span>+216 51799433</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div class="copyright">
+                    <p>&copy; 2024 Tunisie Interactive. Tous droits réservés.</p>
+                </div>
+                <a href="#" class="back-to-top" onclick="scrollToTop()">
+                    <i class="fas fa-arrow-up"></i>
+                    <span>Retour en haut</span>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal pour les images -->
+    <div class="modal" id="imageModal">
+        <span class="close-modal" onclick="closeModal()">&times;</span>
+        <div class="modal-content">
+            <img id="modalImage" src="" alt="">
+            <div id="modalCaption" style="color: white; text-align: center; padding: 15px; font-size: 1.2rem;"></div>
+        </div>
+    </div>
+
+    <script>
+        // ========== MENU MOBILE ==========
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mobileMenuClose = document.getElementById('mobileMenuClose');
+        
+        if (mobileMenuBtn) {
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            });
+        }
+        
+        if (mobileMenuClose) {
+            mobileMenuClose.addEventListener('click', () => {
+                mobileMenu.classList.remove('active');
+                document.body.style.overflow = '';
+            });
+        }
+        
+        // Fermer le menu en cliquant sur un lien
+        document.querySelectorAll('.mobile-menu-content a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('active');
+                document.body.style.overflow = '';
+            });
+        });
+        
+        // ========== GESTION DES IMAGES ==========
+        function checkImages() {
+            console.log('🔍 Vérification des images Gabès...');
+            
+            const images = document.querySelectorAll('img[src*="photo/"]');
+            images.forEach(img => {
+                const testImage = new Image();
+                testImage.onload = function() {
+                    console.log(`✅ Image chargée: ${img.src}`);
+                };
+                testImage.onerror = function() {
+                    console.warn(`⚠️ Image non trouvée: ${img.src}`);
+                    
+                    // Déterminer le type d'image pour choisir un fallback approprié
+                    const altText = img.alt.toLowerCase();
+                    let fallbackUrl;
+                    
+                    if (altText.includes('oasis') || altText.includes('littoral')) {
+                        fallbackUrl = 'https://images.unsplash.com/photo-1578326457399-7d5ec1666c02?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';
+                    } else if (altText.includes('médina') || altText.includes('ville')) {
+                        fallbackUrl = 'https://images.unsplash.com/photo-1561501878-aabd62634533?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';
+                    } else if (altText.includes('matmata') || altText.includes('troglodyte')) {
+                        fallbackUrl = 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';
+                    } else if (altText.includes('port') || altText.includes('industriel')) {
+                        fallbackUrl = 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';
+                    } else if (altText.includes('paysage') || altText.includes('oasis')) {
+                        fallbackUrl = 'https://images.unsplash.com/photo-1578326457399-7d5ec1666c02?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';
+                    } else if (altText.includes('côte') || altText.includes('méditerranéen')) {
+                        fallbackUrl = 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';
+                    } else if (altText.includes('artisanat') || altText.includes('local')) {
+                        fallbackUrl = 'https://images.unsplash.com/photo-1561361513-2d000a50f0dc?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';
+                    } else if (altText.includes('agriculture') || altText.includes('oasien')) {
+                        fallbackUrl = 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';
+                    } else {
+                        fallbackUrl = 'https://images.unsplash.com/photo-1578326457399-7d5ec1666c02?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';
+                    }
+                    
+                    img.src = fallbackUrl;
+                };
+                testImage.src = img.src;
+            });
+        }
+        
+        // ========== MODAL PHOTOS ==========
+        function openModal(imageSrc, caption) {
+            const modal = document.getElementById('imageModal');
+            const modalImage = document.getElementById('modalImage');
+            const modalCaption = document.getElementById('modalCaption');
+            
+            // Vérifier si l'image existe
+            const testImage = new Image();
+            testImage.onload = function() {
+                modalImage.src = imageSrc;
+                modalImage.alt = caption;
+                modalCaption.textContent = caption;
+                modal.style.display = 'flex';
+                document.body.style.overflow = 'hidden';
+            };
+            testImage.onerror = function() {
+                // Si l'image n'existe pas, utiliser une image de fallback
+                modalImage.src = 'https://images.unsplash.com/photo-1578326457399-7d5ec1666c02?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80';
+                modalImage.alt = 'Gabès, Tunisie';
+                modalCaption.textContent = caption || 'Gabès, oasis littorale unique';
+                modal.style.display = 'flex';
+                document.body.style.overflow = 'hidden';
+            };
+            testImage.src = imageSrc;
+        }
+        
+        function closeModal() {
+            const modal = document.getElementById('imageModal');
+            modal.style.display = 'none';
+            document.body.style.overflow = '';
+        }
+        
+        // Fermer le modal avec ESC
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeModal();
+        });
+        
+        // Fermer le modal en cliquant à l'extérieur
+        document.getElementById('imageModal').addEventListener('click', (e) => {
+            if (e.target === document.getElementById('imageModal')) {
+                closeModal();
+            }
+        });
+        
+        // ========== SCROLL FUNCTIONS ==========
+        function scrollToContent() {
+            document.querySelector('.region-content').scrollIntoView({ 
+                behavior: 'smooth' 
+            });
+        }
+        
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+        
+        // ========== THÈME SOMBRE/CLAIR ==========
+        const themeToggle = document.createElement('button');
+        themeToggle.className = 'theme-toggle';
+        themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+        themeToggle.style.position = 'fixed';
+        themeToggle.style.bottom = '20px';
+        themeToggle.style.right = '20px';
+        themeToggle.style.zIndex = '1000';
+        themeToggle.style.width = '50px';
+        themeToggle.style.height = '50px';
+        themeToggle.style.borderRadius = '50%';
+        themeToggle.style.background = '#2ecc71';
+        themeToggle.style.border = 'none';
+        themeToggle.style.color = 'white';
+        themeToggle.style.fontSize = '1.2rem';
+        themeToggle.style.cursor = 'pointer';
+        themeToggle.style.boxShadow = '0 4px 15px rgba(46, 204, 113, 0.3)';
+        themeToggle.style.transition = 'all 0.3s ease';
+        document.body.appendChild(themeToggle);
+        
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark-theme');
+            const icon = themeToggle.querySelector('i');
+            if (document.body.classList.contains('dark-theme')) {
+                icon.className = 'fas fa-sun';
+                themeToggle.style.background = '#f39c12';
+            } else {
+                icon.className = 'fas fa-moon';
+                themeToggle.style.background = '#2ecc71';
+            }
+        });
+        
+        // ========== SMOOTH SCROLL ==========
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href === '#') return;
+                
+                const targetElement = document.querySelector(href);
+                if (targetElement) {
+                    e.preventDefault();
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // ========== ANIMATION AU SCROLL ==========
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animated');
+                    if (entry.target.classList.contains('attraction-card')) {
+                        entry.target.style.animationDelay = Math.random() * 0.5 + 's';
+                    }
+                }
+            });
+        }, observerOptions);
+        
+        // Observer les éléments à animer
+        document.querySelectorAll('.stat-card, .attraction-card, .sector-card, .tradition-card, .feature-card').forEach(el => {
+            observer.observe(el);
+        });
+        
+        // ========== INITIALISATION ==========
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('🌴 Page Gabès chargée');
+            checkImages();
+            
+            // Ajouter des délais d'animation différents pour chaque carte
+            document.querySelectorAll('.attraction-card').forEach((card, index) => {
+                card.style.animationDelay = `${index * 0.1}s`;
+            });
+            
+            // Animation spéciale pour les effets
+            const effects = document.querySelectorAll('.water-effect, .palm-effect, .cave-effect');
+            
+            effects.forEach((card, index) => {
+                card.style.animationDelay = `${index * 1}s`;
+            });
+        });
+        
+        // ========== CONSOLE LOG UTILE ==========
+        console.log(`
+        🌴 Gabès - Oasis Littorale Unique
+        📍 Structure des images :
+        - Dossier: photo/ (gabes1.jpg à gabes8.jpg)
+        
+        💡 Conseil :
+        1. Vérifiez que les images sont dans le dossier "photo/"
+        2. Noms: gabes1.jpg, gabes2.jpg, etc.
+        3. Taille optimale: 600x400px pour les cartes, 1200x800px pour le hero
+        
+        🎨 Couleurs dominantes : Vert (#2ecc71) pour les oasis et bleu (#3498db) pour la mer
+        🌊 Éléments spécifiques : Effets oasis, eau, palmiers, mer, habitations troglodytes
+        🏛️ Patrimoine : Oasis littorale unique au monde, Médina, Matmata (Star Wars)
+        ⚗️ Économie : 1er pôle chimique de Tunisie, agriculture oasienne, pêche
+        🐠 Culture : Traditions berbères, festivals, artisanat renommé
+        🌍 Particularité : Seule oasis au monde ouverte sur la mer Méditerranée
+        `);
+    </script>
+</body>
+</html>

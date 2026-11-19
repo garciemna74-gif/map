@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mahdia - Première Capitale Fatimide | Tunisie Interactive</title>
+    
+    <!-- Styles modernisés -->
+    <link rel="stylesheet" href="styleregion.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Styles spécifiques Mahdia -->
+    <style>
+        .mahdia-hero {
+            background: 
+                linear-gradient(rgba(52, 73, 94, 0.85), rgba(142, 68, 173, 0.8)),
+                url('photo/mahdia1.jpg') no-repeat center center;
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        
+        .gate-badge {
+            background: linear-gradient(135deg, #8e44ad, #9b59b6);
+        }
+        
+        .mosque-badge {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+        }
+        
+        .fortress-badge {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+        }
+        
+        .cemetery-badge {
+            background: linear-gradient(135deg, #34495e, #2c3e50);
+        }
+        
+        .silk-badge {
+            background: linear-gradient(135deg, #f39c12, #f1c40f);
+        }
+        
+        /* Animation pour les vagues de la mer */
+        @keyframes waveMotion {
+            0%, 100% { transform: translateY(0) translateX(0); }
+            25% { transform: translateY(-2px) translateX(2px); }
+            75% { transform: translateY(2px) translateX(-2px); }
+        }
+        
+        .wave-animation {
+            animation: waveMotion 8s ease-in-out infinite;
+        }
+        
+        /* Effet pour la soie qui flotte */
+        .silk-effect {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .silk-effect::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(243, 156, 18, 0.1), transparent);
+            animation: silkFlow 6s linear infinite;
+        }
+        
+        @keyframes silkFlow {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+        
+        /* Effet pour les poissons */
+        .fish-effect {
+            position: relative;
+        }
+        
+        .fish-effect::after {
+            content: '🐟';
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            font-size: 1.5rem;
+            opacity: 0.3;
+            animation: fishSwim 4s ease-in-out infinite;
+        }
+        
+        @keyframes fishSwim {
+            0%, 100% { transform: translateX(0) translateY(0); }
+            50% { transform: translateX(10px) translateY(-5px); }
+        }
+        
+        /* Effet pour le patrimoine fatimide */
+        .fatimid-effect {
+            position: relative;
+        }
+        
+        .fatimid-effect::before {
+            content: '👑';
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            font-size: 2rem;
+            opacity: 0.2;
+            animation: crownShine 5s ease-in-out infinite;
+        }
+        
+        @keyframes crownShine {
+            0%, 100% { opacity: 0.2; }
+            50% { opacity: 0.5; }
+        }
+        
+        /* Couleurs spécifiques pour Mahdia */
+        .highlight {
+            color: #8e44ad;
+        }
+        
+        .stat-card {
+            border-top: 4px solid #8e44ad;
+        }
+        
+        .attraction-card:hover {
+            box-shadow: 0 10px 30px rgba(142, 68, 173, 0.2);
+        }
+        
+        /* Effet pour les bateaux de pêche */
+        .boat-effect {
+            position: relative;
+        }
+        
+        .boat-effect::after {
+            content: '🚤';
+            position: absolute;
+            bottom: -5px;
+            left: 10px;
+            font-size: 1.8rem;
+            opacity: 0.3;
+            animation: boatFloat 5s ease-in-out infinite;
+        }
+        
+        @keyframes boatFloat {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            25% { transform: translateY(-3px) rotate(2deg); }
+            75% { transform: translateY(3px) rotate(-2deg); }
+        }
+        
+        /* Effet pour l'huile d'olive */
+        .olive-effect {
+            position: relative;
+        }
+        
+        .olive-effect::before {
+            content: '🫒';
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-size: 1.5rem;
+            opacity: 0.3;
+            animation: oliveDrop 3s ease-in-out infinite;
+        }
+        
+        @keyframes oliveDrop {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Modernisé -->
+    <header class="region-header">
+        <div class="container header-container">
+            <a href="../index.html" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-map-marked-alt"></i>
+                </div>
+                <div class="logo-text">
+                    <span class="logo-title">Tunisie</span>
+                    <span class="logo-subtitle">Interactive</span>
+                </div>
+            </a>
+            
+            <nav class="region-nav">
+                <a href="../index.html">
+                    <i class="fas fa-home"></i>
+                    <span>Accueil</span>
+                </a>
+                <a href="../carte.html">
+                    <i class="fas fa-map"></i>
+                    <span>Carte Interactive</span>
+                </a>
+                <a href="mahdia.html" class="active">
+                    <i class="fas fa-crown"></i>
+                    <span>Mahdia</span>
+                </a>
+                <a href="#gallery">
+                    <i class="fas fa-images"></i>
+                    <span>Galerie</span>
+                </a>
+            </nav>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Menu Mobile -->
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-header">
+            <div class="logo">
+                <i class="fas fa-map-marked-alt"></i>
+                <span>Tunisie Interactive</span>
+            </div>
+            <button class="mobile-menu-close" id="mobileMenuClose">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="mobile-menu-content">
+            <a href="../index.html">
+                <i class="fas fa-home"></i>
+                <span>Accueil</span>
+            </a>
+            <a href="../carte.html">
+                <i class="fas fa-map"></i>
+                <span>Carte Interactive</span>
+            </a>
+            <a href="mahdia.html" class="active">
+                <i class="fas fa-crown"></i>
+                <span>Mahdia</span>
+            </a>
+            <a href="#gallery">
+                <i class="fas fa-images"></i>
+                <span>Galerie</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Hero Section avec effet parallaxe -->
+    <section class="region-hero mahdia-hero wave-animation">
+        <div class="hero-background-pattern"></div>
+        
+        <div class="hero-content">
+            <h1>Gouvernorat de Mahdia</h1>
+            <p class="tagline">Première capitale fatimide et cité du tissage de la soie</p>
+            
+            <div class="hero-breadcrumb">
+                <a href="../index.html">
+                    <i class="fas fa-home"></i>
+                    <span>Accueil</span>
+                </a>
+                <i class="fas fa-chevron-right"></i>
+                <a href="../carte.html">
+                    <i class="fas fa-map"></i>
+                    <span>Carte Interactive</span>
+                </a>
+                <i class="fas fa-chevron-right"></i>
+                <span>Mahdia</span>
+            </div>
+            
+            <div class="scroll-indicator" onclick="scrollToContent()">
+                <div class="scroll-line"></div>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contenu Principal -->
+    <main class="region-content">
+        <div class="container">
+            <!-- Statistiques -->
+            <div class="section-title">
+                <h2>Mahdia en <span class="highlight">Chiffres</span></h2>
+                <p class="subtitle">Découvrez les données clés de la première capitale fatimide</p>
+            </div>
+            
+            <div class="region-stats">
+                <div class="stat-card">
+                    <i class="fas fa-users stat-icon"></i>
+                    <span class="stat-number">410,812</span>
+                    <span class="stat-label">Habitants (2014)</span>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-ruler-combined stat-icon"></i>
+                    <span class="stat-number">2,966</span>
+                    <span class="stat-label">km² de superficie</span>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-city stat-icon"></i>
+                    <span class="stat-number">11</span>
+                    <span class="stat-label">Municipalités</span>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-crown stat-icon"></i>
+                    <span class="stat-number">1ère</span>
+                    <span class="stat-label">Capitale fatimide</span>
+                </div>
+            </div>
+
+            <!-- Patrimoine Historique -->
+            <div class="section-title">
+                <h2>Patrimoine <span class="highlight">Fatimide</span></h2>
+                <p class="subtitle">Monuments emblématiques de la première capitale des Fatimides</p>
+            </div>
+            
+            <div class="attractions-grid">
+                <!-- Skifa El Kahla -->
+                <div class="attraction-card fatimid-effect">
+                    <div class="attraction-image">
+                        <img src="photo/mahdia1.jpg" 
+                             alt="Skifa El Kahla"
+                             onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1591951425189-6b1d06c9e9f4?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';">
+                        <div class="attraction-badge gate-badge">Porte Monumentale</div>
+                    </div>
+                    <div class="attraction-content">
+                        <h3 class="attraction-title">Skifa El Kahla</h3>
+                        <p class="attraction-description">
+                            Porte fortifiée du 10ème siècle, unique entrée de la ville fatimide. 
+                            Symbole de Mahdia et chef-d'œuvre d'architecture militaire médiévale. 
+                            Dernier vestige des fortifications fatimides avec ses imposantes tours.
+                        </p>
+                        <div class="attraction-meta">
+                            <span><i class="fas fa-calendar"></i> 916 ap. J.-C.</span>
+                            <span><i class="fas fa-door-closed"></i> Entrée unique</span>
+                            <span><i class="fas fa-fort"></i> Architecture militaire</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Grande Mosquée -->
+                <div class="attraction-card">
+                    <div class="attraction-image">
+                        <img src="photo/mahdia2.jpg" 
+                             alt="Grande Mosquée"
+                             onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1558603666-13e2c4d630ae?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';">
+                        <div class="attraction-badge mosque-badge">Mosquée Fatimide</div>
+                    </div>
+                    <div class="attraction-content">
+                        <h3 class="attraction-title">Grande Mosquée de Mahdia</h3>
+                        <p class="attraction-description">
+                            Reconstruite au 20ème siècle sur les fondations de la première mosquée fatimide. 
+                            Architecture moderne inspirée du style ancien, située au bord de la mer. 
+                            Minaret carré caractéristique et salle de prière spacieuse.
+                        </p>
+                        <div class="attraction-meta">
+                            <span><i class="fas fa-mosque"></i> 1965</span>
+                            <span><i class="fas fa-water"></i> Sur la mer</span>
+                            <span><i class="fas fa-history"></i> Site fatimide</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Borj El Kebir -->
+                <div class="attraction-card">
+                    <div class="attraction-image">
+                        <img src="photo/mahdia3.jpg" 
+                             alt="Borj El Kebir"
+                             onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1590077428593-a55bb07c4665?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';">
+                        <div class="attraction-badge fortress-badge">Forteresse Ottomane</div>
+                    </div>
+                    <div class="attraction-content">
+                        <h3 class="attraction-title">Borj El Kebir</h3>
+                        <p class="attraction-description">
+                            Forteresse ottomane du 16ème siècle construite par les Espagnols puis modifiée. 
+                            Vue imprenable sur la Méditerranée et la ville. Architecture militaire 
+                            remarquable avec ses murs épais et ses positions de tir.
+                        </p>
+                        <div class="attraction-meta">
+                            <span><i class="fas fa-fort"></i> 1595</span>
+                            <span><i class="fas fa-binoculars"></i> Vue panoramique</span>
+                            <span><i class="fas fa-flag"></i> Époque ottomane</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cimetière Marin -->
+                <div class="attraction-card">
+                    <div class="attraction-image">
+                        <img src="photo/mahdia4.jpg" 
+                             alt="Cimetière Marin"
+                             onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';">
+                        <div class="attraction-badge cemetery-badge">Site Unique</div>
+                    </div>
+                    <div class="attraction-content">
+                        <h3 class="attraction-title">Cimetière Marin</h3>
+                        <p class="attraction-description">
+                            Cimetière situé sur une presqu'île entourée par la mer. Site unique en Tunisie 
+                            offrant une vue spectaculaire sur l'océan. Lieu de repos éternel dans un cadre 
+                            naturel d'une beauté saisissante entre ciel et mer.
+                        </p>
+                        <div class="attraction-meta">
+                            <span><i class="fas fa-water"></i> Sur la presqu'île</span>
+                            <span><i class="fas fa-mountain"></i> Vue imprenable</span>
+                            <span><i class="fas fa-peace"></i> Site unique</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Galerie Photos -->
+            <div class="section-title" id="gallery">
+                <h2>Galerie <span class="highlight">Côtière</span></h2>
+                <p class="subtitle">Entre mer, patrimoine et traditions artisanales</p>
+            </div>
+            
+            <div class="photo-gallery">
+                <div class="gallery-grid">
+                    <div class="gallery-item" onclick="openModal('photo/mahdia5.jpg', 'Plages préservées de Mahdia')">
+                        <img src="photo/mahdia5.jpg" 
+                             alt="Plages de Mahdia" 
+                             loading="lazy"
+                             onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1506929562872-bb421503ef21?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';">
+                        <div class="gallery-overlay">
+                            <span>Plages sauvages</span>
+                        </div>
+                    </div>
+                    <div class="gallery-item" onclick="openModal('photo/mahdia6.jpg', 'Port de pêche traditionnel')">
+                        <img src="photo/mahdia6.jpg" 
+                             alt="Port de pêche" 
+                             loading="lazy"
+                             onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1589519160732-57fc498494f8?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';">
+                        <div class="gallery-overlay">
+                            <span>Port traditionnel</span>
+                        </div>
+                    </div>
+                    <div class="gallery-item" onclick="openModal('photo/mahdia7.jpg', 'Art du tissage de la soie')">
+                        <img src="photo/mahdia7.jpg" 
+                             alt="Tissage de la soie" 
+                             loading="lazy"
+                             onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1561361513-2d000a50f0dc?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';">
+                        <div class="gallery-overlay">
+                            <span>Tissage traditionnel</span>
+                        </div>
+                    </div>
+                    <div class="gallery-item" onclick="openModal('photo/mahdia8.jpg', 'Vieille ville historique')">
+                        <img src="photo/mahdia8.jpg" 
+                             alt="Vieille ville" 
+                             loading="lazy"
+                             onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1578575437130-527eed3abbec?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';">
+                        <div class="gallery-overlay">
+                            <span>Vieille ville</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Artisanat et Économie -->
+            <div class="section-title">
+                <h2>Artisanat <span class="highlight">&</span> Économie</h2>
+                <p class="subtitle">Traditions ancestrales et activités économiques modernes</p>
+            </div>
+            
+            <div class="economy-grid">
+                <div class="sector-card silk-effect">
+                    <i class="fas fa-thread sector-icon"></i>
+                    <h3 class="sector-title">Tissage de la Soie</h3>
+                    <p class="sector-description">
+                        Réputation mondiale pour la soie tissée à la main. Centre artisanal important 
+                        depuis des siècles, transmission de savoir-faire de génération en génération.
+                    </p>
+                </div>
+                <div class="sector-card fish-effect">
+                    <i class="fas fa-fish sector-icon"></i>
+                    <h3 class="sector-title">Pêche Traditionnelle</h3>
+                    <p class="sector-description">
+                        Port de pêche actif, spécialités de poissons bleus, thon et sardines. 
+                        Marché aux poissons quotidien et techniques de pêche traditionnelles préservées.
+                    </p>
+                </div>
+                <div class="sector-card olive-effect">
+                    <i class="fas fa-wheat sector-icon"></i>
+                    <h3 class="sector-title">Agriculture</h3>
+                    <p class="sector-description">
+                        Culture d'oliviers, amandiers, et légumes. Huile d'olive de qualité exceptionnelle, 
+                        maraîchage et productions agricoles typiques de la région côtière.
+                    </p>
+                </div>
+                <div class="sector-card boat-effect">
+                    <i class="fas fa-umbrella-beach sector-icon"></i>
+                    <h3 class="sector-title">Tourisme Balnéaire</h3>
+                    <p class="sector-description">
+                        Plages préservées, tourisme familial authentique, stations balnéaires de charme 
+                        et développement touristique respectueux de l'environnement.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Culture et Traditions -->
+            <div class="section-title">
+                <h2>Culture <span class="highlight">&</span> Traditions</h2>
+                <p class="subtitle">Héritage fatimide et traditions maritimes vivantes</p>
+            </div>
+            
+            <div class="traditions-grid">
+                <div class="tradition-card">
+                    <div class="tradition-icon">
+                        <i class="fas fa-thread"></i>
+                    </div>
+                    <div class="tradition-content">
+                        <h4>Art du Tissage</h4>
+                        <p>
+                            Transmission du savoir-faire du tissage de la soie depuis des générations. 
+                            Ateliers traditionnels, motifs géométriques caractéristiques et production 
+                            artisanale de grande qualité reconnue internationalement.
+                        </p>
+                    </div>
+                </div>
+                <div class="tradition-card">
+                    <div class="tradition-icon">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <div class="tradition-content">
+                        <h4>Cuisine Côtière</h4>
+                        <p>
+                            Spécialités : Poisson grillé au feu de bois, Couscous au poisson frais, 
+                            Brik au thon épicé, Salades de fruits de mer. Cuisine méditerranéenne 
+                            authentique basée sur les produits de la pêche locale.
+                        </p>
+                    </div>
+                </div>
+                <div class="tradition-card">
+                    <div class="tradition-icon">
+                        <i class="fas fa-ship"></i>
+                    </div>
+                    <div class="tradition-content">
+                        <h4>Fêtes de la Mer</h4>
+                        <p>
+                            Célébrations maritimes traditionnelles, processions de bateaux décorés, 
+                            bénédiction de la mer, fêtes des pêcheurs. Traditions vivantes qui 
+                            rythment la vie de la communauté maritime.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Histoire Fatimide -->
+            <div class="section-title">
+                <h2>Histoire <span class="highlight">Fatimide</span></h2>
+                <p class="subtitle">Première capitale du califat fatimide en Tunisie</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fas fa-crown feature-icon"></i>
+                    <h3 class="feature-title">Fondation de la Ville</h3>
+                    <p class="feature-description">
+                        Mahdia fut fondée en 916 par le calife fatimide Ubayd Allah al-Mahdi, 
+                        devenant ainsi la première capitale du califat fatimide en Tunisie. 
+                        Ville fortifiée conçue pour être imprenable.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-landmark feature-icon"></i>
+                    <h3 class="feature-title">Capitale Éphémère</h3>
+                    <p class="feature-description">
+                        Capitale des Fatimides de 921 à 973, avant leur départ pour l'Égypte. 
+                        Période de prospérité et de développement architectural, avec construction 
+                        de palais, mosquées et fortifications.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-book feature-icon"></i>
+                    <h3 class="feature-title">Héritage Culturel</h3>
+                    <p class="feature-description">
+                        Influence fatimide visible dans l'architecture, l'artisanat et les traditions. 
+                        Synthèse d'influences berbères, arabes et méditerranéennes qui a marqué 
+                        durablement l'identité de la région.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Tourisme et Découverte -->
+            <div class="section-title">
+                <h2>Tourisme <span class="highlight">&</span> Découverte</h2>
+                <p class="subtitle">Destination authentique entre mer et patrimoine</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fas fa-umbrella-beach feature-icon"></i>
+                    <h3 class="feature-title">Plages Préservées</h3>
+                    <p class="feature-description">
+                        Côtes sauvages et plages de sable fin préservées du tourisme de masse. 
+                        Eaux cristallines idéales pour la baignade, la plongée et les sports nautiques 
+                        dans un cadre naturel exceptionnel.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-shopping-bag feature-icon"></i>
+                    <h3 class="feature-title">Artisanat Local</h3>
+                    <p class="feature-description">
+                        Souks traditionnels, ateliers de tissage ouverts aux visiteurs, boutiques 
+                        d'artisanat. Découverte du processus de fabrication de la soie et des 
+                        techniques traditionnelles de tissage.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-utensils feature-icon"></i>
+                    <h3 class="feature-title">Gastronomie Côtière</h3>
+                    <p class="feature-description">
+                        Restaurants de poissons frais, spécialités locales authentiques, 
+                        dégustation de produits de la mer préparés selon des recettes traditionnelles 
+                        transmises de mère en fille.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Architecture et Urbanisme -->
+            <div class="section-title">
+                <h2>Architecture <span class="highlight">Historique</span></h2>
+                <p class="subtitle">Mélange unique de styles fatimide, ottoman et méditerranéen</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fas fa-fort feature-icon"></i>
+                    <h3 class="feature-title">Fortifications Militaires</h3>
+                    <p class="feature-description">
+                        Murailles fatimides, forteresses ottomanes, portes monumentales. 
+                        Système défensif remarquable témoignant de l'importance stratégique 
+                        de Mahdia à travers les siècles.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-home feature-icon"></i>
+                    <h3 class="feature-title">Habitat Traditionnel</h3>
+                    <p class="feature-description">
+                        Maisons blanchies à la chaux, ruelles étroites de la médina, 
+                        architecture méditerranéenne adaptée au climat marin. Préservation 
+                        du tissu urbain historique et de l'authenticité des lieux.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-mosque feature-icon"></i>
+                    <h3 class="feature-title">Édifices Religieux</h3>
+                    <p class="feature-description">
+                        Mosquées historiques, zaouïas, cimetières marins. Patrimoine religieux 
+                        reflétant la spiritualité de la population et l'histoire religieuse 
+                        riche de la région.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer Modernisé -->
+    <footer class="region-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="footer-logo">
+                        <i class="fas fa-map-marked-alt"></i>
+                        <div>
+                            <span class="footer-logo-title">Tunisie</span>
+                            <span class="footer-logo-subtitle">Interactive</span>
+                        </div>
+                    </div>
+                    <p class="footer-description">
+                        Explorez la richesse culturelle, <br> historique et géographique de la Tunisie. <br>
+                        Découvrez chaque région avec  <br> nos guides détaillés et cartes interactives.
+                    </p>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Régions Côtières</h4>
+                    <ul class="footer-links">
+                        <li><a href="sousse.html">Sousse</a></li>
+                        <li><a href="monastir.html">Monastir</a></li>
+                        <li><a href="sfax.html">Sfax</a></li>
+                        <li><a href="bizerte.html">Bizerte</a></li>
+                        <li><a href="nabeul.html">Nabeul</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <div class="footer-contact">
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Mahdia, Tunisie</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <span>emnagarci@tunisie-interactive.tn</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <span>+216 51799433</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div class="copyright">
+                    <p>&copy; 2024 Tunisie Interactive. Tous droits réservés.</p>
+                </div>
+                <a href="#" class="back-to-top" onclick="scrollToTop()">
+                    <i class="fas fa-arrow-up"></i>
+                    <span>Retour en haut</span>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal pour les images -->
+    <div class="modal" id="imageModal">
+        <span class="close-modal" onclick="closeModal()">&times;</span>
+        <div class="modal-content">
+            <img id="modalImage" src="" alt="">
+            <div id="modalCaption" style="color: white; text-align: center; padding: 15px; font-size: 1.2rem;"></div>
+        </div>
+    </div>
+
+    <script>
+        // ========== MENU MOBILE ==========
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mobileMenuClose = document.getElementById('mobileMenuClose');
+        
+        if (mobileMenuBtn) {
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            });
+        }
+        
+        if (mobileMenuClose) {
+            mobileMenuClose.addEventListener('click', () => {
+                mobileMenu.classList.remove('active');
+                document.body.style.overflow = '';
+            });
+        }
+        
+        // Fermer le menu en cliquant sur un lien
+        document.querySelectorAll('.mobile-menu-content a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('active');
+                document.body.style.overflow = '';
+            });
+        });
+        
+        // ========== GESTION DES IMAGES ==========
+        function checkImages() {
+            console.log('🔍 Vérification des images Mahdia...');
+            
+            const images = document.querySelectorAll('img[src*="photo/"]');
+            images.forEach(img => {
+                const testImage = new Image();
+                testImage.onload = function() {
+                    console.log(`✅ Image chargée: ${img.src}`);
+                };
+                testImage.onerror = function() {
+                    console.warn(`⚠️ Image non trouvée: ${img.src}`);
+                    
+                    // Déterminer le type d'image pour choisir un fallback approprié
+                    const altText = img.alt.toLowerCase();
+                    let fallbackUrl;
+                    
+                    if (altText.includes('skifa') || altText.includes('kahla') || altText.includes('porte')) {
+                        fallbackUrl = 'https://images.unsplash.com/photo-1591951425189-6b1d06c9e9f4?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';
+                    } else if (altText.includes('mosquée') || altText.includes('grande')) {
+                        fallbackUrl = 'https://images.unsplash.com/photo-1558603666-13e2c4d630ae?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';
+                    } else if (altText.includes('borj') || altText.includes('kebir') || altText.includes('forteresse')) {
+                        fallbackUrl = 'https://images.unsplash.com/photo-1590077428593-a55bb07c4665?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';
+                    } else if (altText.includes('cimetière') || altText.includes('marin')) {
+                        fallbackUrl = 'https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';
+                    } else if (altText.includes('plage') || altText.includes('sauvage')) {
+                        fallbackUrl = 'https://images.unsplash.com/photo-1506929562872-bb421503ef21?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';
+                    } else if (altText.includes('port') || altText.includes('pêche')) {
+                        fallbackUrl = 'https://images.unsplash.com/photo-1589519160732-57fc498494f8?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';
+                    } else if (altText.includes('soie') || altText.includes('tissage')) {
+                        fallbackUrl = 'https://images.unsplash.com/photo-1561361513-2d000a50f0dc?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';
+                    } else if (altText.includes('ville') || altText.includes('vieille')) {
+                        fallbackUrl = 'https://images.unsplash.com/photo-1578575437130-527eed3abbec?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';
+                    } else {
+                        fallbackUrl = 'https://images.unsplash.com/photo-1506929562872-bb421503ef21?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';
+                    }
+                    
+                    img.src = fallbackUrl;
+                };
+                testImage.src = img.src;
+            });
+        }
+        
+        // ========== MODAL PHOTOS ==========
+        function openModal(imageSrc, caption) {
+            const modal = document.getElementById('imageModal');
+            const modalImage = document.getElementById('modalImage');
+            const modalCaption = document.getElementById('modalCaption');
+            
+            // Vérifier si l'image existe
+            const testImage = new Image();
+            testImage.onload = function() {
+                modalImage.src = imageSrc;
+                modalImage.alt = caption;
+                modalCaption.textContent = caption;
+                modal.style.display = 'flex';
+                document.body.style.overflow = 'hidden';
+            };
+            testImage.onerror = function() {
+                // Si l'image n'existe pas, utiliser une image de fallback
+                modalImage.src = 'https://images.unsplash.com/photo-1506929562872-bb421503ef21?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80';
+                modalImage.alt = 'Mahdia, Tunisie';
+                modalCaption.textContent = caption || 'Mahdia, première capitale fatimide';
+                modal.style.display = 'flex';
+                document.body.style.overflow = 'hidden';
+            };
+            testImage.src = imageSrc;
+        }
+        
+        function closeModal() {
+            const modal = document.getElementById('imageModal');
+            modal.style.display = 'none';
+            document.body.style.overflow = '';
+        }
+        
+        // Fermer le modal avec ESC
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeModal();
+        });
+        
+        // Fermer le modal en cliquant à l'extérieur
+        document.getElementById('imageModal').addEventListener('click', (e) => {
+            if (e.target === document.getElementById('imageModal')) {
+                closeModal();
+            }
+        });
+        
+        // ========== SCROLL FUNCTIONS ==========
+        function scrollToContent() {
+            document.querySelector('.region-content').scrollIntoView({ 
+                behavior: 'smooth' 
+            });
+        }
+        
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+        
+        // ========== THÈME SOMBRE/CLAIR ==========
+        const themeToggle = document.createElement('button');
+        themeToggle.className = 'theme-toggle';
+        themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+        themeToggle.style.position = 'fixed';
+        themeToggle.style.bottom = '20px';
+        themeToggle.style.right = '20px';
+        themeToggle.style.zIndex = '1000';
+        themeToggle.style.width = '50px';
+        themeToggle.style.height = '50px';
+        themeToggle.style.borderRadius = '50%';
+        themeToggle.style.background = '#8e44ad';
+        themeToggle.style.border = 'none';
+        themeToggle.style.color = 'white';
+        themeToggle.style.fontSize = '1.2rem';
+        themeToggle.style.cursor = 'pointer';
+        themeToggle.style.boxShadow = '0 4px 15px rgba(142, 68, 173, 0.3)';
+        themeToggle.style.transition = 'all 0.3s ease';
+        document.body.appendChild(themeToggle);
+        
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark-theme');
+            const icon = themeToggle.querySelector('i');
+            if (document.body.classList.contains('dark-theme')) {
+                icon.className = 'fas fa-sun';
+                themeToggle.style.background = '#f39c12';
+            } else {
+                icon.className = 'fas fa-moon';
+                themeToggle.style.background = '#8e44ad';
+            }
+        });
+        
+        // ========== SMOOTH SCROLL ==========
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href === '#') return;
+                
+                const targetElement = document.querySelector(href);
+                if (targetElement) {
+                    e.preventDefault();
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // ========== ANIMATION AU SCROLL ==========
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animated');
+                    if (entry.target.classList.contains('attraction-card')) {
+                        entry.target.style.animationDelay = Math.random() * 0.5 + 's';
+                    }
+                }
+            });
+        }, observerOptions);
+        
+        // Observer les éléments à animer
+        document.querySelectorAll('.stat-card, .attraction-card, .sector-card, .tradition-card, .feature-card').forEach(el => {
+            observer.observe(el);
+        });
+        
+        // ========== INITIALISATION ==========
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('👑 Page Mahdia chargée');
+            checkImages();
+            
+            // Ajouter des délais d'animation différents pour chaque carte
+            document.querySelectorAll('.attraction-card').forEach((card, index) => {
+                card.style.animationDelay = `${index * 0.1}s`;
+            });
+            
+            // Animation spéciale pour les effets de soie et de pêche
+            const silkEffects = document.querySelectorAll('.silk-effect');
+            const fishEffects = document.querySelectorAll('.fish-effect');
+            
+            silkEffects.forEach((card, index) => {
+                card.style.animationDelay = `${index * 1}s`;
+            });
+            
+            fishEffects.forEach((card, index) => {
+                card.style.animationDelay = `${index * 1.5}s`;
+            });
+        });
+        
+        // ========== CONSOLE LOG UTILE ==========
+        console.log(`
+        👑 Mahdia - Première Capitale Fatimide
+        📍 Structure des images :
+        - Dossier: photo/ (mahdia1.jpg à mahdia8.jpg)
+        
+        💡 Conseil :
+        1. Vérifiez que les images sont dans le dossier "photo/"
+        2. Noms: mahdia1.jpg, mahdia2.jpg, etc.
+        3. Taille optimale: 600x400px pour les cartes, 1200x800px pour le hero
+        
+        🎨 Couleurs dominantes : Violet (#8e44ad) pour le patrimoine fatimide
+        🧵 Éléments spécifiques : Effets soie, vagues, poissons et couronne fatimide
+        🏛️ Patrimoine : Skifa El Kahla, Grande Mosquée, Borj El Kebir, Cimetière Marin
+        `);
+    </script>
+</body>
+</html>

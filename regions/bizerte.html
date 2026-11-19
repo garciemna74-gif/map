@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bizerte - Porte du Nord | Tunisie Interactive</title>
+    
+    <!-- Styles modernisés -->
+    <link rel="stylesheet" href="styleregion.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Styles spécifiques Bizerte -->
+    <style>
+        .bizerte-hero {
+            background: 
+                linear-gradient(rgba(52, 152, 219, 0.85), rgba(41, 128, 185, 0.8)),
+                url('photo/bizerte1.jpg') no-repeat center center;
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        
+        .fortress-badge {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+        }
+        
+        .port-badge {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+        }
+        
+        .canal-badge {
+            background: linear-gradient(135deg, #9b59b6, #8e44ad);
+        }
+        
+        .beach-badge {
+            background: linear-gradient(135deg, #1abc9c, #16a085);
+        }
+        
+        .nature-badge {
+            background: linear-gradient(135deg, #27ae60, #2ecc71);
+        }
+        
+        /* Animation pour les vagues */
+        @keyframes waveMotion {
+            0%, 100% { transform: translateY(0) scale(1); }
+            25% { transform: translateY(-5px) scale(1.02); }
+            75% { transform: translateY(5px) scale(0.98); }
+        }
+        
+        .wave-animation {
+            animation: waveMotion 10s ease-in-out infinite;
+        }
+        
+        /* Effet pour les bateaux */
+        .boat-effect {
+            position: relative;
+        }
+        
+        .boat-effect::after {
+            content: '⛵';
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            font-size: 1.8rem;
+            opacity: 0.3;
+            animation: boatFloat 8s ease-in-out infinite;
+        }
+        
+        @keyframes boatFloat {
+            0%, 100% { transform: translateX(0) rotate(0deg); }
+            25% { transform: translateX(5px) rotate(2deg); }
+            75% { transform: translateX(-5px) rotate(-2deg); }
+        }
+        
+        /* Effet pour l'eau du canal */
+        .canal-effect {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .canal-effect::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(155, 89, 182, 0.1), transparent);
+            animation: canalFlow 12s linear infinite;
+        }
+        
+        @keyframes canalFlow {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+        
+        /* Effet pour les plages */
+        .beach-effect {
+            position: relative;
+        }
+        
+        .beach-effect::before {
+            content: '🏖️';
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            font-size: 1.5rem;
+            opacity: 0.3;
+            animation: beachWave 6s ease-in-out infinite;
+        }
+        
+        @keyframes beachWave {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        /* Effet pour les poissons */
+        .fish-effect {
+            position: relative;
+        }
+        
+        .fish-effect::after {
+            content: '🐟';
+            position: absolute;
+            bottom: 10px;
+            left: 10px;
+            font-size: 1.2rem;
+            opacity: 0.3;
+            animation: fishSwim 5s ease-in-out infinite;
+        }
+        
+        @keyframes fishSwim {
+            0%, 100% { transform: translateX(0) rotate(0deg); }
+            25% { transform: translateX(5px) rotate(10deg); }
+            75% { transform: translateX(-5px) rotate(-10deg); }
+        }
+        
+        /* Effet pour l'industrie */
+        .industry-effect {
+            position: relative;
+        }
+        
+        .industry-effect::before {
+            content: '🏭';
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-size: 1.5rem;
+            opacity: 0.3;
+            animation: industrySmoke 4s ease-in-out infinite;
+        }
+        
+        @keyframes industrySmoke {
+            0%, 100% { transform: translateY(0) scale(1); opacity: 0.3; }
+            50% { transform: translateY(-5px) scale(1.1); opacity: 0.6; }
+        }
+        
+        /* Couleurs spécifiques pour Bizerte */
+        .highlight {
+            color: #3498db;
+        }
+        
+        .stat-card {
+            border-top: 4px solid #3498db;
+        }
+        
+        .attraction-card:hover {
+            box-shadow: 0 10px 30px rgba(52, 152, 219, 0.2);
+        }
+        
+        /* Effet pour le cinéma (festival) */
+        .cinema-effect {
+            position: relative;
+        }
+        
+        .cinema-effect::after {
+            content: '🎬';
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            font-size: 1.5rem;
+            opacity: 0.3;
+            animation: filmRoll 3s linear infinite;
+        }
+        
+        @keyframes filmRoll {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Effet pour les montagnes */
+        .mountain-effect {
+            position: relative;
+        }
+        
+        .mountain-effect::before {
+            content: '⛰️';
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            font-size: 2rem;
+            opacity: 0.2;
+            animation: mountainPeak 8s ease-in-out infinite;
+        }
+        
+        @keyframes mountainPeak {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-3px); }
+        }
+        
+        /* Effet pour le lac */
+        .lake-effect {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .lake-effect::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(52, 152, 219, 0.05), transparent);
+            animation: lakeRipple 15s linear infinite;
+        }
+        
+        @keyframes lakeRipple {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Modernisé -->
+    <header class="region-header">
+        <div class="container header-container">
+            <a href="../index.html" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-map-marked-alt"></i>
+                </div>
+                <div class="logo-text">
+                    <span class="logo-title">Tunisie</span>
+                    <span class="logo-subtitle">Interactive</span>
+                </div>
+            </a>
+            
+            <nav class="region-nav">
+                <a href="../index.html">
+                    <i class="fas fa-home"></i>
+                    <span>Accueil</span>
+                </a>
+                <a href="../carte.html">
+                    <i class="fas fa-map"></i>
+                    <span>Carte Interactive</span>
+                </a>
+                <a href="bizerte.html" class="active">
+                    <i class="fas fa-anchor"></i>
+                    <span>Bizerte</span>
+                </a>
+                <a href="#gallery">
+                    <i class="fas fa-images"></i>
+                    <span>Galerie</span>
+                </a>
+            </nav>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Menu Mobile -->
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-header">
+            <div class="logo">
+                <i class="fas fa-map-marked-alt"></i>
+                <span>Tunisie Interactive</span>
+            </div>
+            <button class="mobile-menu-close" id="mobileMenuClose">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="mobile-menu-content">
+            <a href="../index.html">
+                <i class="fas fa-home"></i>
+                <span>Accueil</span>
+            </a>
+            <a href="../carte.html">
+                <i class="fas fa-map"></i>
+                <span>Carte Interactive</span>
+            </a>
+            <a href="bizerte.html" class="active">
+                <i class="fas fa-anchor"></i>
+                <span>Bizerte</span>
+            </a>
+            <a href="#gallery">
+                <i class="fas fa-images"></i>
+                <span>Galerie</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Hero Section avec effet parallaxe -->
+    <section class="region-hero bizerte-hero wave-animation">
+        <div class="hero-background-pattern"></div>
+        
+        <div class="hero-content">
+            <h1>Gouvernorat de Bizerte</h1>
+            <p class="tagline">La ville la plus au nord de l'Afrique, entre mer et montagnes</p>
+            
+            <div class="hero-breadcrumb">
+                <a href="../index.html">
+                    <i class="fas fa-home"></i>
+                    <span>Accueil</span>
+                </a>
+                <i class="fas fa-chevron-right"></i>
+                <a href="../carte.html">
+                    <i class="fas fa-map"></i>
+                    <span>Carte Interactive</span>
+                </a>
+                <i class="fas fa-chevron-right"></i>
+                <span>Bizerte</span>
+            </div>
+            
+            <div class="scroll-indicator" onclick="scrollToContent()">
+                <div class="scroll-line"></div>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contenu Principal -->
+    <main class="region-content">
+        <div class="container">
+            <!-- Statistiques -->
+            <div class="section-title">
+                <h2>Bizerte en <span class="highlight">Chiffres</span></h2>
+                <p class="subtitle">Découvrez les données clés de la porte du nord de l'Afrique</p>
+            </div>
+            
+            <div class="region-stats">
+                <div class="stat-card">
+                    <i class="fas fa-users stat-icon"></i>
+                    <span class="stat-number">568,219</span>
+                    <span class="stat-label">Habitants (2014)</span>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-ruler-combined stat-icon"></i>
+                    <span class="stat-number">3,750</span>
+                    <span class="stat-label">km² de superficie</span>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-city stat-icon"></i>
+                    <span class="stat-number">14</span>
+                    <span class="stat-label">Municipalités</span>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-ship stat-icon"></i>
+                    <span class="stat-number">1er</span>
+                    <span class="stat-label">Port stratégique</span>
+                </div>
+            </div>
+
+            <!-- Sites Historiques -->
+            <div class="section-title">
+                <h2>Patrimoine <span class="highlight">Maritime</span></h2>
+                <p class="subtitle">Forteresses, ports historiques et canaux stratégiques</p>
+            </div>
+            
+            <div class="attractions-grid">
+                <!-- Kasbah de Bizerte -->
+                <div class="attraction-card">
+                    <div class="attraction-image">
+                        <img src="photo/bizerte1.jpg" 
+                             alt="Kasbah de Bizerte"
+                             onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1564507592333-c60657eea523?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';">
+                        <div class="attraction-badge fortress-badge">Forteresse Espagnole</div>
+                    </div>
+                    <div class="attraction-content">
+                        <h3 class="attraction-title">Kasbah de Bizerte</h3>
+                        <p class="attraction-description">
+                            Forteresse espagnole du 16ème siècle dominant la vieille ville et le port. 
+                            Témoin des différentes occupations de la ville. Architecture militaire 
+                            impressionnante avec vue panoramique sur la Méditerranée.
+                        </p>
+                        <div class="attraction-meta">
+                            <span><i class="fas fa-calendar"></i> 1573</span>
+                            <span><i class="fas fa-flag"></i> Architecture espagnole</span>
+                            <span><i class="fas fa-hill-rockslide"></i> Vue panoramique</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Vieux Port -->
+                <div class="attraction-card boat-effect fish-effect">
+                    <div class="attraction-image">
+                        <img src="photo/bizerte2.jpg" 
+                             alt="Vieux Port"
+                             onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1506929562872-bb421503ef21?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';">
+                        <div class="attraction-badge port-badge">Port Historique</div>
+                    </div>
+                    <div class="attraction-content">
+                        <h3 class="attraction-title">Vieux Port</h3>
+                        <p class="attraction-description">
+                            Port de pêche traditionnel avec ses bateaux bleus et verts. 
+                            Ambiance méditerranéenne authentique et restaurants de poisson. 
+                            Cœur historique et culturel de la ville depuis l'Antiquité.
+                        </p>
+                        <div class="attraction-meta">
+                            <span><i class="fas fa-anchor"></i> Port antique</span>
+                            <span><i class="fas fa-fish"></i> Pêche traditionnelle</span>
+                            <span><i class="fas fa-utensils"></i> Restaurants de poisson</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Canal de Bizerte -->
+                <div class="attraction-card canal-effect">
+                    <div class="attraction-image">
+                        <img src="photo/bizerte3.jpg" 
+                             alt="Canal de Bizerte"
+                             onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1513326738677-b964603b136d?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';">
+                        <div class="attraction-badge canal-badge">Ingénierie Maritime</div>
+                    </div>
+                    <div class="attraction-content">
+                        <h3 class="attraction-title">Canal de Bizerte</h3>
+                        <p class="attraction-description">
+                            Canal artificiel reliant le lac de Bizerte à la mer Méditerranée. 
+                            Voie maritime stratégique depuis l'Antiquité, long de 6km. 
+                            Point de passage commercial et militaire historique.
+                        </p>
+                        <div class="attraction-meta">
+                            <span><i class="fas fa-water"></i> 6km de long</span>
+                            <span><i class="fas fa-ship"></i> Voie navigable</span>
+                            <span><i class="fas fa-history"></i> Depuis l'Antiquité</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Plage de Raf Raf -->
+                <div class="attraction-card beach-effect">
+                    <div class="attraction-image">
+                        <img src="photo/bizerte4.jpg" 
+                             alt="Plage de Raf Raf"
+                             onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1507525428034-b723cf961d3e?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';">
+                        <div class="attraction-badge beach-badge">Station Balnéaire</div>
+                    </div>
+                    <div class="attraction-content">
+                        <h3 class="attraction-title">Raf Raf</h3>
+                        <p class="attraction-description">
+                            Station balnéaire réputée pour ses plages de sable fin et ses 
+                            eaux cristallines. Destination estivale prisée, cadre naturel 
+                            préservé et villages pittoresques aux maisons blanches et bleues.
+                        </p>
+                        <div class="attraction-meta">
+                            <span><i class="fas fa-umbrella-beach"></i> Plages vierges</span>
+                            <span><i class="fas fa-palm-tree"></i> Station exclusive</span>
+                            <span><i class="fas fa-sun"></i> Eaux cristallines</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Galerie Photos -->
+            <div class="section-title" id="gallery">
+                <h2>Galerie <span class="highlight">Méditerranéenne</span></h2>
+                <p class="subtitle">Entre lacs, plages sauvages et patrimoine historique</p>
+            </div>
+            
+            <div class="photo-gallery">
+                <div class="gallery-grid">
+                    <div class="gallery-item" onclick="openModal('photo/bizerte5.jpg', 'Lac de Bizerte')">
+                        <img src="../image/bizer3.webp" 
+                             alt="Lac" 
+                             loading="lazy"
+                             onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1505118380757-91f5f5632de0?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';">
+                        <div class="gallery-overlay">
+                            <span>Lac de Bizerte</span>
+                        </div>
+                    </div>
+                    <div class="gallery-item" onclick="openModal('photo/bizerte6.jpg', 'Plages sauvages de Bizerte')">
+                        <img src="../image/bizer4.jpg" 
+                             alt="Plages" 
+                             loading="lazy"
+                             onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1507525428034-b723cf961d3e?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';">
+                        <div class="gallery-overlay">
+                            <span>Plages sauvages</span>
+                        </div>
+                    </div>
+                    <div class="gallery-item" onclick="openModal('photo/bizerte7.jpg', 'Médina de Bizerte')">
+                        <img src="../image/Bizerte2.jpg" 
+                             alt="Médina" 
+                             loading="lazy"
+                             onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1561501878-aabd62634533?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';">
+                        <div class="gallery-overlay">
+                            <span>Médina historique</span>
+                        </div>
+                    </div>
+                    <div class="gallery-item" onclick="openModal('photo/bizerte8.jpg', 'Nature préservée de Bizerte')">
+                        <img src="../image/bizer1.webp" 
+                             alt="Nature" 
+                             loading="lazy"
+                             onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1448375240586-882707db888b?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';">
+                        <div class="gallery-overlay">
+                            <span>Nature préservée</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Économie et Industrie -->
+            <div class="section-title">
+                <h2>Économie <span class="highlight">&</span> Industrie</h2>
+                <p class="subtitle">Port stratégique, industrie lourde et traditions maritimes</p>
+            </div>
+            
+            <div class="economy-grid">
+                <div class="sector-card industry-effect">
+                    <i class="fas fa-industry sector-icon"></i>
+                    <h3 class="sector-title">Industrie Lourde</h3>
+                    <p class="sector-description">
+                        Aciérie, cimenterie, industries chimiques. Pôle industriel 
+                        important du nord de la Tunisie. Infrastructure industrielle développée.
+                    </p>
+                </div>
+                <div class="sector-card">
+                    <i class="fas fa-ship sector-icon"></i>
+                    <h3 class="sector-title">Port Commercial</h3>
+                    <p class="sector-description">
+                        Port en eau profonde, terminal pétrolier, commerce international. 
+                        Position stratégique en Méditerranée. 2ème port de Tunisie.
+                    </p>
+                </div>
+                <div class="sector-card fish-effect">
+                    <i class="fas fa-fish sector-icon"></i>
+                    <h3 class="sector-title">Pêche et Aquaculture</h3>
+                    <p class="sector-description">
+                        Pêche traditionnelle et industrielle, aquaculture (moules, loups de mer). 
+                        Traditions maritimes ancestrales préservées.
+                    </p>
+                </div>
+                <div class="sector-card">
+                    <i class="fas fa-wheat sector-icon"></i>
+                    <h3 class="sector-title">Agriculture</h3>
+                    <p class="sector-description">
+                        Cultures céréalières, élevage, production laitière. Terre fertile 
+                        de la région. Agriculture diversifiée et productive.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Culture et Traditions -->
+            <div class="section-title">
+                <h2>Culture <span class="highlight">&</span> Traditions</h2>
+                <p class="subtitle">Héritage maritime, festivals internationaux et gastronomie du nord</p>
+            </div>
+            
+            <div class="traditions-grid">
+                <div class="tradition-card">
+                    <div class="tradition-icon">
+                        <i class="fas fa-ship"></i>
+                    </div>
+                    <div class="tradition-content">
+                        <h4>Tradition Maritime</h4>
+                        <p>
+                            Construction navale traditionnelle, pêche au thon, fêtes de la mer, 
+                            régates. Culture profondément liée à la Méditerranée.
+                        </p>
+                    </div>
+                </div>
+                <div class="tradition-card">
+                    <div class="tradition-icon">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <div class="tradition-content">
+                        <h4>Cuisine du Nord</h4>
+                        <p>
+                            Spécialités : Couscous au poisson, Brik à l'œuf, Poisson grillé, 
+                            Plats à base de fruits de mer. Saveurs méditerranéennes authentiques.
+                        </p>
+                    </div>
+                </div>
+                <div class="tradition-card cinema-effect">
+                    <div class="tradition-icon">
+                        <i class="fas fa-music"></i>
+                    </div>
+                    <div class="tradition-content">
+                        <h4>Festivals Internationaux</h4>
+                        <p>
+                            Festival International de Bizerte (cinéma), Fête de la Mer, 
+                            Festival des Arts Populaires. Vie culturelle dynamique.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Nature et Environnement -->
+            <div class="section-title">
+                <h2>Nature <span class="highlight">&</span> Environnement</h2>
+                <p class="subtitle">Lacs, montagnes et côtes préservées</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card lake-effect">
+                    <i class="fas fa-water feature-icon"></i>
+                    <h3 class="feature-title">Lac de Bizerte</h3>
+                    <p class="feature-description">
+                        Plus grand lac naturel de Tunisie (128km²). Écosystème unique, 
+                        réserve ornithologique importante, activités nautiques.
+                    </p>
+                </div>
+                <div class="feature-card mountain-effect">
+                    <i class="fas fa-mountain feature-icon"></i>
+                    <h3 class="feature-title">Montagnes de Bizerte</h3>
+                    <p class="feature-description">
+                        Chaîne montagneuse du nord, forêts méditerranéennes, randonnées, 
+                        vues panoramiques sur la mer. Paysages variés et préservés.
+                    </p>
+                </div>
+                <div class="feature-card beach-effect">
+                    <i class="fas fa-umbrella-beach feature-icon"></i>
+                    <h3 class="feature-title">Côtes Sauvages</h3>
+                    <p class="feature-description">
+                        Plages préservées, criques isolées, falaises, biodiversité marine. 
+                        Côtes méditerranéennes parmi les plus belles de Tunisie.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Histoire Maritime -->
+            <div class="section-title">
+                <h2>Histoire <span class="highlight">Maritime</span></h2>
+                <p class="subtitle">Port stratégique depuis l'Antiquité</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fas fa-history feature-icon"></i>
+                    <h3 class="feature-title">Antiquité Phénicienne</h3>
+                    <p class="feature-description">
+                        Fondée par les Phéniciens sous le nom d'Hippo Diarrhytus. Port stratégique 
+                        sur les routes commerciales méditerranéennes.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-archway feature-icon"></i>
+                    <h3 class="feature-title">Période Romaine</h3>
+                    <p class="feature-description">
+                        Port important de l'Empire Romain, vestiges archéologiques, mosaïques, 
+                        infrastructure portuaire développée.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-fort feature-icon"></i>
+                    <h3 class="feature-title">Forteresses Espagnoles</h3>
+                    <p class="feature-description">
+                        Occupation espagnole au 16ème siècle, construction de la Kasbah, 
+                        architecture militaire défensive, héritage culturel.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Tourisme et Loisirs -->
+            <div class="section-title">
+                <h2>Tourisme <span class="highlight">Balnéaire</span></h2>
+                <p class="subtitle">Destination quatre saisons entre mer et montagnes</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fas fa-sailboat feature-icon"></i>
+                    <h3 class="feature-title">Nautisme</h3>
+                    <p class="feature-description">
+                        Port de plaisance, voile, planche à voile, plongée sous-marine, 
+                        pêche sportive. Infrastructure nautique complète.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-hiking feature-icon"></i>
+                    <h3 class="feature-title">Randonnées</h3>
+                    <p class="feature-description">
+                        Sentiers côtiers, montagnes, forêts, observation d'oiseaux. 
+                        Randonnées adaptées à tous les niveaux.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-camera feature-icon"></i>
+                    <h3 class="feature-title">Tourisme Culturel</h3>
+                    <p class="feature-description">
+                        Visite de la médina, musée océanographique, sites historiques, 
+                        festivals internationaux. Offre culturelle riche.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Climat -->
+            <div class="section-title">
+                <h2>Climat <span class="highlight">Méditerranéen</span></h2>
+                <p class="subtitle">Douceur des hivers et étés tempérés</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fas fa-temperature-low feature-icon"></i>
+                    <h3 class="feature-title">Climat Tempéré</h3>
+                    <p class="feature-description">
+                        Hivers doux (8-15°C), étés chauds mais ventilés (25-30°C), 
+                        précipitations modérées. Climat agréable toute l'année.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-wind feature-icon"></i>
+                    <h3 class="feature-title">Vents Marins</h3>
+                    <p class="feature-description">
+                        Brise marine régulière, vent du nord tempérant les chaleurs estivales, 
+                        conditions idéales pour les sports nautiques.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-sun feature-icon"></i>
+                    <h3 class="feature-title">Ensoleillement</h3>
+                    <p class="feature-description">
+                        Plus de 300 jours de soleil par an, luminosité exceptionnelle, 
+                        ciel dégagé la majeure partie de l'année.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Patrimoine Architectural -->
+            <div class="section-title">
+                <h2>Patrimoine <span class="highlight">Architectural</span></h2>
+                <p class="subtitle">Mélange unique d'influences méditerranéennes</p>
+            </div>
+            
+            <div class="traditions-grid">
+                <div class="tradition-card">
+                    <div class="tradition-icon">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <div class="tradition-content">
+                        <h4>Maisons Andalouses</h4>
+                        <p>
+                            Architecture andalouse dans la médina, patios intérieurs, 
+                            faïences colorées, moucharabiehs. Héritage hispano-mauresque.
+                        </p>
+                    </div>
+                </div>
+                <div class="tradition-card">
+                    <div class="tradition-icon">
+                        <i class="fas fa-church"></i>
+                    </div>
+                    <div class="tradition-content">
+                        <h4>Architecture Coloniale</h4>
+                        <p>
+                            Bâtiments du 19ème siècle, influence française, boulevards arborés, 
+                            villas bourgeoises. Quartiers au charme particulier.
+                        </p>
+                    </div>
+                </div>
+                <div class="tradition-card">
+                    <div class="tradition-icon">
+                        <i class="fas fa-mosque"></i>
+                    </div>
+                    <div class="tradition-content">
+                        <h4>Édifices Religieux</h4>
+                        <p>
+                            Mosquées historiques, églises catholiques, synagogues. 
+                            Témoignage de la diversité religieuse et culturelle.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer Modernisé -->
+    <footer class="region-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="footer-logo">
+                        <i class="fas fa-map-marked-alt"></i>
+                        <div>
+                            <span class="footer-logo-title">Tunisie</span>
+                            <span class="footer-logo-subtitle">Interactive</span>
+                        </div>
+                    </div>
+                    <p class="footer-description">
+                        Explorez la richesse culturelle, <br> historique et géographique de la Tunisie. <br>
+                        Découvrez chaque région avec  <br> nos guides détaillés et cartes interactives.
+                    </p>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Régions du Nord</h4>
+                    <ul class="footer-links">
+                        <li><a href="tunis.html">Tunis</a></li>
+                        <li><a href="ariana.html">Ariana</a></li>
+                        <li><a href="benarous.html">Ben Arous</a></li>
+                        <li><a href="manouba.html">Manouba</a></li>
+                        <li><a href="nabeul.html">Nabeul</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <div class="footer-contact">
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Bizerte, Tunisie</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                           <span>emnagarci@tunisie-interactive.tn</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <span>+216 51799433</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div class="copyright">
+                    <p>&copy; 2024 Tunisie Interactive. Tous droits réservés.</p>
+                </div>
+                <a href="#" class="back-to-top" onclick="scrollToTop()">
+                    <i class="fas fa-arrow-up"></i>
+                    <span>Retour en haut</span>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal pour les images -->
+    <div class="modal" id="imageModal">
+        <span class="close-modal" onclick="closeModal()">&times;</span>
+        <div class="modal-content">
+            <img id="modalImage" src="" alt="">
+            <div id="modalCaption" style="color: white; text-align: center; padding: 15px; font-size: 1.2rem;"></div>
+        </div>
+    </div>
+
+    <script>
+        // ========== MENU MOBILE ==========
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mobileMenuClose = document.getElementById('mobileMenuClose');
+        
+        if (mobileMenuBtn) {
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            });
+        }
+        
+        if (mobileMenuClose) {
+            mobileMenuClose.addEventListener('click', () => {
+                mobileMenu.classList.remove('active');
+                document.body.style.overflow = '';
+            });
+        }
+        
+        // Fermer le menu en cliquant sur un lien
+        document.querySelectorAll('.mobile-menu-content a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('active');
+                document.body.style.overflow = '';
+            });
+        });
+        
+        // ========== GESTION DES IMAGES ==========
+        function checkImages() {
+            console.log('🔍 Vérification des images Bizerte...');
+            
+            const images = document.querySelectorAll('img[src*="photo/"]');
+            images.forEach(img => {
+                const testImage = new Image();
+                testImage.onload = function() {
+                    console.log(`✅ Image chargée: ${img.src}`);
+                };
+                testImage.onerror = function() {
+                    console.warn(`⚠️ Image non trouvée: ${img.src}`);
+                    
+                    // Déterminer le type d'image pour choisir un fallback approprié
+                    const altText = img.alt.toLowerCase();
+                    let fallbackUrl;
+                    
+                    if (altText.includes('kasbah') || altText.includes('forteresse')) {
+                        fallbackUrl = 'https://images.unsplash.com/photo-1564507592333-c60657eea523?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';
+                    } else if (altText.includes('port') || altText.includes('vieux')) {
+                        fallbackUrl = 'https://images.unsplash.com/photo-1506929562872-bb421503ef21?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';
+                    } else if (altText.includes('canal') || altText.includes('ingénierie')) {
+                        fallbackUrl = 'https://images.unsplash.com/photo-1513326738677-b964603b136d?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';
+                    } else if (altText.includes('plage') || altText.includes('raf')) {
+                        fallbackUrl = 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';
+                    } else if (altText.includes('lac') || altText.includes('bizerte')) {
+                        fallbackUrl = 'https://images.unsplash.com/photo-1505118380757-91f5f5632de0?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';
+                    } else if (altText.includes('plage') || altText.includes('sauvage')) {
+                        fallbackUrl = 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';
+                    } else if (altText.includes('médina') || altText.includes('historique')) {
+                        fallbackUrl = 'https://images.unsplash.com/photo-1561501878-aabd62634533?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';
+                    } else if (altText.includes('nature') || altText.includes('préservée')) {
+                        fallbackUrl = 'https://images.unsplash.com/photo-1448375240586-882707db888b?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';
+                    } else {
+                        fallbackUrl = 'https://images.unsplash.com/photo-1506929562872-bb421503ef21?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';
+                    }
+                    
+                    img.src = fallbackUrl;
+                };
+                testImage.src = img.src;
+            });
+        }
+        
+        // ========== MODAL PHOTOS ==========
+        function openModal(imageSrc, caption) {
+            const modal = document.getElementById('imageModal');
+            const modalImage = document.getElementById('modalImage');
+            const modalCaption = document.getElementById('modalCaption');
+            
+            // Vérifier si l'image existe
+            const testImage = new Image();
+            testImage.onload = function() {
+                modalImage.src = imageSrc;
+                modalImage.alt = caption;
+                modalCaption.textContent = caption;
+                modal.style.display = 'flex';
+                document.body.style.overflow = 'hidden';
+            };
+            testImage.onerror = function() {
+                // Si l'image n'existe pas, utiliser une image de fallback
+                modalImage.src = 'https://images.unsplash.com/photo-1506929562872-bb421503ef21?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80';
+                modalImage.alt = 'Bizerte, Tunisie';
+                modalCaption.textContent = caption || 'Bizerte, porte du nord de l\'Afrique';
+                modal.style.display = 'flex';
+                document.body.style.overflow = 'hidden';
+            };
+            testImage.src = imageSrc;
+        }
+        
+        function closeModal() {
+            const modal = document.getElementById('imageModal');
+            modal.style.display = 'none';
+            document.body.style.overflow = '';
+        }
+        
+        // Fermer le modal avec ESC
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeModal();
+        });
+        
+        // Fermer le modal en cliquant à l'extérieur
+        document.getElementById('imageModal').addEventListener('click', (e) => {
+            if (e.target === document.getElementById('imageModal')) {
+                closeModal();
+            }
+        });
+        
+        // ========== SCROLL FUNCTIONS ==========
+        function scrollToContent() {
+            document.querySelector('.region-content').scrollIntoView({ 
+                behavior: 'smooth' 
+            });
+        }
+        
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+        
+        // ========== THÈME SOMBRE/CLAIR ==========
+        const themeToggle = document.createElement('button');
+        themeToggle.className = 'theme-toggle';
+        themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+        themeToggle.style.position = 'fixed';
+        themeToggle.style.bottom = '20px';
+        themeToggle.style.right = '20px';
+        themeToggle.style.zIndex = '1000';
+        themeToggle.style.width = '50px';
+        themeToggle.style.height = '50px';
+        themeToggle.style.borderRadius = '50%';
+        themeToggle.style.background = '#3498db';
+        themeToggle.style.border = 'none';
+        themeToggle.style.color = 'white';
+        themeToggle.style.fontSize = '1.2rem';
+        themeToggle.style.cursor = 'pointer';
+        themeToggle.style.boxShadow = '0 4px 15px rgba(52, 152, 219, 0.3)';
+        themeToggle.style.transition = 'all 0.3s ease';
+        document.body.appendChild(themeToggle);
+        
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark-theme');
+            const icon = themeToggle.querySelector('i');
+            if (document.body.classList.contains('dark-theme')) {
+                icon.className = 'fas fa-sun';
+                themeToggle.style.background = '#f39c12';
+            } else {
+                icon.className = 'fas fa-moon';
+                themeToggle.style.background = '#3498db';
+            }
+        });
+        
+        // ========== SMOOTH SCROLL ==========
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href === '#') return;
+                
+                const targetElement = document.querySelector(href);
+                if (targetElement) {
+                    e.preventDefault();
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // ========== ANIMATION AU SCROLL ==========
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animated');
+                    if (entry.target.classList.contains('attraction-card')) {
+                        entry.target.style.animationDelay = Math.random() * 0.5 + 's';
+                    }
+                }
+            });
+        }, observerOptions);
+        
+        // Observer les éléments à animer
+        document.querySelectorAll('.stat-card, .attraction-card, .sector-card, .tradition-card, .feature-card').forEach(el => {
+            observer.observe(el);
+        });
+        
+        // ========== INITIALISATION ==========
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('⚓ Page Bizerte chargée');
+            checkImages();
+            
+            // Ajouter des délais d'animation différents pour chaque carte
+            document.querySelectorAll('.attraction-card').forEach((card, index) => {
+                card.style.animationDelay = `${index * 0.1}s`;
+            });
+            
+            // Animation spéciale pour les effets
+            const effects = document.querySelectorAll('.boat-effect, .canal-effect, .beach-effect');
+            
+            effects.forEach((card, index) => {
+                card.style.animationDelay = `${index * 1}s`;
+            });
+        });
+        
+        // ========== CONSOLE LOG UTILE ==========
+        console.log(`
+        ⚓ Bizerte - Porte du Nord
+        📍 Structure des images :
+        - Dossier: photo/ (bizerte1.jpg à bizerte8.jpg)
+        
+        💡 Conseil :
+        1. Vérifiez que les images sont dans le dossier "photo/"
+        2. Noms: bizerte1.jpg, bizerte2.jpg, etc.
+        3. Taille optimale: 600x400px pour les cartes, 1200x800px pour le hero
+        
+        🎨 Couleurs dominantes : Bleu (#3498db) pour la mer et gris (#7f8c8d) pour l'industrie
+        ⛵ Éléments spécifiques : Effets vagues, bateaux, canal, plages, poissons
+        🏰 Patrimoine : Kasbah espagnole (1573), Vieux Port, Canal stratégique
+        🏭 Économie : Port stratégique, industrie lourde, pêche traditionnelle
+        🎬 Culture : Festival International du Film, traditions maritimes, cuisine du nord
+        🌊 Particularité : Ville la plus au nord de l'Afrique, lac naturel le plus grand de Tunisie
+        `);
+    </script>
+</body>
+</html>

@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ariana - Cœur Économique de la Tunisie | Tunisie Interactive</title>
+    
+    <!-- Styles modernisés -->
+    <link rel="stylesheet" href="styleregion.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Styles spécifiques Ariana -->
+    <style>
+        .ariana-hero {
+            background: 
+                linear-gradient(rgba(41, 128, 185, 0.85), rgba(52, 152, 219, 0.8)),
+                url('../image/ariana/modern-city.jpg') no-repeat center center;
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        
+        .mosque-badge {
+            background: linear-gradient(135deg, #9b59b6, #8e44ad);
+        }
+        
+        .lake-badge {
+            background: linear-gradient(135deg, #1abc9c, #16a085);
+        }
+        
+        .tech-badge {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+        }
+        
+        .market-badge {
+            background: linear-gradient(135deg, #e67e22, #d35400);
+        }
+        
+        /* Animation pour les circuits électroniques */
+        @keyframes circuitFlow {
+            0% { background-position: 0 0; }
+            100% { background-position: 50px 50px; }
+        }
+        
+        .circuit-effect {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .circuit-effect::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(90deg, transparent 50%, rgba(52, 152, 219, 0.05) 50%),
+                linear-gradient(0deg, transparent 50%, rgba(52, 152, 219, 0.05) 50%);
+            background-size: 10px 10px;
+            animation: circuitFlow 20s linear infinite;
+            z-index: 0;
+            opacity: 0.3;
+        }
+        
+        .circuit-effect > * {
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* Effet pour les données qui montent */
+        .data-effect {
+            position: relative;
+        }
+        
+        .data-effect::after {
+            content: '📈';
+            position: absolute;
+            top: -5px;
+            right: 10px;
+            font-size: 1.5rem;
+            opacity: 0.3;
+            animation: dataRise 3s ease-in-out infinite;
+        }
+        
+        @keyframes dataRise {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-5px) scale(1.1); }
+        }
+        
+        /* Effet pour le lac */
+        .lake-effect {
+            position: relative;
+        }
+        
+        .lake-effect::before {
+            content: '🦆';
+            position: absolute;
+            bottom: 10px;
+            left: 10px;
+            font-size: 1.2rem;
+            opacity: 0.3;
+            animation: duckFloat 4s ease-in-out infinite;
+        }
+        
+        @keyframes duckFloat {
+            0%, 100% { transform: translateX(0) rotate(0deg); }
+            25% { transform: translateX(5px) rotate(5deg); }
+            75% { transform: translateX(-5px) rotate(-5deg); }
+        }
+        
+        /* Effet pour les buildings modernes */
+        .building-effect {
+            position: relative;
+        }
+        
+        .building-effect::after {
+            content: '🏢';
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            font-size: 1.2rem;
+            opacity: 0.2;
+            animation: buildingShine 5s ease-in-out infinite;
+        }
+        
+        @keyframes buildingShine {
+            0%, 100% { opacity: 0.2; }
+            50% { opacity: 0.4; }
+        }
+        
+        /* Couleurs spécifiques pour Ariana */
+        .highlight {
+            color: #3498db;
+        }
+        
+        .stat-card {
+            border-top: 4px solid #3498db;
+        }
+        
+        .attraction-card:hover {
+            box-shadow: 0 10px 30px rgba(52, 152, 219, 0.2);
+        }
+        
+        /* Effet pour les startups */
+        .startup-effect {
+            position: relative;
+        }
+        
+        .startup-effect::before {
+            content: '💡';
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            font-size: 1.5rem;
+            opacity: 0.2;
+            animation: lightBulb 3s ease-in-out infinite;
+        }
+        
+        @keyframes lightBulb {
+            0%, 100% { opacity: 0.2; }
+            50% { opacity: 0.5; transform: scale(1.1); }
+        }
+        
+        /* Effet pour le métro */
+        .metro-effect {
+            position: relative;
+        }
+        
+        .metro-effect::after {
+            content: '🚇';
+            position: absolute;
+            bottom: -5px;
+            right: 10px;
+            font-size: 1.8rem;
+            opacity: 0.3;
+            animation: metroMove 6s linear infinite;
+        }
+        
+        @keyframes metroMove {
+            0% { transform: translateX(100%) rotate(0deg); }
+            100% { transform: translateX(-100%) rotate(0deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Modernisé -->
+    <header class="region-header">
+        <div class="container header-container">
+            <a href="../index.html" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-map-marked-alt"></i>
+                </div>
+                <div class="logo-text">
+                    <span class="logo-title">Tunisie</span>
+                    <span class="logo-subtitle">Interactive</span>
+                </div>
+            </a>
+            
+            <nav class="region-nav">
+                <a href="../index.html">
+                    <i class="fas fa-home"></i>
+                    <span>Accueil</span>
+                </a>
+                <a href="../carte.html">
+                    <i class="fas fa-map"></i>
+                    <span>Carte Interactive</span>
+                </a>
+                <a href="ariana.html" class="active">
+                    <i class="fas fa-laptop-code"></i>
+                    <span>Ariana</span>
+                </a>
+                <a href="#gallery">
+                    <i class="fas fa-images"></i>
+                    <span>Galerie</span>
+                </a>
+            </nav>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Menu Mobile -->
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-header">
+            <div class="logo">
+                <i class="fas fa-map-marked-alt"></i>
+                <span>Tunisie Interactive</span>
+            </div>
+            <button class="mobile-menu-close" id="mobileMenuClose">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="mobile-menu-content">
+            <a href="../index.html">
+                <i class="fas fa-home"></i>
+                <span>Accueil</span>
+            </a>
+            <a href="../carte.html">
+                <i class="fas fa-map"></i>
+                <span>Carte Interactive</span>
+            </a>
+            <a href="ariana.html" class="active">
+                <i class="fas fa-laptop-code"></i>
+                <span>Ariana</span>
+            </a>
+            <a href="#gallery">
+                <i class="fas fa-images"></i>
+                <span>Galerie</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Hero Section avec effet parallaxe -->
+    <section class="region-hero ariana-hero">
+        <div class="hero-background-pattern"></div>
+        
+        <div class="hero-content">
+            <h1>Gouvernorat de l'Ariana</h1>
+            <p class="tagline">Le cœur économique et moderne de la Tunisie, alliant tradition et innovation</p>
+            
+            <div class="hero-breadcrumb">
+                <a href="../index.html">
+                    <i class="fas fa-home"></i>
+                    <span>Accueil</span>
+                </a>
+                <i class="fas fa-chevron-right"></i>
+                <a href="../carte.html">
+                    <i class="fas fa-map"></i>
+                    <span>Carte Interactive</span>
+                </a>
+                <i class="fas fa-chevron-right"></i>
+                <span>Ariana</span>
+            </div>
+            
+            <div class="scroll-indicator" onclick="scrollToContent()">
+                <div class="scroll-line"></div>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contenu Principal -->
+    <main class="region-content">
+        <div class="container">
+            <!-- Statistiques -->
+            <div class="section-title">
+                <h2>Ariana en <span class="highlight">Chiffres</span></h2>
+                <p class="subtitle">Découvrez les données clés du pôle économique tunisien</p>
+            </div>
+            
+            <div class="region-stats">
+                <div class="stat-card">
+                    <i class="fas fa-users stat-icon"></i>
+                    <span class="stat-number">576,088</span>
+                    <span class="stat-label">Habitants (2014)</span>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-ruler-combined stat-icon"></i>
+                    <span class="stat-number">482</span>
+                    <span class="stat-label">km² de superficie</span>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-city stat-icon"></i>
+                    <span class="stat-number">8</span>
+                    <span class="stat-label">Municipalités</span>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-chart-line stat-icon"></i>
+                    <span class="stat-number">1er</span>
+                    <span class="stat-label">IDH en Tunisie</span>
+                </div>
+            </div>
+
+            <!-- Patrimoine et Modernité -->
+            <div class="section-title">
+                <h2>Sites et <span class="highlight">Attractions</span></h2>
+                <p class="subtitle">Entre monuments historiques et pôles technologiques</p>
+            </div>
+            
+            <div class="attractions-grid">
+                <!-- Mosquée Okba Ibn Nafaâ -->
+                <div class="attraction-card">
+                    <div class="attraction-image">
+                        <img src="../image/ariana/mosquee-okba.jpg" 
+                             alt="Mosquée Okba Ibn Nafaâ"
+                             onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1558618668-f0b8b8615c21?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';">
+                        <div class="attraction-badge mosque-badge">Monument Historique</div>
+                    </div>
+                    <div class="attraction-content">
+                        <h3 class="attraction-title">Mosquée Okba Ibn Nafaâ</h3>
+                        <p class="attraction-description">
+                            L'une des plus anciennes mosquées de Tunisie, datant du 7ème siècle. 
+                            Architecture arabo-andalouse exceptionnelle avec son minaret carré caractéristique. 
+                            Témoin du riche patrimoine islamique de la région.
+                        </p>
+                        <div class="attraction-meta">
+                            <span><i class="fas fa-calendar"></i> 670 ap. J.-C.</span>
+                            <span><i class="fas fa-map-marker-alt"></i> Centre-ville</span>
+                            <span><i class="fas fa-landmark"></i> Architecture arabo-andalouse</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Lac de l'Ariana -->
+                <div class="attraction-card lake-effect">
+                    <div class="attraction-image">
+                        <img src="../image/ariana/lac-aryana.jpg" 
+                             alt="Lac de l'Ariana"
+                             onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1500382017468-9049fed747ef?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';">
+                        <div class="attraction-badge lake-badge">Site Naturel</div>
+                    </div>
+                    <div class="attraction-content">
+                        <h3 class="attraction-title">Lac de l'Ariana</h3>
+                        <p class="attraction-description">
+                            Espace naturel préservé au cœur de la ville, paradis pour les oiseaux migrateurs. 
+                            Sentiers pédestres et aire de pique-nique aménagée. Oasis de tranquillité au milieu 
+                            de l'effervescence urbaine.
+                        </p>
+                        <div class="attraction-meta">
+                            <span><i class="fas fa-water"></i> 45 hectares</span>
+                            <span><i class="fas fa-dove"></i> Réserve ornithologique</span>
+                            <span><i class="fas fa-hiking"></i> Sentiers pédestres</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Technopole El Ghazala -->
+                <div class="attraction-card circuit-effect">
+                    <div class="attraction-image">
+                        <img src="../image/ariana/technopole.jpg" 
+                             alt="Technopole El Ghazala"
+                             onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1497366754035-f200968a6e72?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';">
+                        <div class="attraction-badge tech-badge">Pôle Technologique</div>
+                    </div>
+                    <div class="attraction-content">
+                        <h3 class="attraction-title">Technopole El Ghazala</h3>
+                        <p class="attraction-description">
+                            Pôle technologique majeur de la Tunisie, regroupant universités, centres de recherche 
+                            et sièges d'entreprises high-tech internationales. Silicon Valley tunisienne où 
+                            l'innovation et l'éducation s'entremêlent.
+                        </p>
+                        <div class="attraction-meta">
+                            <span><i class="fas fa-laptop-code"></i> 200+ entreprises</span>
+                            <span><i class="fas fa-graduation-cap"></i> 15,000 étudiants</span>
+                            <span><i class="fas fa-flask"></i> Recherche & Innovation</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Souk de l'Ariana -->
+                <div class="attraction-card">
+                    <div class="attraction-image">
+                        <img src="../image/ariana/souq-aryana.jpg" 
+                             alt="Marché de l'Ariana"
+                             onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';">
+                        <div class="attraction-badge market-badge">Marché Traditionnel</div>
+                    </div>
+                    <div class="attraction-content">
+                        <h3 class="attraction-title">Souk de l'Ariana</h3>
+                        <p class="attraction-description">
+                            Marché traditionnel animé proposant produits artisanaux, textiles et spécialités 
+                            culinaires. Centre commercial historique de la ville où se mêlent traditions et 
+                            modernité dans une ambiance chaleureuse et authentique.
+                        </p>
+                        <div class="attraction-meta">
+                            <span><i class="fas fa-shopping-basket"></i> Marché hebdomadaire</span>
+                            <span><i class="fas fa-utensils"></i> Spécialités locales</span>
+                            <span><i class="fas fa-store"></i> Commerce traditionnel</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Galerie Photos -->
+            <div class="section-title" id="gallery">
+                <h2>Galerie <span class="highlight">Moderne</span></h2>
+                <p class="subtitle">Entre architecture futuriste et espaces verts</p>
+            </div>
+            
+            <div class="photo-gallery">
+                <div class="gallery-grid">
+                    <div class="gallery-item" onclick="openModal('../image/ariana/modern-city.jpg', 'Architecture moderne d\'Ariana')">
+                        <img src="../image/ariana/modern-city.jpg" 
+                             alt="Architecture moderne" 
+                             loading="lazy"
+                             onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1542744173-8e7e53415bb0?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';">
+                        <div class="gallery-overlay">
+                            <span>Architecture moderne</span>
+                        </div>
+                    </div>
+                    <div class="gallery-item" onclick="openModal('../image/ariana/jardins-aryana.jpg', 'Jardins publics d\'Ariana')">
+                        <img src="../image/ariana/jardins-aryana.jpg" 
+                             alt="Jardins" 
+                             loading="lazy"
+                             onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1486325212027-8081e485255e?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';">
+                        <div class="gallery-overlay">
+                            <span>Espaces verts</span>
+                        </div>
+                    </div>
+                    <div class="gallery-item" onclick="openModal('../image/ariana/avenue-habib.jpg', 'Avenue Habib Bourguiba')">
+                        <img src="../image/ariana/avenue-habib.jpg" 
+                             alt="Avenue principale" 
+                             loading="lazy"
+                             onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';">
+                        <div class="gallery-overlay">
+                            <span>Avenue principale</span>
+                        </div>
+                    </div>
+                    <div class="gallery-item" onclick="openModal('../image/ariana/night-life.jpg', 'Vie nocturne animée')">
+                        <img src="../image/ariana/night-life.jpg" 
+                             alt="Vie nocturne" 
+                             loading="lazy"
+                             onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';">
+                        <div class="gallery-overlay">
+                            <span>Vie nocturne</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Économie et Développement -->
+            <div class="section-title">
+                <h2>Économie <span class="highlight">&</span> Innovation</h2>
+                <p class="subtitle">Pôle économique majeur et centre d'innovation technologique</p>
+            </div>
+            
+            <div class="economy-grid">
+                <div class="sector-card circuit-effect">
+                    <i class="fas fa-laptop-code sector-icon"></i>
+                    <h3 class="sector-title">Technologies de l'Information</h3>
+                    <p class="sector-description">
+                        Pôle technologique majeur avec la Technopole El Ghazala, siège de nombreuses 
+                        multinationales et startups innovantes. Silicon Valley tunisienne en plein essor.
+                    </p>
+                </div>
+                <div class="sector-card">
+                    <i class="fas fa-university sector-icon"></i>
+                    <h3 class="sector-title">Éducation et Recherche</h3>
+                    <p class="sector-description">
+                        Universités prestigieuses (ENSI, ESPRIT, ISAMM) et centres de recherche de 
+                        renommée internationale. Formation des élites technologiques du pays.
+                    </p>
+                </div>
+                <div class="sector-card building-effect">
+                    <i class="fas fa-briefcase sector-icon"></i>
+                    <h3 class="sector-title">Sièges Sociaux</h3>
+                    <p class="sector-description">
+                        Héberge les sièges sociaux de nombreuses banques, assurances et entreprises 
+                        nationales et internationales. Centre décisionnel de l'économie tunisienne.
+                    </p>
+                </div>
+                <div class="sector-card">
+                    <i class="fas fa-store sector-icon"></i>
+                    <h3 class="sector-title">Commerce et Services</h3>
+                    <p class="sector-description">
+                        Centres commerciaux modernes, zones commerciales dynamiques et services de 
+                        haute qualité. Commerce diversifié répondant aux besoins d'une population exigeante.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Éducation et Innovation -->
+            <div class="section-title">
+                <h2>Éducation <span class="highlight">&</span> Innovation</h2>
+                <p class="subtitle">Formation des élites et écosystème startup dynamique</p>
+            </div>
+            
+            <div class="traditions-grid">
+                <div class="tradition-card startup-effect">
+                    <div class="tradition-icon">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <div class="tradition-content">
+                        <h4>Écosystème Startup</h4>
+                        <p>
+                            Incubateurs, accélérateurs et fonds d'investissement dédiés aux startups innovantes. 
+                            Plus de 100 startups incubées dans un écosystème favorable à l'innovation et 
+                            l'entrepreneuriat technologique.
+                        </p>
+                    </div>
+                </div>
+                <div class="tradition-card">
+                    <div class="tradition-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <div class="tradition-content">
+                        <h4>Grandes Écoles</h4>
+                        <p>
+                            ENSI, ESPRIT, ISAMM, Université de la Manouba : des institutions de renom formant 
+                            les ingénieurs et cadres dirigeants de demain. Excellence académique et recherche 
+                            de pointe.
+                        </p>
+                    </div>
+                </div>
+                <div class="tradition-card data-effect">
+                    <div class="tradition-icon">
+                        <i class="fas fa-flask"></i>
+                    </div>
+                    <div class="tradition-content">
+                        <h4>Centres de Recherche</h4>
+                        <p>
+                            CNRS, INRIA, Centre de Biotechnologie : pôles d'excellence scientifique et 
+                            technologique. Recherche fondamentale et appliquée au service de l'innovation 
+                            et du développement économique.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Culture et Traditions -->
+            <div class="section-title">
+                <h2>Culture <span class="highlight">&</span> Traditions</h2>
+                <p class="subtitle">Héritage historique et modernité urbaine</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fas fa-utensils feature-icon"></i>
+                    <h3 class="feature-title">Cuisine Traditionnelle</h3>
+                    <p class="feature-description">
+                        Spécialités : Brik à l'œuf, Couscous aux fruits de mer, Makroudh. 
+                        Cafés traditionnels et pâtisseries renommées. Fusion entre recettes ancestrales 
+                        et influences modernes.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-music feature-icon"></i>
+                    <h3 class="feature-title">Festivals et Événements</h3>
+                    <p class="feature-description">
+                        Festival International du Jasmin, Salon de l'Innovation Technologique, 
+                        Journées Culturelles de l'Ariana. Événements mêlant traditions et technologies.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-tshirt feature-icon"></i>
+                    <h3 class="feature-title">Artisanat Local</h3>
+                    <p class="feature-description">
+                        Broderie traditionnelle, poterie, travail du cuir et tissage. Souk hebdomadaire 
+                        des artisans perpétuant des savoir-faire ancestraux au cœur de la modernité.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Infrastructures Modernes -->
+            <div class="section-title">
+                <h2>Infrastructures <span class="highlight">Modernes</span></h2>
+                <p class="subtitle">Connectivité exceptionnelle et équipements de pointe</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card metro-effect">
+                    <i class="fas fa-subway feature-icon"></i>
+                    <h3 class="feature-title">Métro Léger</h3>
+                    <p class="feature-description">
+                        Station centrale de l'Ariana, connexion directe à Tunis et aux autres villes 
+                        de la banlieue nord. Transport rapide et écologique pour une mobilité urbaine optimale.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-road feature-icon"></i>
+                    <h3 class="feature-title">Autoroutes</h3>
+                    <p class="feature-description">
+                        A1 et A4, accès rapide à l'aéroport et aux villes voisines. Réseau routier 
+                        moderne facilitant les déplacements et le transport de marchandises.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-plane feature-icon"></i>
+                    <h3 class="feature-title">Proximité Aéroport</h3>
+                    <p class="feature-description">
+                        15 minutes de l'Aéroport International de Tunis-Carthage. Connectivité 
+                        internationale exceptionnelle pour les entreprises et les résidents.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Qualité de Vie -->
+            <div class="section-title">
+                <h2>Qualité de <span class="highlight">Vie</span></h2>
+                <p class="subtitle">Premier IDH de Tunisie et cadre de vie exceptionnel</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fas fa-heart feature-icon"></i>
+                    <h3 class="feature-title">Santé et Bien-être</h3>
+                    <p class="feature-description">
+                        Cliniques privées de pointe, hôpitaux modernes, centres de bien-être et spas. 
+                        Offre médicale et paramédicale d'excellence répondant aux standards internationaux.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-leaf feature-icon"></i>
+                    <h3 class="feature-title">Espaces Verts</h3>
+                    <p class="feature-description">
+                        Parcs urbains, jardins publics, lac de l'Ariana. Équilibre entre urbanisation 
+                        et préservation des espaces naturels pour une qualité de vie exceptionnelle.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-hotel feature-icon"></i>
+                    <h3 class="feature-title">Hôtels et Conférences</h3>
+                    <p class="feature-description">
+                        Hôtels 4-5 étoiles, centre des congrès ultramoderne. Destination privilégiée 
+                        pour les événements professionnels et le tourisme d'affaires en Tunisie.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer Modernisé -->
+    <footer class="region-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="footer-logo">
+                        <i class="fas fa-map-marked-alt"></i>
+                        <div>
+                            <span class="footer-logo-title">Tunisie</span>
+                            <span class="footer-logo-subtitle">Interactive</span>
+                        </div>
+                    </div>
+                    <p class="footer-description">
+                        Explorez la richesse culturelle, <br> historique et économique de la Tunisie. <br>
+                        Découvrez chaque région avec <br> nos guides détaillés et cartes interactives.
+                    </p>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Gouvernorats</h4>
+                    <ul class="footer-links">
+                        <li><a href="tunis.html">Tunis</a></li>
+                        <li><a href="jendouba.html">Jendouba</a></li>
+                        <li><a href="sousse.html">Sousse</a></li>
+                        <li><a href="sfax.html">Sfax</a></li>
+                        <li><a href="nabeul.html">Nabeul</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <div class="footer-contact">
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Ariana, Tunisie</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <span>emnagarci@tunisie-interactive.tn</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <span>+216 51799433</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div class="copyright">
+                    <p>&copy; 2024 Tunisie Interactive. Tous droits réservés.</p>
+                </div>
+                <a href="#" class="back-to-top" onclick="scrollToTop()">
+                    <i class="fas fa-arrow-up"></i>
+                    <span>Retour en haut</span>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal pour les images -->
+    <div class="modal" id="imageModal">
+        <span class="close-modal" onclick="closeModal()">&times;</span>
+        <div class="modal-content">
+            <img id="modalImage" src="" alt="">
+            <div id="modalCaption" style="color: white; text-align: center; padding: 15px; font-size: 1.2rem;"></div>
+        </div>
+    </div>
+
+    <script>
+        // ========== MENU MOBILE ==========
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mobileMenuClose = document.getElementById('mobileMenuClose');
+        
+        if (mobileMenuBtn) {
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            });
+        }
+        
+        if (mobileMenuClose) {
+            mobileMenuClose.addEventListener('click', () => {
+                mobileMenu.classList.remove('active');
+                document.body.style.overflow = '';
+            });
+        }
+        
+        // Fermer le menu en cliquant sur un lien
+        document.querySelectorAll('.mobile-menu-content a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('active');
+                document.body.style.overflow = '';
+            });
+        });
+        
+        // ========== GESTION DES IMAGES ==========
+        function checkImages() {
+            console.log('🔍 Vérification des images Ariana...');
+            
+            const images = document.querySelectorAll('img[src*="../image/ariana/"]');
+            images.forEach(img => {
+                const testImage = new Image();
+                testImage.onload = function() {
+                    console.log(`✅ Image chargée: ${img.src}`);
+                };
+                testImage.onerror = function() {
+                    console.warn(`⚠️ Image non trouvée: ${img.src}`);
+                    
+                    // Déterminer le type d'image pour choisir un fallback approprié
+                    const altText = img.alt.toLowerCase();
+                    let fallbackUrl;
+                    
+                    if (altText.includes('mosquée') || altText.includes('okba')) {
+                        fallbackUrl = 'https://images.unsplash.com/photo-1558618668-f0b8b8615c21?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';
+                    } else if (altText.includes('lac') || altText.includes('aryana')) {
+                        fallbackUrl = 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';
+                    } else if (altText.includes('technopole') || altText.includes('ghazala')) {
+                        fallbackUrl = 'https://images.unsplash.com/photo-1497366754035-f200968a6e72?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';
+                    } else if (altText.includes('souk') || altText.includes('marché')) {
+                        fallbackUrl = 'https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';
+                    } else if (altText.includes('moderne') || altText.includes('architecture')) {
+                        fallbackUrl = 'https://images.unsplash.com/photo-1542744173-8e7e53415bb0?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';
+                    } else if (altText.includes('jardin') || altText.includes('vert')) {
+                        fallbackUrl = 'https://images.unsplash.com/photo-1486325212027-8081e485255e?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';
+                    } else if (altText.includes('avenue') || altText.includes('bourguiba')) {
+                        fallbackUrl = 'https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';
+                    } else if (altText.includes('nuit') || altText.includes('nocturne')) {
+                        fallbackUrl = 'https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';
+                    } else {
+                        fallbackUrl = 'https://images.unsplash.com/photo-1542744173-8e7e53415bb0?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';
+                    }
+                    
+                    img.src = fallbackUrl;
+                };
+                testImage.src = img.src;
+            });
+        }
+        
+        // ========== MODAL PHOTOS ==========
+        function openModal(imageSrc, caption) {
+            const modal = document.getElementById('imageModal');
+            const modalImage = document.getElementById('modalImage');
+            const modalCaption = document.getElementById('modalCaption');
+            
+            // Vérifier si l'image existe
+            const testImage = new Image();
+            testImage.onload = function() {
+                modalImage.src = imageSrc;
+                modalImage.alt = caption;
+                modalCaption.textContent = caption;
+                modal.style.display = 'flex';
+                document.body.style.overflow = 'hidden';
+            };
+            testImage.onerror = function() {
+                // Si l'image n'existe pas, utiliser une image de fallback
+                modalImage.src = 'https://images.unsplash.com/photo-1542744173-8e7e53415bb0?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80';
+                modalImage.alt = 'Ariana, Tunisie';
+                modalCaption.textContent = caption || 'Ariana, cœur économique de la Tunisie';
+                modal.style.display = 'flex';
+                document.body.style.overflow = 'hidden';
+            };
+            testImage.src = imageSrc;
+        }
+        
+        function closeModal() {
+            const modal = document.getElementById('imageModal');
+            modal.style.display = 'none';
+            document.body.style.overflow = '';
+        }
+        
+        // Fermer le modal avec ESC
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeModal();
+        });
+        
+        // Fermer le modal en cliquant à l'extérieur
+        document.getElementById('imageModal').addEventListener('click', (e) => {
+            if (e.target === document.getElementById('imageModal')) {
+                closeModal();
+            }
+        });
+        
+        // ========== SCROLL FUNCTIONS ==========
+        function scrollToContent() {
+            document.querySelector('.region-content').scrollIntoView({ 
+                behavior: 'smooth' 
+            });
+        }
+        
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+        
+        // ========== THÈME SOMBRE/CLAIR ==========
+        const themeToggle = document.createElement('button');
+        themeToggle.className = 'theme-toggle';
+        themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+        themeToggle.style.position = 'fixed';
+        themeToggle.style.bottom = '20px';
+        themeToggle.style.right = '20px';
+        themeToggle.style.zIndex = '1000';
+        themeToggle.style.width = '50px';
+        themeToggle.style.height = '50px';
+        themeToggle.style.borderRadius = '50%';
+        themeToggle.style.background = '#3498db';
+        themeToggle.style.border = 'none';
+        themeToggle.style.color = 'white';
+        themeToggle.style.fontSize = '1.2rem';
+        themeToggle.style.cursor = 'pointer';
+        themeToggle.style.boxShadow = '0 4px 15px rgba(52, 152, 219, 0.3)';
+        themeToggle.style.transition = 'all 0.3s ease';
+        document.body.appendChild(themeToggle);
+        
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark-theme');
+            const icon = themeToggle.querySelector('i');
+            if (document.body.classList.contains('dark-theme')) {
+                icon.className = 'fas fa-sun';
+                themeToggle.style.background = '#f39c12';
+            } else {
+                icon.className = 'fas fa-moon';
+                themeToggle.style.background = '#3498db';
+            }
+        });
+        
+        // ========== SMOOTH SCROLL ==========
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href === '#') return;
+                
+                const targetElement = document.querySelector(href);
+                if (targetElement) {
+                    e.preventDefault();
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // ========== ANIMATION AU SCROLL ==========
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animated');
+                    if (entry.target.classList.contains('attraction-card')) {
+                        entry.target.style.animationDelay = Math.random() * 0.5 + 's';
+                    }
+                }
+            });
+        }, observerOptions);
+        
+        // Observer les éléments à animer
+        document.querySelectorAll('.stat-card, .attraction-card, .sector-card, .tradition-card, .feature-card').forEach(el => {
+            observer.observe(el);
+        });
+        
+        // ========== INITIALISATION ==========
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('💼 Page Ariana chargée');
+            checkImages();
+            
+            // Ajouter des délais d'animation différents pour chaque carte
+            document.querySelectorAll('.attraction-card').forEach((card, index) => {
+                card.style.animationDelay = `${index * 0.1}s`;
+            });
+            
+            // Animation spéciale pour les effets de circuit
+            const circuitEffects = document.querySelectorAll('.circuit-effect');
+            const dataEffects = document.querySelectorAll('.data-effect');
+            
+            circuitEffects.forEach((card, index) => {
+                card.style.animationDelay = `${index * 1}s`;
+            });
+            
+            dataEffects.forEach((card, index) => {
+                card.style.animationDelay = `${index * 1.5}s`;
+            });
+        });
+        
+        // ========== CONSOLE LOG UTILE ==========
+        console.log(`
+        💼 Ariana - Cœur Économique de la Tunisie
+        📍 Structure des images :
+        - Dossier: ../image/ariana/ (mosquee-okba.jpg, lac-aryana.jpg, etc.)
+        
+        💡 Conseil :
+        1. Vérifiez que les images sont dans le dossier "image/ariana/"
+        2. Taille optimale: 600x400px pour les cartes, 1200x800px pour le hero
+        
+        🎨 Couleurs dominantes : Bleu (#3498db) pour la technologie et l'innovation
+        💻 Éléments spécifiques : Effets circuits, données, startups et modernité
+        🏛️ Patrimoine : Mosquée Okba, Lac de l'Ariana, Technopole El Ghazala
+        🚀 Innovation : Silicon Valley tunisienne, pôle technologique, écosystème startup
+        `);
+    </script>
+</body>
+</html>

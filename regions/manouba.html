@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manouba - Porte du Grand Tunis | Tunisie Interactive</title>
+    
+    <!-- Styles modernisés -->
+    <link rel="stylesheet" href="styleregion.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Styles spécifiques Manouba -->
+    <style>
+        .manouba-hero {
+            background: 
+                linear-gradient(rgba(46, 134, 222, 0.85), rgba(39, 174, 96, 0.8)),
+                url('../image/palais-manouba.webp') no-repeat center center;
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        
+        .palace-badge {
+            background: linear-gradient(135deg, #8e44ad, #9b59b6);
+        }
+        
+        .fortress-badge {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+        }
+        
+        .mosque-badge {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+        }
+        
+        .garden-badge {
+            background: linear-gradient(135deg, #27ae60, #2ecc71);
+        }
+        
+        .university-badge {
+            background: linear-gradient(135deg, #f39c12, #f1c40f);
+        }
+        
+        /* Animation pour les livres/études */
+        @keyframes bookFlip {
+            0%, 100% { transform: rotateY(0deg); }
+            50% { transform: rotateY(10deg); }
+        }
+        
+        .book-animation {
+            animation: bookFlip 5s ease-in-out infinite;
+        }
+        
+        /* Effet pour l'éducation */
+        .education-effect {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .education-effect::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+            animation: knowledgeFlow 6s linear infinite;
+        }
+        
+        @keyframes knowledgeFlow {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+        
+        /* Effet pour l'agriculture */
+        .agriculture-effect {
+            position: relative;
+        }
+        
+        .agriculture-effect::after {
+            content: '🌱';
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            font-size: 1.5rem;
+            opacity: 0.3;
+            animation: growPlant 4s ease-in-out infinite;
+        }
+        
+        @keyframes growPlant {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+        
+        /* Effet pour l'architecture */
+        .architecture-effect {
+            position: relative;
+        }
+        
+        .architecture-effect::before {
+            content: '🏛️';
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            font-size: 2rem;
+            opacity: 0.2;
+            animation: buildingRise 5s ease-in-out infinite;
+        }
+        
+        @keyframes buildingRise {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+        
+        /* Couleurs spécifiques pour Manouba */
+        .highlight {
+            color: #2e86c1;
+        }
+        
+        .stat-card {
+            border-top: 4px solid #2e86c1;
+        }
+        
+        .attraction-card:hover {
+            box-shadow: 0 10px 30px rgba(46, 134, 222, 0.2);
+        }
+        
+        /* Effet pour les jardins */
+        .garden-effect {
+            position: relative;
+        }
+        
+        .garden-effect::before {
+            content: '🌸';
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-size: 1.8rem;
+            opacity: 0.3;
+            animation: flowerBloom 3s ease-in-out infinite;
+        }
+        
+        @keyframes flowerBloom {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 0.8; }
+        }
+        
+        /* Effet pour l'urbanisme */
+        .urban-effect {
+            position: relative;
+        }
+        
+        .urban-effect::after {
+            content: '🏢';
+            position: absolute;
+            bottom: -5px;
+            left: 10px;
+            font-size: 1.8rem;
+            opacity: 0.2;
+            animation: cityPulse 4s ease-in-out infinite;
+        }
+        
+        @keyframes cityPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Modernisé -->
+    <header class="region-header">
+        <div class="container header-container">
+            <a href="../index.html" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-map-marked-alt"></i>
+                </div>
+                <div class="logo-text">
+                    <span class="logo-title">Tunisie</span>
+                    <span class="logo-subtitle">Interactive</span>
+                </div>
+            </a>
+            
+            <nav class="region-nav">
+                <a href="../index.html">
+                    <i class="fas fa-home"></i>
+                    <span>Accueil</span>
+                </a>
+                <a href="../carte.html">
+                    <i class="fas fa-map"></i>
+                    <span>Carte Interactive</span>
+                </a>
+                <a href="manouba.html" class="active">
+                    <i class="fas fa-landmark"></i>
+                    <span>Manouba</span>
+                </a>
+                <a href="#gallery">
+                    <i class="fas fa-images"></i>
+                    <span>Galerie</span>
+                </a>
+            </nav>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Menu Mobile -->
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-header">
+            <div class="logo">
+                <i class="fas fa-map-marked-alt"></i>
+                <span>Tunisie Interactive</span>
+            </div>
+            <button class="mobile-menu-close" id="mobileMenuClose">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="mobile-menu-content">
+            <a href="../index.html">
+                <i class="fas fa-home"></i>
+                <span>Accueil</span>
+            </a>
+            <a href="../carte.html">
+                <i class="fas fa-map"></i>
+                <span>Carte Interactive</span>
+            </a>
+            <a href="manouba.html" class="active">
+                <i class="fas fa-landmark"></i>
+                <span>Manouba</span>
+            </a>
+            <a href="#gallery">
+                <i class="fas fa-images"></i>
+                <span>Galerie</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Hero Section avec effet parallaxe -->
+    <section class="region-hero manouba-hero book-animation">
+        <div class="hero-background-pattern"></div>
+        
+        <div class="hero-content">
+            <h1>Gouvernorat de Manouba</h1>
+            <p class="tagline">La porte du Grand Tunis, terre d'histoire universitaire et de patrimoine agricole</p>
+            
+            <div class="hero-breadcrumb">
+                <a href="../index.html">
+                    <i class="fas fa-home"></i>
+                    <span>Accueil</span>
+                </a>
+                <i class="fas fa-chevron-right"></i>
+                <a href="../carte.html">
+                    <i class="fas fa-map"></i>
+                    <span>Carte Interactive</span>
+                </a>
+                <i class="fas fa-chevron-right"></i>
+                <span>Manouba</span>
+            </div>
+            
+            <div class="scroll-indicator" onclick="scrollToContent()">
+                <div class="scroll-line"></div>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contenu Principal -->
+    <main class="region-content">
+        <div class="container">
+            <!-- Statistiques -->
+            <div class="section-title">
+                <h2>Manouba en <span class="highlight">Chiffres</span></h2>
+                <p class="subtitle">Découvrez les données clés de la porte du Grand Tunis</p>
+            </div>
+            
+            <div class="region-stats">
+                <div class="stat-card">
+                    <i class="fas fa-users stat-icon"></i>
+                    <span class="stat-number">379,518</span>
+                    <span class="stat-label">Habitants (2014)</span>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-ruler-combined stat-icon"></i>
+                    <span class="stat-number">1,137</span>
+                    <span class="stat-label">km² de superficie</span>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-city stat-icon"></i>
+                    <span class="stat-number">8</span>
+                    <span class="stat-label">Municipalités</span>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-graduation-cap stat-icon"></i>
+                    <span class="stat-number">4</span>
+                    <span class="stat-label">Universités</span>
+                </div>
+            </div>
+
+            <!-- Sites Historiques -->
+            <div class="section-title">
+                <h2>Patrimoine <span class="highlight">Historique</span></h2>
+                <p class="subtitle">Palais beylicaux, forteresses ottomanes et architecture traditionnelle</p>
+            </div>
+            
+            <div class="attractions-grid">
+                <!-- Palais de la Manouba -->
+                <div class="attraction-card architecture-effect">
+                    <div class="attraction-image">
+                        <img src="../image/palais-manouba.webp" 
+                             alt="Palais de la Manouba"
+                             onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1584132967334-10e028bd69f7?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';">
+                        <div class="attraction-badge palace-badge">Palais Historique</div>
+                    </div>
+                    <div class="attraction-content">
+                        <h3 class="attraction-title">Palais de la Manouba</h3>
+                        <p class="attraction-description">
+                            Ancien palais beylical du 19ème siècle, résidence d'été des beys de Tunis. 
+                            Architecture hispano-mauresque remarquable avec jardins andalous, fresques et 
+                            décors en stuc. Témoin de l'époque beylicale et de l'art architectural tunisien.
+                        </p>
+                        <div class="attraction-meta">
+                            <span><i class="fas fa-calendar"></i> XIXe siècle</span>
+                            <span><i class="fas fa-landmark"></i> Architecture beylicale</span>
+                            <span><i class="fas fa-palette"></i> Décors hispano-mauresques</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Borj El Amri -->
+                <div class="attraction-card">
+                    <div class="attraction-image">
+                        <img src="../image/borj-el-amri.webp" 
+                             alt="Borj El Amri"
+                             onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1590077428593-a55bb07c4665?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';">
+                        <div class="attraction-badge fortress-badge">Forteresse Ottomane</div>
+                    </div>
+                    <div class="attraction-content">
+                        <h3 class="attraction-title">Borj El Amri</h3>
+                        <p class="attraction-description">
+                            Forteresse ottomane du 18ème siècle située dans la région de Borj El Amri. 
+                            Architecture militaire ottomane bien préservée avec vue stratégique sur la plaine. 
+                            Édifice défensif témoignant de l'organisation militaire de l'époque ottomane.
+                        </p>
+                        <div class="attraction-meta">
+                            <span><i class="fas fa-history"></i> XVIIIe siècle</span>
+                            <span><i class="fas fa-fort"></i> Architecture ottomane</span>
+                            <span><i class="fas fa-binoculars"></i> Position stratégique</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mosquée Ouled Haffouz -->
+                <div class="attraction-card">
+                    <div class="attraction-image">
+                        <img src="../image/mosquee-ouled-haffouz.webp" 
+                             alt="Mosquée Ouled Haffouz"
+                             onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1556761175-b413da4baf72?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';">
+                        <div class="attraction-badge mosque-badge">Patrimoine Religieux</div>
+                    </div>
+                    <div class="attraction-content">
+                        <h3 class="attraction-title">Mosquée Ouled Haffouz</h3>
+                        <p class="attraction-description">
+                            Mosquée historique du 17ème siècle avec architecture traditionnelle tunisienne. 
+                            Centre spirituel important de la région de Manouba, caractérisée par son minaret 
+                            carré et ses décorations en céramique. Lieu de culte et de rassemblement communautaire.
+                        </p>
+                        <div class="attraction-meta">
+                            <span><i class="fas fa-history"></i> XVIIe siècle</span>
+                            <span><i class="fas fa-mosque"></i> Architecture traditionnelle</span>
+                            <span><i class="fas fa-users"></i> Centre communautaire</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Jardins de Manouba -->
+                <div class="attraction-card garden-effect">
+                    <div class="attraction-image">
+                        <img src="../image/jardins-manouba.jpg" 
+                             alt="Jardins de Manouba"
+                             onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1417733403748-83bbc7c05140?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';">
+                        <div class="attraction-badge garden-badge">Patrimoine Naturel</div>
+                    </div>
+                    <div class="attraction-content">
+                        <h3 class="attraction-title">Jardins de Manouba</h3>
+                        <p class="attraction-description">
+                            Jardins historiques et espaces verts qui ont fait la renommée de Manouba. 
+                            Tradition horticole remontant à l'époque beylicale, avec des espèces végétales 
+                            rares et des aménagements paysagers inspirés des jardins andalous.
+                        </p>
+                        <div class="attraction-meta">
+                            <span><i class="fas fa-tree"></i> Jardins historiques</span>
+                            <span><i class="fas fa-leaf"></i> Horticulture traditionnelle</span>
+                            <span><i class="fas fa-seedling"></i> Espèces rares</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Galerie Photos -->
+            <div class="section-title" id="gallery">
+                <h2>Galerie <span class="highlight">Moderne</span></h2>
+                <p class="subtitle">Entre tradition agricole et développement urbain</p>
+            </div>
+            
+            <div class="photo-gallery">
+                <div class="gallery-grid">
+                    <div class="gallery-item" onclick="openModal('../image/campus-universitaire.webp', 'Campus universitaire de Manouba')">
+                        <img src="../image/campus-universitaire.webp" 
+                             alt="Campus universitaire" 
+                             loading="lazy"
+                             onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';">
+                        <div class="gallery-overlay">
+                            <span>Campus universitaire</span>
+                        </div>
+                    </div>
+                    <div class="gallery-item" onclick="openModal('../image/agriculture-manouba.webp', 'Agriculture traditionnelle')">
+                        <img src="../image/agriculture-manouba.webp" 
+                             alt="Agriculture" 
+                             loading="lazy"
+                             onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1500382017468-9049fed747ef?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';">
+                        <div class="gallery-overlay">
+                            <span>Agriculture traditionnelle</span>
+                        </div>
+                    </div>
+                    <div class="gallery-item" onclick="openModal('../image/architecture-manouba.webp', 'Architecture traditionnelle')">
+                        <img src="../image/architecture-manouba.webp" 
+                             alt="Architecture" 
+                             loading="lazy"
+                             onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1545324412-7cec5b45343d?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';">
+                        <div class="gallery-overlay">
+                            <span>Architecture traditionnelle</span>
+                        </div>
+                    </div>
+                    <div class="gallery-item" onclick="openModal('../image/vie-urbaine.jpg', 'Vie urbaine moderne')">
+                        <img src="../image/vie-urbaine.jpg" 
+                             alt="Vie urbaine" 
+                             loading="lazy"
+                             onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1449824913935-59a10b8d2000?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';">
+                        <div class="gallery-overlay">
+                            <span>Vie urbaine moderne</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Économie et Développement -->
+            <div class="section-title">
+                <h2>Économie <span class="highlight">&</span> Développement</h2>
+                <p class="subtitle">Pôle éducatif, agricole et économique du Grand Tunis</p>
+            </div>
+            
+            <div class="economy-grid">
+                <div class="sector-card education-effect">
+                    <i class="fas fa-graduation-cap sector-icon"></i>
+                    <h3 class="sector-title">Éducation et Recherche</h3>
+                    <p class="sector-description">
+                        Pôle universitaire majeur avec Université de la Manouba, écoles d'ingénieurs renommées, 
+                        centres de recherche scientifiques et laboratoires spécialisés. Formation d'excellence.
+                    </p>
+                </div>
+                <div class="sector-card urban-effect">
+                    <i class="fas fa-industry sector-icon"></i>
+                    <h3 class="sector-title">Industrie et Technologies</h3>
+                    <p class="sector-description">
+                        Zones industrielles modernes, industries légères, technologies de l'information, 
+                        entreprises innovantes et développement du secteur tertiaire avancé.
+                    </p>
+                </div>
+                <div class="sector-card agriculture-effect">
+                    <i class="fas fa-seedling sector-icon"></i>
+                    <h3 class="sector-title">Agriculture Périurbaine</h3>
+                    <p class="sector-description">
+                        Culture maraîchère intensive, arboriculture (agrumes, olives), horticulture florale, 
+                        élevage avicole et systèmes agricoles durables autour des zones urbaines.
+                    </p>
+                </div>
+                <div class="sector-card">
+                    <i class="fas fa-briefcase sector-icon"></i>
+                    <h3 class="sector-title">Services et Administration</h3>
+                    <p class="sector-description">
+                        Services administratifs régionaux, centres d'affaires, commerce moderne, 
+                        secteur tertiaire en développement rapide et création d'emplois qualifiés.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Culture et Traditions -->
+            <div class="section-title">
+                <h2>Culture <span class="highlight">&</span> Traditions</h2>
+                <p class="subtitle">Héritage culturel riche et traditions vivantes</p>
+            </div>
+            
+            <div class="traditions-grid">
+                <div class="tradition-card">
+                    <div class="tradition-icon">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <div class="tradition-content">
+                        <h4>Cuisine Régionale</h4>
+                        <p>
+                            Plats typiques : Couscous aux légumes de saison, Mloukhia, Brik à l'œuf traditionnel, 
+                            Salade tunisienne épicée, Pâtisseries artisanales. Cuisine familiale et généreuse.
+                        </p>
+                    </div>
+                </div>
+                <div class="tradition-card">
+                    <div class="tradition-icon">
+                        <i class="fas fa-music"></i>
+                    </div>
+                    <div class="tradition-content">
+                        <h4>Festivals et Événements</h4>
+                        <p>
+                            Festival Universitaire de la Manouba, Foire Agricole annuelle, Journées du Patrimoine, 
+                            Festival des Arts Traditionnels, événements culturels étudiants et manifestations locales.
+                        </p>
+                    </div>
+                </div>
+                <div class="tradition-card">
+                    <div class="tradition-icon">
+                        <i class="fas fa-tshirt"></i>
+                    </div>
+                    <div class="tradition-content">
+                        <h4>Artisanat Local</h4>
+                        <p>
+                            Poterie traditionnelle aux motifs géométriques, broderie fine, travail du cuir artisanal, 
+                            menuiserie traditionnelle et transformation de produits agricoles locaux.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Nature et Environnement -->
+            <div class="section-title">
+                <h2>Nature <span class="highlight">&</span> Environnement</h2>
+                <p class="subtitle">Équilibre entre urbanisation et préservation naturelle</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fas fa-tree feature-icon"></i>
+                    <h3 class="feature-title">Espaces Verts Urbains</h3>
+                    <p class="feature-description">
+                        Parcs urbains aménagés, jardins publics, ceinture verte périurbaine, 
+                        zones de détente familiale et corridors écologiques préservant la biodiversité.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-tractor feature-icon"></i>
+                    <h3 class="feature-title">Ceinture Agricole</h3>
+                    <p class="feature-description">
+                        Zones agricoles périurbaines préservées, vergers traditionnels, maraîchages bio, 
+                        exploitation agricole durable et circuits courts de production.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-city feature-icon"></i>
+                    <h3 class="feature-title">Urbanisme Durable</h3>
+                    <p class="feature-description">
+                        Développement urbain planifié, infrastructures modernes, équilibre entre urbanisation 
+                        et nature, gestion des espaces publics et qualité de vie urbaine.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Éducation et Recherche -->
+            <div class="section-title">
+                <h2>Pôle <span class="highlight">Universitaire</span></h2>
+                <p class="subtitle">Centre d'excellence académique et de recherche scientifique</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fas fa-university feature-icon"></i>
+                    <h3 class="feature-title">Université de la Manouba</h3>
+                    <p class="feature-description">
+                        Institution académique majeure regroupant facultés, écoles d'ingénieurs et instituts 
+                        spécialisés. Centre de formation et de recherche reconnu à l'échelle nationale.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-flask feature-icon"></i>
+                    <h3 class="feature-title">Recherche Scientifique</h3>
+                    <p class="feature-description">
+                        Laboratoires de recherche avancée, centres d'innovation, partenariats industriels, 
+                        projets scientifiques internationaux et production de connaissances.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-laptop-code feature-icon"></i>
+                    <h3 class="feature-title">Technologies Numériques</h3>
+                    <p class="feature-description">
+                        Pôle technologique en développement, startups innovantes, parc numérique, 
+                        formation aux métiers du digital et transformation numérique des entreprises.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Agriculture et Développement Rural -->
+            <div class="section-title">
+                <h2>Agriculture <span class="highlight">Moderne</span></h2>
+                <p class="subtitle">Tradition agricole et innovations technologiques</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fas fa-apple-alt feature-icon"></i>
+                    <h3 class="feature-title">Production Maraîchère</h3>
+                    <p class="feature-description">
+                        Cultures intensives de légumes, serres modernes, irrigation optimisée, 
+                        production hors-saison et approvisionnement des marchés urbains du Grand Tunis.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-wine-bottle feature-icon"></i>
+                    <h3 class="feature-title">Transformation Agroalimentaire</h3>
+                    <p class="feature-description">
+                        Unités de transformation modernes, valorisation des produits agricoles, 
+                        création de marques locales, développement de l'agro-industrie et exportations.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-leaf feature-icon"></i>
+                    <h3 class="feature-title">Agriculture Durable</h3>
+                    <p class="feature-description">
+                        Pratiques agricoles écologiques, gestion raisonnée des ressources, 
+                        agriculture biologique émergente et préservation des sols et de la biodiversité.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer Modernisé -->
+    <footer class="region-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="footer-logo">
+                        <i class="fas fa-map-marked-alt"></i>
+                        <div>
+                            <span class="footer-logo-title">Tunisie</span>
+                            <span class="footer-logo-subtitle">Interactive</span>
+                        </div>
+                    </div>
+                    <p class="footer-description">
+                        Explorez la richesse culturelle, <br> historique et géographique de la Tunisie. <br>
+                        Découvrez chaque région avec  <br> nos guides détaillés et cartes interactives.
+                    </p>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Régions du Grand Tunis</h4>
+                    <ul class="footer-links">
+                        <li><a href="tunis.html">Tunis</a></li>
+                        <li><a href="aryana.html">Ariana</a></li>
+                        <li><a href="ben-arous.html">Ben Arous</a></li>
+                        <li><a href="zaghouan.html">Zaghouan</a></li>
+                        <li><a href="bizerte.html">Bizerte</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <div class="footer-contact">
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Manouba, Tunisie</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <span>emnagarci@tunisie-interactive.tn</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <span>+216 51799433</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div class="copyright">
+                    <p>&copy; 2024 Tunisie Interactive. Tous droits réservés.</p>
+                </div>
+                <a href="#" class="back-to-top" onclick="scrollToTop()">
+                    <i class="fas fa-arrow-up"></i>
+                    <span>Retour en haut</span>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal pour les images -->
+    <div class="modal" id="imageModal">
+        <span class="close-modal" onclick="closeModal()">&times;</span>
+        <div class="modal-content">
+            <img id="modalImage" src="" alt="">
+            <div id="modalCaption" style="color: white; text-align: center; padding: 15px; font-size: 1.2rem;"></div>
+        </div>
+    </div>
+
+    <script>
+        // ========== MENU MOBILE ==========
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mobileMenuClose = document.getElementById('mobileMenuClose');
+        
+        if (mobileMenuBtn) {
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            });
+        }
+        
+        if (mobileMenuClose) {
+            mobileMenuClose.addEventListener('click', () => {
+                mobileMenu.classList.remove('active');
+                document.body.style.overflow = '';
+            });
+        }
+        
+        // Fermer le menu en cliquant sur un lien
+        document.querySelectorAll('.mobile-menu-content a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('active');
+                document.body.style.overflow = '';
+            });
+        });
+        
+        // ========== GESTION DES IMAGES ==========
+        function checkImages() {
+            console.log('🔍 Vérification des images Manouba...');
+            
+            const images = document.querySelectorAll('img[src*="../image/"]');
+            images.forEach(img => {
+                const testImage = new Image();
+                testImage.onload = function() {
+                    console.log(`✅ Image chargée: ${img.src}`);
+                };
+                testImage.onerror = function() {
+                    console.warn(`⚠️ Image non trouvée: ${img.src}`);
+                    
+                    // Déterminer le type d'image pour choisir un fallback approprié
+                    const altText = img.alt.toLowerCase();
+                    let fallbackUrl;
+                    
+                    if (altText.includes('palais') || altText.includes('manouba')) {
+                        fallbackUrl = 'https://images.unsplash.com/photo-1584132967334-10e028bd69f7?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';
+                    } else if (altText.includes('borj') || altText.includes('amri')) {
+                        fallbackUrl = 'https://images.unsplash.com/photo-1590077428593-a55bb07c4665?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';
+                    } else if (altText.includes('mosquée') || altText.includes('haffouz')) {
+                        fallbackUrl = 'https://images.unsplash.com/photo-1556761175-b413da4baf72?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';
+                    } else if (altText.includes('jardin') || altText.includes('naturel')) {
+                        fallbackUrl = 'https://images.unsplash.com/photo-1417733403748-83bbc7c05140?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';
+                    } else if (altText.includes('campus') || altText.includes('universitaire')) {
+                        fallbackUrl = 'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';
+                    } else if (altText.includes('agriculture') || altText.includes('traditionnelle')) {
+                        fallbackUrl = 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';
+                    } else if (altText.includes('architecture') || altText.includes('traditionnelle')) {
+                        fallbackUrl = 'https://images.unsplash.com/photo-1545324412-7cec5b45343d?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';
+                    } else if (altText.includes('vie urbaine') || altText.includes('moderne')) {
+                        fallbackUrl = 'https://images.unsplash.com/photo-1449824913935-59a10b8d2000?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';
+                    } else {
+                        fallbackUrl = 'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';
+                    }
+                    
+                    img.src = fallbackUrl;
+                };
+                testImage.src = img.src;
+            });
+        }
+        
+        // ========== MODAL PHOTOS ==========
+        function openModal(imageSrc, caption) {
+            const modal = document.getElementById('imageModal');
+            const modalImage = document.getElementById('modalImage');
+            const modalCaption = document.getElementById('modalCaption');
+            
+            // Vérifier si l'image existe
+            const testImage = new Image();
+            testImage.onload = function() {
+                modalImage.src = imageSrc;
+                modalImage.alt = caption;
+                modalCaption.textContent = caption;
+                modal.style.display = 'flex';
+                document.body.style.overflow = 'hidden';
+            };
+            testImage.onerror = function() {
+                // Si l'image n'existe pas, utiliser une image de fallback
+                modalImage.src = 'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80';
+                modalImage.alt = 'Manouba, Tunisie';
+                modalCaption.textContent = caption || 'Manouba, porte du Grand Tunis';
+                modal.style.display = 'flex';
+                document.body.style.overflow = 'hidden';
+            };
+            testImage.src = imageSrc;
+        }
+        
+        function closeModal() {
+            const modal = document.getElementById('imageModal');
+            modal.style.display = 'none';
+            document.body.style.overflow = '';
+        }
+        
+        // Fermer le modal avec ESC
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeModal();
+        });
+        
+        // Fermer le modal en cliquant à l'extérieur
+        document.getElementById('imageModal').addEventListener('click', (e) => {
+            if (e.target === document.getElementById('imageModal')) {
+                closeModal();
+            }
+        });
+        
+        // ========== SCROLL FUNCTIONS ==========
+        function scrollToContent() {
+            document.querySelector('.region-content').scrollIntoView({ 
+                behavior: 'smooth' 
+            });
+        }
+        
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+        
+        // ========== THÈME SOMBRE/CLAIR ==========
+        const themeToggle = document.createElement('button');
+        themeToggle.className = 'theme-toggle';
+        themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+        themeToggle.style.position = 'fixed';
+        themeToggle.style.bottom = '20px';
+        themeToggle.style.right = '20px';
+        themeToggle.style.zIndex = '1000';
+        themeToggle.style.width = '50px';
+        themeToggle.style.height = '50px';
+        themeToggle.style.borderRadius = '50%';
+        themeToggle.style.background = '#2e86c1';
+        themeToggle.style.border = 'none';
+        themeToggle.style.color = 'white';
+        themeToggle.style.fontSize = '1.2rem';
+        themeToggle.style.cursor = 'pointer';
+        themeToggle.style.boxShadow = '0 4px 15px rgba(46, 134, 193, 0.3)';
+        themeToggle.style.transition = 'all 0.3s ease';
+        document.body.appendChild(themeToggle);
+        
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark-theme');
+            const icon = themeToggle.querySelector('i');
+            if (document.body.classList.contains('dark-theme')) {
+                icon.className = 'fas fa-sun';
+                themeToggle.style.background = '#f39c12';
+            } else {
+                icon.className = 'fas fa-moon';
+                themeToggle.style.background = '#2e86c1';
+            }
+        });
+        
+        // ========== SMOOTH SCROLL ==========
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href === '#') return;
+                
+                const targetElement = document.querySelector(href);
+                if (targetElement) {
+                    e.preventDefault();
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // ========== ANIMATION AU SCROLL ==========
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animated');
+                    if (entry.target.classList.contains('attraction-card')) {
+                        entry.target.style.animationDelay = Math.random() * 0.5 + 's';
+                    }
+                }
+            });
+        }, observerOptions);
+        
+        // Observer les éléments à animer
+        document.querySelectorAll('.stat-card, .attraction-card, .sector-card, .tradition-card, .feature-card').forEach(el => {
+            observer.observe(el);
+        });
+        
+        // ========== INITIALISATION ==========
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('🏛️ Page Manouba chargée');
+            checkImages();
+            
+            // Ajouter des délais d'animation différents pour chaque carte
+            document.querySelectorAll('.attraction-card').forEach((card, index) => {
+                card.style.animationDelay = `${index * 0.1}s`;
+            });
+            
+            // Animation spéciale pour les effets d'éducation et d'agriculture
+            const educationEffects = document.querySelectorAll('.education-effect');
+            const agricultureEffects = document.querySelectorAll('.agriculture-effect');
+            
+            educationEffects.forEach((card, index) => {
+                card.style.animationDelay = `${index * 1}s`;
+            });
+            
+            agricultureEffects.forEach((card, index) => {
+                card.style.animationDelay = `${index * 1.5}s`;
+            });
+        });
+        
+        // ========== CONSOLE LOG UTILE ==========
+        console.log(`
+        🏛️ Manouba - Porte du Grand Tunis
+        📍 Structure des images :
+        - Dossier: ../image/ (palais-manouba.webp, borj-el-amri.webp, etc.)
+        
+        💡 Conseil :
+        1. Vérifiez que les images sont dans le dossier "../image/"
+        2. Noms des fichiers: 
+           - palais-manouba.webp
+           - borj-el-amri.webp
+           - mosquee-ouled-haffouz.webp
+           - jardins-manouba.jpg
+           - campus-universitaire.webp
+           - etc.
+        3. Taille optimale: 600x400px pour les cartes, 1200x800px pour le hero
+        
+        🎨 Couleurs dominantes : Bleu (#2e86c1) pour l'éducation et vert (#27ae60) pour l'agriculture
+        🎓 Éléments spécifiques : Effets livres, croissance, architecture et urbanisme
+        `);
+    </script>
+</body>
+</html>

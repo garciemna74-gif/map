@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tunis - Capitale de la Tunisie | Tunisie Interactive</title>
+    
+    <!-- Styles modernisés -->
+    <link rel="stylesheet" href="styleregion.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Styles spécifiques Tunis -->
+    <style>
+        .tunis-hero {
+            background: 
+                linear-gradient(rgba(44, 62, 80, 0.85), rgba(41, 128, 185, 0.8)),
+                url('../image/medina-tunis.webp') no-repeat center center;
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        
+        .unesco-badge {
+            background: linear-gradient(135deg, #d35400, #e67e22);
+        }
+        
+        .historic-badge {
+            background: linear-gradient(135deg, #8e44ad, #9b59b6);
+        }
+        
+        .cultural-badge {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+        }
+        
+        .modern-badge {
+            background: linear-gradient(135deg, #27ae60, #2ecc71);
+        }
+        
+        .artistic-badge {
+            background: linear-gradient(135deg, #f39c12, #f1c40f);
+        }
+        
+        /* Animation pour les lumières de la ville */
+        @keyframes cityLights {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+        
+        .city-lights-animation {
+            animation: cityLights 4s ease-in-out infinite;
+        }
+        
+        /* Effet spécial pour l'avenue Bourguiba */
+        .boulevard-effect {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .boulevard-effect::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            animation: boulevardLight 3s linear infinite;
+        }
+        
+        @keyframes boulevardLight {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Modernisé -->
+    <header class="region-header">
+        <div class="container header-container">
+            <a href="../index.html" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-map-marked-alt"></i>
+                </div>
+                <div class="logo-text">
+                    <span class="logo-title">Tunisie</span>
+                    <span class="logo-subtitle">Interactive</span>
+                </div>
+            </a>
+            
+            <nav class="region-nav">
+                <a href="../index.html">
+                    <i class="fas fa-home"></i>
+                    <span>Accueil</span>
+                </a>
+                <a href="../carte.html">
+                    <i class="fas fa-map"></i>
+                    <span>Carte Interactive</span>
+                </a>
+                <a href="tunis.html" class="active">
+                    <i class="fas fa-landmark"></i>
+                    <span>Tunis</span>
+                </a>
+                <a href="#gallery">
+                    <i class="fas fa-images"></i>
+                    <span>Galerie</span>
+                </a>
+            </nav>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Menu Mobile -->
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-header">
+            <div class="logo">
+                <i class="fas fa-map-marked-alt"></i>
+                <span>Tunisie Interactive</span>
+            </div>
+            <button class="mobile-menu-close" id="mobileMenuClose">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="mobile-menu-content">
+            <a href="../index.html">
+                <i class="fas fa-home"></i>
+                <span>Accueil</span>
+            </a>
+            <a href="../carte.html">
+                <i class="fas fa-map"></i>
+                <span>Carte Interactive</span>
+            </a>
+            <a href="tunis.html" class="active">
+                <i class="fas fa-landmark"></i>
+                <span>Tunis</span>
+            </a>
+            <a href="#gallery">
+                <i class="fas fa-images"></i>
+                <span>Galerie</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Hero Section avec effet parallaxe -->
+    <section class="region-hero tunis-hero city-lights-animation">
+        <div class="hero-background-pattern"></div>
+        
+        <div class="hero-content">
+            <h1>Gouvernorat de Tunis</h1>
+            <p class="tagline">Capitale historique de la Tunisie, cœur culturel, politique et économique du pays</p>
+            
+            <div class="hero-breadcrumb">
+                <a href="../index.html">
+                    <i class="fas fa-home"></i>
+                    <span>Accueil</span>
+                </a>
+                <i class="fas fa-chevron-right"></i>
+                <a href="../carte.html">
+                    <i class="fas fa-map"></i>
+                    <span>Carte Interactive</span>
+                </a>
+                <i class="fas fa-chevron-right"></i>
+                <span>Tunis</span>
+            </div>
+            
+            <div class="scroll-indicator" onclick="scrollToContent()">
+                <div class="scroll-line"></div>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contenu Principal -->
+    <main class="region-content">
+        <div class="container">
+            <!-- Statistiques -->
+            <div class="section-title">
+                <h2>Tunis en <span class="highlight">Chiffres</span></h2>
+                <p class="subtitle">Découvrez les données clés de la capitale tunisienne</p>
+            </div>
+            
+            <div class="region-stats">
+                <div class="stat-card">
+                    <i class="fas fa-users stat-icon"></i>
+                    <span class="stat-number">1,056,247</span>
+                    <span class="stat-label">Habitants (2014)</span>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-ruler-combined stat-icon"></i>
+                    <span class="stat-number">346</span>
+                    <span class="stat-label">km² de superficie</span>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-city stat-icon"></i>
+                    <span class="stat-number">21</span>
+                    <span class="stat-label">Arrondissements</span>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-landmark stat-icon"></i>
+                    <span class="stat-number">13</span>
+                    <span class="stat-label">Siècles d'histoire</span>
+                </div>
+            </div>
+
+            <!-- Sites et Patrimoine -->
+            <div class="section-title">
+                <h2>Patrimoine <span class="highlight">UNESCO</span></h2>
+                <p class="subtitle">Trésors historiques et culturels de la capitale</p>
+            </div>
+            
+            <div class="attractions-grid">
+                <!-- Médina de Tunis -->
+                <div class="attraction-card">
+                    <div class="attraction-image">
+                        <img src="../image/medina-tunis.webp" 
+                             alt="Médina de Tunis"
+                             onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1578575437130-527eed3abbec?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';">
+                        <div class="attraction-badge unesco-badge">Patrimoine UNESCO</div>
+                    </div>
+                    <div class="attraction-content">
+                        <h3 class="attraction-title">Médina de Tunis</h3>
+                        <p class="attraction-description">
+                            Vieille ville classée au patrimoine mondial de l'UNESCO depuis 1979. 
+                            Réseau de ruelles, souks traditionnels, mosquées et palais datant du 8ème siècle, 
+                            véritable musée à ciel ouvert.
+                        </p>
+                        <div class="attraction-meta">
+                            <span><i class="fas fa-unesco"></i> UNESCO 1979</span>
+                            <span><i class="fas fa-calendar"></i> Fondée en 698</span>
+                            <span><i class="fas fa-map-marked-alt"></i> 270 hectares</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Musée du Bardo -->
+                <div class="attraction-card">
+                    <div class="attraction-image">
+                        <img src="../image/musee-bardo.webp" 
+                             alt="Musée National du Bardo"
+                             onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1567593810070-7a5c0925344e?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';">
+                        <div class="attraction-badge cultural-badge">Musée National</div>
+                    </div>
+                    <div class="attraction-content">
+                        <h3 class="attraction-title">Musée National du Bardo</h3>
+                        <p class="attraction-description">
+                            Plus important musée archéologique du Maghreb. Collection exceptionnelle 
+                            de mosaïques romaines et d'objets puniques dans un ancien palais beylical 
+                            du 19ème siècle.
+                        </p>
+                        <div class="attraction-meta">
+                            <span><i class="fas fa-landmark"></i> Musée archéologique</span>
+                            <span><i class="fas fa-history"></i> Fondé en 1888</span>
+                            <span><i class="fas fa-mosaic"></i> 8,000 mosaïques</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Site de Carthage -->
+                <div class="attraction-card">
+                    <div class="attraction-image">
+                        <img src="../image/carthage.webp" 
+                             alt="Site Archéologique de Carthage"
+                             onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1569333884551-f0f3f9d6c8a5?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';">
+                        <div class="attraction-badge unesco-badge">Site Archéologique UNESCO</div>
+                    </div>
+                    <div class="attraction-content">
+                        <h3 class="attraction-title">Site Archéologique de Carthage</h3>
+                        <p class="attraction-description">
+                            Ancienne cité punique et romaine classée au patrimoine mondial. 
+                            Thermes d'Antonin, port punique, théâtre romain et musée archéologique 
+                            sur la colline de Byrsa.
+                        </p>
+                        <div class="attraction-meta">
+                            <span><i class="fas fa-unesco"></i> UNESCO 1979</span>
+                            <span><i class="fas fa-history"></i> Fondée en 814 av. J.-C.</span>
+                            <span><i class="fas fa-archway"></i> Ruines romaines</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sidi Bou Saïd -->
+                <div class="attraction-card">
+                    <div class="attraction-image">
+                        <img src="../image/sidi-bou-said.webp" 
+                             alt="Sidi Bou Saïd"
+                             onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1559692221-c5d6258b5fd6?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';">
+                        <div class="attraction-badge artistic-badge">Village Artistique</div>
+                    </div>
+                    <div class="attraction-content">
+                        <h3 class="attraction-title">Sidi Bou Saïd</h3>
+                        <p class="attraction-description">
+                            Village pittoresque aux maisons blanches et bleues perché sur une falaise. 
+                            Inspiré par les artistes et écrivains européens du 20ème siècle, 
+                            notamment Paul Klee et August Macke.
+                        </p>
+                        <div class="attraction-meta">
+                            <span><i class="fas fa-paint-brush"></i> Village artistique</span>
+                            <span><i class="fas fa-hill-rockslide"></i> Vue sur la mer</span>
+                            <span><i class="fas fa-camera"></i> Site photogénique</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Galerie Photos -->
+            <div class="section-title" id="gallery">
+                <h2>Galerie <span class="highlight">Urbaine</span></h2>
+                <p class="subtitle">Entre tradition millénaire et modernité</p>
+            </div>
+            
+            <div class="photo-gallery">
+                <div class="gallery-grid">
+                    <div class="gallery-item" onclick="openModal('../image/tunis/avenue-habib-bourguiba.jpg', 'Avenue Habib Bourguiba - Les Champs-Élysées de Tunis')">
+                        <img src="../image/modernite-tunis.webp" 
+                             alt="Avenue Habib Bourguiba" 
+                             loading="lazy"
+                             onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1567593810070-7a5c0925344e?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';">
+                        <div class="gallery-overlay">
+                            <span>Avenue Habib Bourguiba</span>
+                        </div>
+                    </div>
+                    <div class="gallery-item" onclick="openModal('../image/tunis/port-tunis.jpg', 'Port de Tunis - Porte maritime de la capitale')">
+                        <img src="../image/port-tunis.webp" 
+                             alt="Port de Tunis" 
+                             loading="lazy"
+                             onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1589519160732-57fc498494f8?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';">
+                        <div class="gallery-overlay">
+                            <span>Port de Tunis</span>
+                        </div>
+                    </div>
+                    <div class="gallery-item" onclick="openModal('../image/tunis/modernite-tunis.jpg', 'Modernité urbaine - Tunis la capitale')">
+                        <img src="../image/medina-tunis.webp" 
+                             alt="Modernité urbaine" 
+                             loading="lazy"
+                             onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1513584684374-8bab748fbf90?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';">
+                        <div class="gallery-overlay">
+                            <span>Modernité urbaine</span>
+                        </div>
+                    </div>
+                    <div class="gallery-item" onclick="openModal('../image/tunis/artisanat-tunis.jpg', 'Artisanat traditionnel - Souks de la Médina')">
+                        <img src="../image/artisanat-tunis.webp" 
+                             alt="Artisanat traditionnel" 
+                             loading="lazy"
+                             onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1578575437130-527eed3abbec?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';">
+                        <div class="gallery-overlay">
+                            <span>Artisanat traditionnel</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Économie et Développement -->
+            <div class="section-title">
+                <h2>Économie <span class="highlight">&</span> Développement</h2>
+                <p class="subtitle">Centre névralgique de l'économie tunisienne</p>
+            </div>
+            
+            <div class="economy-grid">
+                <div class="sector-card">
+                    <i class="fas fa-briefcase sector-icon"></i>
+                    <h3 class="sector-title">Administration Publique</h3>
+                    <p class="sector-description">
+                        Siège du gouvernement, des ministères, des ambassades et des institutions 
+                        nationales et internationales. Centre décisionnel du pays.
+                    </p>
+                </div>
+                <div class="sector-card">
+                    <i class="fas fa-university sector-icon"></i>
+                    <h3 class="sector-title">Éducation et Recherche</h3>
+                    <p class="sector-description">
+                        Universités prestigieuses, grandes écoles, centres de recherche et instituts 
+                        culturels de renommée nationale et internationale.
+                    </p>
+                </div>
+                <div class="sector-card">
+                    <i class="fas fa-building sector-icon"></i>
+                    <h3 class="sector-title">Services et Commerce</h3>
+                    <p class="sector-description">
+                        Centre économique national, sièges sociaux d'entreprises, banques, assurances 
+                        et commerce international. Place financière majeure.
+                    </p>
+                </div>
+                <div class="sector-card">
+                    <i class="fas fa-hotel sector-icon"></i>
+                    <h3 class="sector-title">Tourisme Culturel</h3>
+                    <p class="sector-description">
+                        Tourisme historique, culturel, d'affaires et médical. Infrastructures hôtelières 
+                        de haut standing et offre culturelle riche.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Culture et Traditions -->
+            <div class="section-title">
+                <h2>Culture <span class="highlight">&</span> Traditions</h2>
+                <p class="subtitle">Métissage culturel et richesses traditionnelles</p>
+            </div>
+            
+            <div class="traditions-grid">
+                <div class="tradition-card">
+                    <div class="tradition-icon">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <div class="tradition-content">
+                        <h4>Cuisine Tunisois</h4>
+                        <p>
+                            Plats typiques : Couscous, Brik à l'œuf, Lablabi, Ojja, Makroudh, 
+                            Bambalouni, Pâtisseries orientales et cuisine raffinée influencée 
+                            par les différentes civilisations.
+                        </p>
+                    </div>
+                </div>
+                <div class="tradition-card">
+                    <div class="tradition-icon">
+                        <i class="fas fa-music"></i>
+                    </div>
+                    <div class="tradition-content">
+                        <h4>Festivals et Événements</h4>
+                        <p>
+                            Festival International de Carthage, Festival de la Médina, 
+                            Journées Théâtrales de Carthage, Foire Internationale de Tunis, 
+                            Nuits du Ramadan, Festival du Film Arabe.
+                        </p>
+                    </div>
+                </div>
+                <div class="tradition-card">
+                    <div class="tradition-icon">
+                        <i class="fas fa-tshirt"></i>
+                    </div>
+                    <div class="tradition-content">
+                        <h4>Artisanat et Arts</h4>
+                        <p>
+                            Broderie traditionnelle, poterie, ferronnerie d'art, maroquinerie, 
+                            calligraphie, céramique, verre soufflé et arts contemporains 
+                            dans les galeries d'art.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Nature et Environnement -->
+            <div class="section-title">
+                <h2>Nature <span class="highlight">Urbaine</span></h2>
+                <p class="subtitle">Espaces verts et cadre de vie préservé</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fas fa-tree feature-icon"></i>
+                    <h3 class="feature-title">Parcs Urbains</h3>
+                    <p class="feature-description">
+                        Parc du Belvédère (110 hectares), jardins botaniques, espaces verts aménagés 
+                        et ceinture verte préservée autour de la ville. Oasis de tranquillité.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-water feature-icon"></i>
+                    <h3 class="feature-title">Lac de Tunis</h3>
+                    <p class="feature-description">
+                        Vaste lac salé transformé en zone écologique protégée, important pour 
+                        la migration des oiseaux. Site Ramsar depuis 2007.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-umbrella-beach feature-icon"></i>
+                    <h3 class="feature-title">Côtes et Plages</h3>
+                    <p class="feature-description">
+                        Plages de La Marsa, Gammarth et Raoued, côtes méditerranéennes aménagées 
+                        pour les loisirs et la détente. Promenades maritimes.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Transport et Mobilité -->
+            <div class="section-title">
+                <h2>Transport <span class="highlight">&</span> Mobilité</h2>
+                <p class="subtitle">Infrastructures modernes de la capitale</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card boulevard-effect">
+                    <i class="fas fa-subway feature-icon"></i>
+                    <h3 class="feature-title">Métro Léger</h3>
+                    <p class="feature-description">
+                        Réseau de métro léger (TGM et ligne 4) desservant la capitale et sa banlieue. 
+                        Transport rapide et écologique pour les déplacements urbains.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-plane feature-icon"></i>
+                    <h3 class="feature-title">Aéroport International</h3>
+                    <p class="feature-description">
+                        Aéroport International de Tunis-Carthage, principale porte d'entrée 
+                        internationale du pays avec des liaisons vers le monde entier.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-road feature-icon"></i>
+                    <h3 class="feature-title">Infrastructures Routières</h3>
+                    <p class="feature-description">
+                        Autoroutes, périphériques, réseau routier moderne connectant Tunis 
+                        aux autres régions et facilitant la mobilité urbaine et régionale.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer Modernisé -->
+    <footer class="region-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="footer-logo">
+                        <i class="fas fa-map-marked-alt"></i>
+                        <div>
+                            <span class="footer-logo-title">Tunisie</span>
+                            <span class="footer-logo-subtitle">Interactive</span>
+                        </div>
+                    </div>
+                    <p class="footer-description">
+                        Explorez la richesse culturelle, <br> historique et géographique de la Tunisie. <br>
+                        Découvrez chaque région avec  <br> nos guides détaillés et cartes interactives.
+                    </p>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Régions du Grand Tunis</h4>
+                    <ul class="footer-links">
+                        <li><a href="aryana.html">Ariana</a></li>
+                        <li><a href="manouba.html">Manouba</a></li>
+                        <li><a href="ben-arous.html">Ben Arous</a></li>
+                        <li><a href="carthage.html">Carthage</a></li>
+                        <li><a href="la-marsa.html">La Marsa</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <div class="footer-contact">
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Tunis, Tunisie</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <span>emnagarci@tunisie-interactive.tn</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <span>+216 51799433</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div class="copyright">
+                    <p>&copy; 2024 Tunisie Interactive. Tous droits réservés.</p>
+                </div>
+                <a href="#" class="back-to-top" onclick="scrollToTop()">
+                    <i class="fas fa-arrow-up"></i>
+                    <span>Retour en haut</span>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal pour les images -->
+    <div class="modal" id="imageModal">
+        <span class="close-modal" onclick="closeModal()">&times;</span>
+        <div class="modal-content">
+            <img id="modalImage" src="" alt="">
+            <div id="modalCaption" style="color: white; text-align: center; padding: 15px; font-size: 1.2rem;"></div>
+        </div>
+    </div>
+
+    <script>
+        // ========== MENU MOBILE ==========
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mobileMenuClose = document.getElementById('mobileMenuClose');
+        
+        if (mobileMenuBtn) {
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            });
+        }
+        
+        if (mobileMenuClose) {
+            mobileMenuClose.addEventListener('click', () => {
+                mobileMenu.classList.remove('active');
+                document.body.style.overflow = '';
+            });
+        }
+        
+        // Fermer le menu en cliquant sur un lien
+        document.querySelectorAll('.mobile-menu-content a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('active');
+                document.body.style.overflow = '';
+            });
+        });
+        
+        // ========== GESTION DES IMAGES ==========
+        function checkImages() {
+            console.log('🔍 Vérification des images Tunis...');
+            
+            const images = document.querySelectorAll('img[src*="../image/"]');
+            images.forEach(img => {
+                const testImage = new Image();
+                testImage.onload = function() {
+                    console.log(`✅ Image chargée: ${img.src}`);
+                };
+                testImage.onerror = function() {
+                    console.warn(`⚠️ Image non trouvée: ${img.src}`);
+                    
+                    // Déterminer le type d'image pour choisir un fallback approprié
+                    const altText = img.alt.toLowerCase();
+                    let fallbackUrl;
+                    
+                    if (altText.includes('medina') || altText.includes('traditionnel')) {
+                        fallbackUrl = 'https://images.unsplash.com/photo-1578575437130-527eed3abbec?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';
+                    } else if (altText.includes('musée') || altText.includes('bardo')) {
+                        fallbackUrl = 'https://images.unsplash.com/photo-1567593810070-7a5c0925344e?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';
+                    } else if (altText.includes('carthage') || altText.includes('ruines')) {
+                        fallbackUrl = 'https://images.unsplash.com/photo-1569333884551-f0f3f9d6c8a5?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';
+                    } else if (altText.includes('sidi bou') || altText.includes('village')) {
+                        fallbackUrl = 'https://images.unsplash.com/photo-1559692221-c5d6258b5fd6?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';
+                    } else if (altText.includes('avenue') || altText.includes('bourguiba')) {
+                        fallbackUrl = 'https://images.unsplash.com/photo-1513584684374-8bab748fbf90?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';
+                    } else if (altText.includes('port') || altText.includes('maritime')) {
+                        fallbackUrl = 'https://images.unsplash.com/photo-1589519160732-57fc498494f8?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';
+                    } else if (altText.includes('moderne') || altText.includes('urbaine')) {
+                        fallbackUrl = 'https://images.unsplash.com/photo-1513584684374-8bab748fbf90?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';
+                    } else {
+                        fallbackUrl = 'https://images.unsplash.com/photo-1578575437130-527eed3abbec?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';
+                    }
+                    
+                    img.src = fallbackUrl;
+                };
+                testImage.src = img.src;
+            });
+        }
+        
+        // ========== MODAL PHOTOS ==========
+        function openModal(imageSrc, caption) {
+            const modal = document.getElementById('imageModal');
+            const modalImage = document.getElementById('modalImage');
+            const modalCaption = document.getElementById('modalCaption');
+            
+            // Vérifier si l'image existe
+            const testImage = new Image();
+            testImage.onload = function() {
+                modalImage.src = imageSrc;
+                modalImage.alt = caption;
+                modalCaption.textContent = caption;
+                modal.style.display = 'flex';
+                document.body.style.overflow = 'hidden';
+            };
+            testImage.onerror = function() {
+                // Si l'image n'existe pas, utiliser une image de fallback
+                modalImage.src = 'https://images.unsplash.com/photo-1578575437130-527eed3abbec?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80';
+                modalImage.alt = 'Vue de Tunis';
+                modalCaption.textContent = caption || 'Tunis, capitale de la Tunisie';
+                modal.style.display = 'flex';
+                document.body.style.overflow = 'hidden';
+            };
+            testImage.src = imageSrc;
+        }
+        
+        function closeModal() {
+            const modal = document.getElementById('imageModal');
+            modal.style.display = 'none';
+            document.body.style.overflow = '';
+        }
+        
+        // Fermer le modal avec ESC
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeModal();
+        });
+        
+        // Fermer le modal en cliquant à l'extérieur
+        document.getElementById('imageModal').addEventListener('click', (e) => {
+            if (e.target === document.getElementById('imageModal')) {
+                closeModal();
+            }
+        });
+        
+        // ========== SCROLL FUNCTIONS ==========
+        function scrollToContent() {
+            document.querySelector('.region-content').scrollIntoView({ 
+                behavior: 'smooth' 
+            });
+        }
+        
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+        
+        // ========== THÈME SOMBRE/CLAIR ==========
+        const themeToggle = document.createElement('button');
+        themeToggle.className = 'theme-toggle';
+        themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+        themeToggle.style.position = 'fixed';
+        themeToggle.style.bottom = '20px';
+        themeToggle.style.right = '20px';
+        themeToggle.style.zIndex = '1000';
+        themeToggle.style.width = '50px';
+        themeToggle.style.height = '50px';
+        themeToggle.style.borderRadius = '50%';
+        themeToggle.style.background = 'var(--primary-color)';
+        themeToggle.style.border = 'none';
+        themeToggle.style.color = 'white';
+        themeToggle.style.fontSize = '1.2rem';
+        themeToggle.style.cursor = 'pointer';
+        themeToggle.style.boxShadow = 'var(--shadow-md)';
+        themeToggle.style.transition = 'var(--transition-normal)';
+        document.body.appendChild(themeToggle);
+        
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark-theme');
+            const icon = themeToggle.querySelector('i');
+            if (document.body.classList.contains('dark-theme')) {
+                icon.className = 'fas fa-sun';
+                themeToggle.style.background = 'var(--warning-color)';
+            } else {
+                icon.className = 'fas fa-moon';
+                themeToggle.style.background = 'var(--primary-color)';
+            }
+        });
+        
+        // ========== SMOOTH SCROLL ==========
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href === '#') return;
+                
+                const targetElement = document.querySelector(href);
+                if (targetElement) {
+                    e.preventDefault();
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // ========== ANIMATION AU SCROLL ==========
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animated');
+                    if (entry.target.classList.contains('attraction-card')) {
+                        entry.target.style.animationDelay = Math.random() * 0.5 + 's';
+                    }
+                }
+            });
+        }, observerOptions);
+        
+        // Observer les éléments à animer
+        document.querySelectorAll('.stat-card, .attraction-card, .sector-card, .tradition-card, .feature-card').forEach(el => {
+            observer.observe(el);
+        });
+        
+        // ========== INITIALISATION ==========
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('🚀 Page Tunis chargée');
+            checkImages();
+            
+            // Ajouter des délais d'animation différents pour chaque carte
+            document.querySelectorAll('.attraction-card').forEach((card, index) => {
+                card.style.animationDelay = `${index * 0.1}s`;
+            });
+            
+            // Animation spéciale pour l'avenue Bourguiba
+            const boulevardCards = document.querySelectorAll('.boulevard-effect');
+            boulevardCards.forEach((card, index) => {
+                card.style.animationDelay = `${index * 1}s`;
+            });
+        });
+        
+        // ========== CONSOLE LOG UTILE ==========
+        console.log(`
+        🏛️ Tunis - Capitale de la Tunisie
+        📍 Structure recommandée :
+        - Dossier images: ../image/tunis/ (pour les photos spécifiques)
+        - Images principales dans ../image/ (medina-tunis.webp, etc.)
+        
+        💡 Conseil :
+        1. Organisez les images de Tunis dans un sous-dossier "tunis/"
+        2. Taille optimale: 600x400px pour les cartes, 1200x800px pour le hero
+        3. Vérifiez les chemins d'accès aux images dans la console
+        `);
+    </script>
+</body>
+</html>

@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zaghouan - Le Château d'Eau de Tunisie | Tunisie Interactive</title>
+    
+    <!-- Styles modernisés -->
+    <link rel="stylesheet" href="styleregion.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Styles spécifiques Zaghouan -->
+    <style>
+        .zaghouan-hero {
+            background: 
+                linear-gradient(rgba(52, 73, 94, 0.85), rgba(41, 128, 185, 0.8)),
+                url('photo/zaghouan-hero.jpg') no-repeat center center;
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        
+        .roman-badge {
+            background: linear-gradient(135deg, #8e44ad, #9b59b6);
+        }
+        
+        .water-badge {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+        }
+        
+        .nature-badge {
+            background: linear-gradient(135deg, #27ae60, #2ecc71);
+        }
+        
+        .culture-badge {
+            background: linear-gradient(135deg, #d35400, #e67e22);
+        }
+        
+        .mountain-badge {
+            background: linear-gradient(135deg, #2c3e50, #34495e);
+        }
+        
+        /* Animation pour l'eau */
+        @keyframes waterFlow {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-3px); }
+        }
+        
+        .water-animation {
+            animation: waterFlow 6s ease-in-out infinite;
+        }
+        
+        /* Responsive images fallback */
+        @media (max-width: 768px) {
+            .zaghouan-hero {
+                background-attachment: scroll;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Modernisé -->
+    <header class="region-header">
+        <div class="container header-container">
+            <a href="../index.html" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-map-marked-alt"></i>
+                </div>
+                <div class="logo-text">
+                    <span class="logo-title">Tunisie</span>
+                    <span class="logo-subtitle">Interactive</span>
+                </div>
+            </a>
+            
+            <nav class="region-nav">
+                <a href="../index.html">
+                    <i class="fas fa-home"></i>
+                    <span>Accueil</span>
+                </a>
+                <a href="../carte.html">
+                    <i class="fas fa-map"></i>
+                    <span>Carte Interactive</span>
+                </a>
+                <a href="zaghouan.html" class="active">
+                    <i class="fas fa-water"></i>
+                    <span>Zaghouan</span>
+                </a>
+                <a href="#gallery">
+                    <i class="fas fa-images"></i>
+                    <span>Galerie</span>
+                </a>
+            </nav>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Menu Mobile -->
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-header">
+            <div class="logo">
+                <i class="fas fa-map-marked-alt"></i>
+                <span>Tunisie Interactive</span>
+            </div>
+            <button class="mobile-menu-close" id="mobileMenuClose">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="mobile-menu-content">
+            <a href="../index.html">
+                <i class="fas fa-home"></i>
+                <span>Accueil</span>
+            </a>
+            <a href="../carte.html">
+                <i class="fas fa-map"></i>
+                <span>Carte Interactive</span>
+            </a>
+            <a href="zaghouan.html" class="active">
+                <i class="fas fa-water"></i>
+                <span>Zaghouan</span>
+            </a>
+            <a href="#gallery">
+                <i class="fas fa-images"></i>
+                <span>Galerie</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Hero Section avec effet parallaxe -->
+    <section class="region-hero zaghouan-hero water-animation">
+        <div class="hero-background-pattern"></div>
+        
+        <div class="hero-content">
+            <h1>Gouvernorat de Zaghouan</h1>
+            <p class="tagline">Le château d'eau de la Tunisie, entre montagnes et sources thermales</p>
+            
+            <div class="hero-breadcrumb">
+                <a href="../index.html">
+                    <i class="fas fa-home"></i>
+                    <span>Accueil</span>
+                </a>
+                <i class="fas fa-chevron-right"></i>
+                <a href="../carte.html">
+                    <i class="fas fa-map"></i>
+                    <span>Carte Interactive</span>
+                </a>
+                <i class="fas fa-chevron-right"></i>
+                <span>Zaghouan</span>
+            </div>
+            
+            <div class="scroll-indicator" onclick="scrollToContent()">
+                <div class="scroll-line"></div>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contenu Principal -->
+    <main class="region-content">
+        <div class="container">
+            <!-- Statistiques -->
+            <div class="section-title">
+                <h2>Zaghouan en <span class="highlight">Chiffres</span></h2>
+                <p class="subtitle">Découvrez les données clés du château d'eau de la Tunisie</p>
+            </div>
+            
+            <div class="region-stats">
+                <div class="stat-card">
+                    <i class="fas fa-users stat-icon"></i>
+                    <span class="stat-number">176,945</span>
+                    <span class="stat-label">Habitants (2014)</span>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-ruler-combined stat-icon"></i>
+                    <span class="stat-number">2,768</span>
+                    <span class="stat-label">km² de superficie</span>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-city stat-icon"></i>
+                    <span class="stat-number">6</span>
+                    <span class="stat-label">Municipalités</span>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-mountain stat-icon"></i>
+                    <span class="stat-number">1,295m</span>
+                    <span class="stat-label">Point culminant</span>
+                </div>
+            </div>
+
+            <!-- Patrimoine Historique -->
+            <div class="section-title">
+                <h2>Patrimoine <span class="highlight">Historique</span></h2>
+                <p class="subtitle">Héritage romain et culturel unique en Tunisie</p>
+            </div>
+            
+            <div class="attractions-grid">
+                <!-- Temple des Eaux -->
+                <div class="attraction-card">
+                    <div class="attraction-image">
+                        <img src="photo/zaghouan1.jpg" 
+                             alt="Temple des Eaux"
+                             onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1592098132889-9465f8d04a9e?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';">
+                        <div class="attraction-badge roman-badge">Site Romain</div>
+                    </div>
+                    <div class="attraction-content">
+                        <h3 class="attraction-title">Temple des Eaux</h3>
+                        <p class="attraction-description">
+                            Site archéologique romain du 2ème siècle, captage des sources pour alimenter Carthage en eau.
+                            Architecture hydraulique remarquable témoignant du génie romain.
+                        </p>
+                        <div class="attraction-meta">
+                            <span><i class="fas fa-calendar"></i> 128 ap. J.-C.</span>
+                            <span><i class="fas fa-water"></i> Captage romain</span>
+                            <span><i class="fas fa-landmark"></i> Architecture unique</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Aqueduc de Zaghouan -->
+                <div class="attraction-card">
+                    <div class="attraction-image">
+                        <img src="photo/zaghouan2.jpg" 
+                             alt="Aqueduc de Zaghouan"
+                             onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1560220644-7e3e6c8414a5?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';">
+                        <div class="attraction-badge roman-badge">Ingénierie Romaine</div>
+                    </div>
+                    <div class="attraction-content">
+                        <h3 class="attraction-title">Aqueduc de Zaghouan</h3>
+                        <p class="attraction-description">
+                            Aqueduc romain de 132km reliant Zaghouan à Carthage. Plus long aqueduc du monde romain,
+                            prouesse technique impressionnante qui approvisionnait Carthage en eau.
+                        </p>
+                        <div class="attraction-meta">
+                            <span><i class="fas fa-ruler"></i> 132km de long</span>
+                            <span><i class="fas fa-cogs"></i> Ingénierie avancée</span>
+                            <span><i class="fas fa-history"></i> IIe siècle</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ribat de Zaghouan -->
+                <div class="attraction-card">
+                    <div class="attraction-image">
+                        <img src="photo/zaghouan3.jpg" 
+                             alt="Ribat de Zaghouan"
+                             onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1591951425189-6b1d06c9e9f4?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';">
+                        <div class="attraction-badge culture-badge">Forteresse Islamique</div>
+                    </div>
+                    <div class="attraction-content">
+                        <h3 class="attraction-title">Ribat de Zaghouan</h3>
+                        <p class="attraction-description">
+                            Forteresse islamique du 8ème siècle sur les hauteurs de la ville.
+                            Position stratégique offrant une vue panoramique sur toute la plaine.
+                        </p>
+                        <div class="attraction-meta">
+                            <span><i class="fas fa-fort-awesome"></i> VIIIe siècle</span>
+                            <span><i class="fas fa-binoculars"></i> Vue panoramique</span>
+                            <span><i class="fas fa-shield-alt"></i> Position stratégique</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Culture du Jasmin -->
+                <div class="attraction-card">
+                    <div class="attraction-image">
+                        <img src="photo/zaghouan4.jpg" 
+                             alt="Culture du Jasmin"
+                             onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1463741408080-b210eea68396?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';">
+                        <div class="attraction-badge nature-badge">Agriculture Traditionnelle</div>
+                    </div>
+                    <div class="attraction-content">
+                        <h3 class="attraction-title">Cultures Florales</h3>
+                        <p class="attraction-description">
+                            Région réputée pour la culture du jasmin et des roses.
+                            Production d'essences et d'eau de fleurs renommées dans toute la Tunisie.
+                        </p>
+                        <div class="attraction-meta">
+                            <span><i class="fas fa-flower"></i> Jasmin</span>
+                            <span><i class="fas fa-rose"></i> Roses de Damas</span>
+                            <span><i class="fas fa-perfume-bottle"></i> Essences</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Galerie Photos -->
+            <div class="section-title" id="gallery">
+                <h2>Galerie <span class="highlight">Montagnarde</span></h2>
+                <p class="subtitle">La beauté naturelle des montagnes et sources de Zaghouan</p>
+            </div>
+            
+            <div class="photo-gallery">
+                <div class="gallery-grid">
+                    <div class="gallery-item" onclick="openModal('photo/zaghouan5.jpg', 'Montagne Djebel Zaghouan')">
+                        <img src="photo/zaghouan5.jpg" 
+                             alt="Montagne Djebel Zaghouan" 
+                             loading="lazy"
+                             onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';">
+                        <div class="gallery-overlay">
+                            <span>Montagne Djebel Zaghouan</span>
+                        </div>
+                    </div>
+                    <div class="gallery-item" onclick="openModal('photo/zaghouan6.jpg', 'Sources thermales de Zaghouan')">
+                        <img src="photo/zaghouan6.jpg" 
+                             alt="Sources thermales" 
+                             loading="lazy"
+                             onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';">
+                        <div class="gallery-overlay">
+                            <span>Sources thermales</span>
+                        </div>
+                    </div>
+                    <div class="gallery-item" onclick="openModal('photo/zaghouan7.jpg', 'Nature préservée de Zaghouan')">
+                        <img src="photo/zaghouan7.jpg" 
+                             alt="Nature préservée" 
+                             loading="lazy"
+                             onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1501854140801-50d01698950b?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';">
+                        <div class="gallery-overlay">
+                            <span>Nature préservée</span>
+                        </div>
+                    </div>
+                    <div class="gallery-item" onclick="openModal('photo/zaghouan8.jpg', 'Villages traditionnels de Zaghouan')">
+                        <img src="photo/zaghouan8.jpg" 
+                             alt="Villages traditionnels" 
+                             loading="lazy"
+                             onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1506929562872-bb421503ef21?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';">
+                        <div class="gallery-overlay">
+                            <span>Villages traditionnels</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ressources Naturelles -->
+            <div class="section-title">
+                <h2>Ressources <span class="highlight">Naturelles</span></h2>
+                <p class="subtitle">Les richesses naturelles du château d'eau tunisien</p>
+            </div>
+            
+            <div class="economy-grid">
+                <div class="sector-card">
+                    <i class="fas fa-water sector-icon"></i>
+                    <h3 class="sector-title">Sources d'Eau</h3>
+                    <p class="sector-description">
+                        Nombreuses sources naturelles, captages romains, eau minérale réputée pour ses qualités,
+                        système hydraulique ancestral préservé.
+                    </p>
+                </div>
+                <div class="sector-card">
+                    <i class="fas fa-mountain sector-icon"></i>
+                    <h3 class="sector-title">Montagne</h3>
+                    <p class="sector-description">
+                        Djebel Zaghouan (1,295m), randonnées, escalade, panorama exceptionnel sur toute la région,
+                        biodiversité montagnarde unique.
+                    </p>
+                </div>
+                <div class="sector-card">
+                    <i class="fas fa-spa sector-icon"></i>
+                    <h3 class="sector-title">Thermalisme</h3>
+                    <p class="sector-description">
+                        Sources thermales aux vertus curatives, station thermale historique, tourisme de santé,
+                        bien-être naturel.
+                    </p>
+                </div>
+                <div class="sector-card">
+                    <i class="fas fa-leaf sector-icon"></i>
+                    <h3 class="sector-title">Biodiversité</h3>
+                    <p class="sector-description">
+                        Flore méditerranéenne riche, espèces endémiques, réserve naturelle, écologie préservée,
+                        écotourisme développé.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Agriculture et Artisanat -->
+            <div class="section-title">
+                <h2>Agriculture <span class="highlight">&</span> Artisanat</h2>
+                <p class="subtitle">Les produits du terroir et l'artisanat local</p>
+            </div>
+            
+            <div class="traditions-grid">
+                <div class="tradition-card">
+                    <div class="tradition-icon">
+                        <i class="fas fa-flower"></i>
+                    </div>
+                    <div class="tradition-content">
+                        <h4>Culture Florale</h4>
+                        <p>
+                            Jasmin, roses, fleurs d'oranger. Production d'essences, eaux florales,
+                            parfums réputés dans toute la Tunisie et à l'export.
+                        </p>
+                    </div>
+                </div>
+                <div class="tradition-card">
+                    <div class="tradition-icon">
+                        <i class="fas fa-apple-alt"></i>
+                    </div>
+                    <div class="tradition-content">
+                        <h4>Arboriculture</h4>
+                        <p>
+                            Olives, amandes, fruits rouges, abricots. Production biologique,
+                            terroir de qualité, agriculture durable.
+                        </p>
+                    </div>
+                </div>
+                <div class="tradition-card">
+                    <div class="tradition-icon">
+                        <i class="fas fa-cheese"></i>
+                    </div>
+                    <div class="tradition-content">
+                        <h4>Produits du Terroir</h4>
+                        <p>
+                            Fromages de chèvre, miel de montagne, huile d'olive vierge extra,
+                            confitures artisanales, produits laitiers traditionnels.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tourisme Nature -->
+            <div class="section-title">
+                <h2>Tourisme <span class="highlight">Nature</span></h2>
+                <p class="subtitle">Découvrez les activités nature et bien-être</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fas fa-hiking feature-icon"></i>
+                    <h3 class="feature-title">Randonnée</h3>
+                    <p class="feature-description">
+                        Sentiers balisés, parcours de difficulté variable, guides locaux,
+                        découverte de la faune et flore montagnarde.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-spa feature-icon"></i>
+                    <h3 class="feature-title">Thermalisme</h3>
+                    <p class="feature-description">
+                        Cures thermales, bien-être, massages traditionnels, tourisme médical
+                        et de détente dans un cadre naturel.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-campground feature-icon"></i>
+                    <h3 class="feature-title">Écotourisme</h3>
+                    <p class="feature-description">
+                        Hébergements écologiques, fermes pédagogiques, découverte du patrimoine
+                        naturel préservé, tourisme responsable.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Patrimoine Romain -->
+            <div class="section-title">
+                <h2>Patrimoine <span class="highlight">Romain</span></h2>
+                <p class="subtitle">L'héritage architectural et hydraulique de la Rome antique</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fas fa-landmark feature-icon"></i>
+                    <h3 class="feature-title">Architecture Hydraulique</h3>
+                    <p class="feature-description">
+                        Techniques romaines avancées de captage et transport d'eau,
+                        systèmes d'irrigation toujours fonctionnels, ingénierie antique préservée.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-map-marked-alt feature-icon"></i>
+                    <h3 class="feature-title">Visites Archéologiques</h3>
+                    <p class="feature-description">
+                        Circuits thématiques romains incluant le Temple des Eaux, l'aqueduc,
+                        et les sites archéologiques avec guides spécialisés en histoire antique.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-camera feature-icon"></i>
+                    <h3 class="feature-title">Photographie Historique</h3>
+                    <p class="feature-description">
+                        Opportunités uniques pour les photographes avec des paysages historiques,
+                        architecture romaine préservée et lumières exceptionnelles.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer Modernisé -->
+    <footer class="region-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="footer-logo">
+                        <i class="fas fa-map-marked-alt"></i>
+                        <div>
+                            <span class="footer-logo-title">Tunisie</span>
+                            <span class="footer-logo-subtitle">Interactive</span>
+                        </div>
+                    </div>
+                    <p class="footer-description">
+                        Explorez la richesse culturelle, <br> historique et géographique de la Tunisie. <br>
+                        Découvrez chaque région avec  <br> nos guides détaillés et cartes interactives.
+                    </p>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Régions Montagneuses</h4>
+                    <ul class="footer-links">
+                        <li><a href="siliana.html">Siliana</a></li>
+                        <li><a href="kef.html">Le Kef</a></li>
+                        <li><a href="beja.html">Béja</a></li>
+                        <li><a href="jendouba.html">Jendouba</a></li>
+                        <li><a href="kairouan.html">Kairouan</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <div class="footer-contact">
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Zaghouan, Tunisie</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <span>emnagarci@tunisie-interactive.tn</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <span>+216 51799433</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div class="copyright">
+                    <p>&copy; 2024 Tunisie Interactive. Tous droits réservés.</p>
+                </div>
+                <a href="#" class="back-to-top" onclick="scrollToTop()">
+                    <i class="fas fa-arrow-up"></i>
+                    <span>Retour en haut</span>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal pour les images -->
+    <div class="modal" id="imageModal">
+        <span class="close-modal" onclick="closeModal()">&times;</span>
+        <div class="modal-content">
+            <img id="modalImage" src="" alt="">
+            <div id="modalCaption" style="color: white; text-align: center; padding: 15px; font-size: 1.2rem;"></div>
+        </div>
+    </div>
+
+    <script>
+        // ========== MENU MOBILE ==========
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mobileMenuClose = document.getElementById('mobileMenuClose');
+        
+        if (mobileMenuBtn) {
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            });
+        }
+        
+        if (mobileMenuClose) {
+            mobileMenuClose.addEventListener('click', () => {
+                mobileMenu.classList.remove('active');
+                document.body.style.overflow = '';
+            });
+        }
+        
+        // Fermer le menu en cliquant sur un lien
+        document.querySelectorAll('.mobile-menu-content a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('active');
+                document.body.style.overflow = '';
+            });
+        });
+        
+        // ========== GESTION DES IMAGES ==========
+        function checkImages() {
+            console.log('🔍 Vérification des images Zaghouan...');
+            
+            const images = document.querySelectorAll('img[src*="photo/"]');
+            images.forEach(img => {
+                const testImage = new Image();
+                testImage.onload = function() {
+                    console.log(`✅ Image chargée: ${img.src}`);
+                };
+                testImage.onerror = function() {
+                    console.warn(`⚠️ Image non trouvée: ${img.src}`);
+                    
+                    // Déterminer le type d'image pour choisir un fallback approprié
+                    const altText = img.alt.toLowerCase();
+                    let fallbackUrl;
+                    
+                    if (altText.includes('temple') || altText.includes('romain')) {
+                        fallbackUrl = 'https://images.unsplash.com/photo-1592098132889-9465f8d04a9e?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';
+                    } else if (altText.includes('aqueduc') || altText.includes('romaine')) {
+                        fallbackUrl = 'https://images.unsplash.com/photo-1560220644-7e3e6c8414a5?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';
+                    } else if (altText.includes('ribat') || altText.includes('forteresse')) {
+                        fallbackUrl = 'https://images.unsplash.com/photo-1591951425189-6b1d06c9e9f4?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';
+                    } else if (altText.includes('montagne') || altText.includes('djebel')) {
+                        fallbackUrl = 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';
+                    } else if (altText.includes('source') || altText.includes('thermale')) {
+                        fallbackUrl = 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';
+                    } else if (altText.includes('nature')) {
+                        fallbackUrl = 'https://images.unsplash.com/photo-1501854140801-50d01698950b?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';
+                    } else if (altText.includes('village') || altText.includes('traditionnel')) {
+                        fallbackUrl = 'https://images.unsplash.com/photo-1506929562872-bb421503ef21?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';
+                    } else if (altText.includes('fleur') || altText.includes('jasmin')) {
+                        fallbackUrl = 'https://images.unsplash.com/photo-1463741408080-b210eea68396?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';
+                    } else {
+                        fallbackUrl = 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';
+                    }
+                    
+                    img.src = fallbackUrl;
+                };
+                testImage.src = img.src;
+            });
+        }
+        
+        // ========== MODAL PHOTOS ==========
+        function openModal(imageSrc, caption) {
+            const modal = document.getElementById('imageModal');
+            const modalImage = document.getElementById('modalImage');
+            const modalCaption = document.getElementById('modalCaption');
+            
+            // Vérifier si l'image existe
+            const testImage = new Image();
+            testImage.onload = function() {
+                modalImage.src = imageSrc;
+                modalImage.alt = caption;
+                modalCaption.textContent = caption;
+                modal.style.display = 'flex';
+                document.body.style.overflow = 'hidden';
+            };
+            testImage.onerror = function() {
+                // Si l'image n'existe pas, utiliser une image de fallback
+                modalImage.src = 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80';
+                modalImage.alt = 'Paysage montagnard de Zaghouan';
+                modalCaption.textContent = caption || 'Paysage de Zaghouan';
+                modal.style.display = 'flex';
+                document.body.style.overflow = 'hidden';
+            };
+            testImage.src = imageSrc;
+        }
+        
+        function closeModal() {
+            const modal = document.getElementById('imageModal');
+            modal.style.display = 'none';
+            document.body.style.overflow = '';
+        }
+        
+        // Fermer le modal avec ESC
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeModal();
+        });
+        
+        // Fermer le modal en cliquant à l'extérieur
+        document.getElementById('imageModal').addEventListener('click', (e) => {
+            if (e.target === document.getElementById('imageModal')) {
+                closeModal();
+            }
+        });
+        
+        // ========== SCROLL FUNCTIONS ==========
+        function scrollToContent() {
+            document.querySelector('.region-content').scrollIntoView({ 
+                behavior: 'smooth' 
+            });
+        }
+        
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+        
+        // ========== THÈME SOMBRE/CLAIR ==========
+        const themeToggle = document.createElement('button');
+        themeToggle.className = 'theme-toggle';
+        themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+        themeToggle.style.position = 'fixed';
+        themeToggle.style.bottom = '20px';
+        themeToggle.style.right = '20px';
+        themeToggle.style.zIndex = '1000';
+        themeToggle.style.width = '50px';
+        themeToggle.style.height = '50px';
+        themeToggle.style.borderRadius = '50%';
+        themeToggle.style.background = 'var(--primary-color)';
+        themeToggle.style.border = 'none';
+        themeToggle.style.color = 'white';
+        themeToggle.style.fontSize = '1.2rem';
+        themeToggle.style.cursor = 'pointer';
+        themeToggle.style.boxShadow = 'var(--shadow-md)';
+        themeToggle.style.transition = 'var(--transition-normal)';
+        document.body.appendChild(themeToggle);
+        
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark-theme');
+            const icon = themeToggle.querySelector('i');
+            if (document.body.classList.contains('dark-theme')) {
+                icon.className = 'fas fa-sun';
+                themeToggle.style.background = 'var(--warning-color)';
+            } else {
+                icon.className = 'fas fa-moon';
+                themeToggle.style.background = 'var(--primary-color)';
+            }
+        });
+        
+        // ========== SMOOTH SCROLL ==========
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href === '#') return;
+                
+                const targetElement = document.querySelector(href);
+                if (targetElement) {
+                    e.preventDefault();
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // ========== ANIMATION AU SCROLL ==========
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animated');
+                    if (entry.target.classList.contains('attraction-card')) {
+                        entry.target.style.animationDelay = Math.random() * 0.5 + 's';
+                    }
+                }
+            });
+        }, observerOptions);
+        
+        // Observer les éléments à animer
+        document.querySelectorAll('.stat-card, .attraction-card, .sector-card, .tradition-card, .feature-card').forEach(el => {
+            observer.observe(el);
+        });
+        
+        // ========== INITIALISATION ==========
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('🚀 Page Zaghouan chargée');
+            checkImages();
+            
+            // Ajouter des délais d'animation différents pour chaque carte
+            document.querySelectorAll('.attraction-card').forEach((card, index) => {
+                card.style.animationDelay = `${index * 0.1}s`;
+            });
+        });
+        
+        // ========== CONSOLE LOG UTILE ==========
+        console.log(`
+        💧 Zaghouan - Le Château d'Eau de Tunisie
+        📍 Structure recommandée :
+        - Dossier images: photo/zaghouan1.jpg à zaghouan8.jpg
+        - Image hero: photo/zaghouan-hero.jpg (optionnel)
+        
+        💡 Conseil :
+        1. Vérifiez que vos images sont dans le dossier "photo/"
+        2. Noms recommandés: zaghouan1.jpg, zaghouan2.jpg, etc.
+        3. Taille optimale: 600x400px pour les cartes, 1200x800px pour le hero
+        `);
+    </script>
+</body>
+</html>

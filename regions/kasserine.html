@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kasserine - Château d'Eau de la Tunisie | Tunisie Interactive</title>
+    
+    <!-- Styles modernisés -->
+    <link rel="stylesheet" href="styleregion.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Styles spécifiques Kasserine -->
+    <style>
+        .kasserine-hero {
+            background: 
+                linear-gradient(rgba(39, 174, 96, 0.85), rgba(41, 128, 185, 0.8)),
+                url('photo/kasserine1.jpg') no-repeat center center;
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        
+        .mountain-badge {
+            background: linear-gradient(135deg, #27ae60, #2ecc71);
+        }
+        
+        .roman-badge {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+        }
+        
+        .water-badge {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+        }
+        
+        .forest-badge {
+            background: linear-gradient(135deg, #16a085, #1abc9c);
+        }
+        
+        .wind-badge {
+            background: linear-gradient(135deg, #9b59b6, #8e44ad);
+        }
+        
+        /* Animation pour les montagnes */
+        @keyframes mountainPeak {
+            0%, 100% { transform: translateY(0) scale(1); }
+            25% { transform: translateY(-2px) scale(1.01); }
+            75% { transform: translateY(2px) scale(0.99); }
+        }
+        
+        .mountain-animation {
+            animation: mountainPeak 10s ease-in-out infinite;
+        }
+        
+        /* Effet pour l'eau qui coule */
+        .water-effect {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .water-effect::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(52, 152, 219, 0.1), transparent);
+            animation: waterFlow 8s linear infinite;
+        }
+        
+        @keyframes waterFlow {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+        
+        /* Effet pour les forêts */
+        .forest-effect {
+            position: relative;
+        }
+        
+        .forest-effect::after {
+            content: '🌲';
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            font-size: 1.8rem;
+            opacity: 0.3;
+            animation: treeGrow 5s ease-in-out infinite;
+        }
+        
+        @keyframes treeGrow {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        /* Effet pour le vent */
+        .wind-effect {
+            position: relative;
+        }
+        
+        .wind-effect::before {
+            content: '💨';
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            font-size: 2rem;
+            opacity: 0.2;
+            animation: windBlow 4s linear infinite;
+        }
+        
+        @keyframes windBlow {
+            0% { transform: translateX(0) translateY(0); }
+            100% { transform: translateX(100px) translateY(-50px); }
+        }
+        
+        /* Effet pour la neige */
+        .snow-effect {
+            position: relative;
+        }
+        
+        .snow-effect::after {
+            content: '❄';
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            font-size: 1.5rem;
+            opacity: 0.3;
+            animation: snowFall 6s ease-in-out infinite;
+        }
+        
+        @keyframes snowFall {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(5px) rotate(180deg); }
+        }
+        
+        /* Couleurs spécifiques pour Kasserine */
+        .highlight {
+            color: #27ae60;
+        }
+        
+        .stat-card {
+            border-top: 4px solid #27ae60;
+        }
+        
+        .attraction-card:hover {
+            box-shadow: 0 10px 30px rgba(39, 174, 96, 0.2);
+        }
+        
+        /* Effet pour l'agriculture */
+        .agriculture-effect {
+            position: relative;
+        }
+        
+        .agriculture-effect::before {
+            content: '🌾';
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-size: 1.8rem;
+            opacity: 0.3;
+            animation: wheatSway 4s ease-in-out infinite;
+        }
+        
+        @keyframes wheatSway {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(5deg); }
+            75% { transform: rotate(-5deg); }
+        }
+        
+        /* Effet pour l'énergie éolienne */
+        .energy-effect {
+            position: relative;
+        }
+        
+        .energy-effect::after {
+            content: '🌀';
+            position: absolute;
+            bottom: 10px;
+            left: 10px;
+            font-size: 1.5rem;
+            opacity: 0.3;
+            animation: energySpin 3s linear infinite;
+        }
+        
+        @keyframes energySpin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Modernisé -->
+    <header class="region-header">
+        <div class="container header-container">
+            <a href="../index.html" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-map-marked-alt"></i>
+                </div>
+                <div class="logo-text">
+                    <span class="logo-title">Tunisie</span>
+                    <span class="logo-subtitle">Interactive</span>
+                </div>
+            </a>
+            
+            <nav class="region-nav">
+                <a href="../index.html">
+                    <i class="fas fa-home"></i>
+                    <span>Accueil</span>
+                </a>
+                <a href="../carte.html">
+                    <i class="fas fa-map"></i>
+                    <span>Carte Interactive</span>
+                </a>
+                <a href="kasserine.html" class="active">
+                    <i class="fas fa-mountain"></i>
+                    <span>Kasserine</span>
+                </a>
+                <a href="#gallery">
+                    <i class="fas fa-images"></i>
+                    <span>Galerie</span>
+                </a>
+            </nav>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Menu Mobile -->
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-header">
+            <div class="logo">
+                <i class="fas fa-map-marked-alt"></i>
+                <span>Tunisie Interactive</span>
+            </div>
+            <button class="mobile-menu-close" id="mobileMenuClose">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="mobile-menu-content">
+            <a href="../index.html">
+                <i class="fas fa-home"></i>
+                <span>Accueil</span>
+            </a>
+            <a href="../carte.html">
+                <i class="fas fa-map"></i>
+                <span>Carte Interactive</span>
+            </a>
+            <a href="kasserine.html" class="active">
+                <i class="fas fa-mountain"></i>
+                <span>Kasserine</span>
+            </a>
+            <a href="#gallery">
+                <i class="fas fa-images"></i>
+                <span>Galerie</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Hero Section avec effet parallaxe -->
+    <section class="region-hero kasserine-hero mountain-animation">
+        <div class="hero-background-pattern"></div>
+        
+        <div class="hero-content">
+            <h1>Gouvernorat de Kasserine</h1>
+            <p class="tagline">Le château d'eau de la Tunisie et porte des montagnes de l'Ouest</p>
+            
+            <div class="hero-breadcrumb">
+                <a href="../index.html">
+                    <i class="fas fa-home"></i>
+                    <span>Accueil</span>
+                </a>
+                <i class="fas fa-chevron-right"></i>
+                <a href="../carte.html">
+                    <i class="fas fa-map"></i>
+                    <span>Carte Interactive</span>
+                </a>
+                <i class="fas fa-chevron-right"></i>
+                <span>Kasserine</span>
+            </div>
+            
+            <div class="scroll-indicator" onclick="scrollToContent()">
+                <div class="scroll-line"></div>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contenu Principal -->
+    <main class="region-content">
+        <div class="container">
+            <!-- Statistiques -->
+            <div class="section-title">
+                <h2>Kasserine en <span class="highlight">Chiffres</span></h2>
+                <p class="subtitle">Découvrez les données clés du château d'eau de la Tunisie</p>
+            </div>
+            
+            <div class="region-stats">
+                <div class="stat-card">
+                    <i class="fas fa-users stat-icon"></i>
+                    <span class="stat-number">439,243</span>
+                    <span class="stat-label">Habitants (2014)</span>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-ruler-combined stat-icon"></i>
+                    <span class="stat-number">8,260</span>
+                    <span class="stat-label">km² de superficie</span>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-city stat-icon"></i>
+                    <span class="stat-number">13</span>
+                    <span class="stat-label">Municipalités</span>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-mountain stat-icon"></i>
+                    <span class="stat-number">1,544m</span>
+                    <span class="stat-label">Point culminant</span>
+                </div>
+            </div>
+
+            <!-- Sites Historiques et Naturels -->
+            <div class="section-title">
+                <h2>Patrimoine <span class="highlight">Naturel</span></h2>
+                <p class="subtitle">Montagnes, vestiges romains et richesses hydrauliques</p>
+            </div>
+            
+            <div class="attractions-grid">
+                <!-- Djebel Chambi -->
+                <div class="attraction-card">
+                    <div class="attraction-image">
+                        <img src="photo/kasserine1.jpg" 
+                             alt="Djebel Chambi"
+                             onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';">
+                        <div class="attraction-badge mountain-badge">Parc National</div>
+                    </div>
+                    <div class="attraction-content">
+                        <h3 class="attraction-title">Djebel Chambi</h3>
+                        <p class="attraction-description">
+                            Plus haut sommet de Tunisie (1,544m). Parc national classé réserve de biosphère 
+                            par l'UNESCO. Habitat unique du mouflon à manchettes et d'une biodiversité 
+                            montagnarde exceptionnelle en Tunisie.
+                        </p>
+                        <div class="attraction-meta">
+                            <span><i class="fas fa-mountain"></i> 1,544m</span>
+                            <span><i class="fas fa-tree"></i> Réserve UNESCO</span>
+                            <span><i class="fas fa-paw"></i> Faune endémique</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cillium Romaine -->
+                <div class="attraction-card">
+                    <div class="attraction-image">
+                        <img src="photo/kasserine2.jpg" 
+                             alt="Vestiges Romains"
+                             onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';">
+                        <div class="attraction-badge roman-badge">Site Archéologique</div>
+                    </div>
+                    <div class="attraction-content">
+                        <h3 class="attraction-title">Cillium Romaine</h3>
+                        <p class="attraction-description">
+                            Importante cité romaine avec arc de triomphe, thermes et théâtre. 
+                            Témoignage de l'occupation romaine et de l'importance stratégique 
+                            de la région dans l'Antiquité comme centre administratif et commercial.
+                        </p>
+                        <div class="attraction-meta">
+                            <span><i class="fas fa-history"></i> Époque romaine</span>
+                            <span><i class="fas fa-archway"></i> Arc de triomphe</span>
+                            <span><i class="fas fa-theater-masks"></i> Théâtre antique</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Barrage de Kasserine -->
+                <div class="attraction-card water-effect">
+                    <div class="attraction-image">
+                        <img src="../image/barragegg.webp" 
+                             alt="Barrage de Kasserine"
+                             onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1505118380757-91f5f5632de0?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';">
+                        <div class="attraction-badge water-badge">Ressource Hydrique</div>
+                    </div>
+                    <div class="attraction-content">
+                        <h3 class="attraction-title">Barrages et Sources</h3>
+                        <p class="attraction-description">
+                            Importantes ressources en eau avec barrages et sources naturelles. 
+                            Véritable château d'eau de la Tunisie, alimentant plusieurs régions 
+                            du pays en eau potable et irrigation agricole.
+                        </p>
+                        <div class="attraction-meta">
+                            <span><i class="fas fa-water"></i> Ressources hydriques</span>
+                            <span><i class="fas fa-dam"></i> Barrages stratégiques</span>
+                            <span><i class="fas fa-tint"></i> Sources naturelles</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Forêts de Kasserine -->
+                <div class="attraction-card forest-effect">
+                    <div class="attraction-image">
+                        <img src="photo/kasserine4.jpg" 
+                             alt="Forêts de Kasserine"
+                             onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1448375240586-882707db888b?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';">
+                        <div class="attraction-badge forest-badge">Richesses Forestières</div>
+                    </div>
+                    <div class="attraction-content">
+                        <h3 class="attraction-title">Forêts de Chênes</h3>
+                        <p class="attraction-description">
+                            Vastes forêts de chênes verts et de pins d'Alep. Importance écologique 
+                            et économique majeure. Écosystèmes forestiers préservés jouant un rôle 
+                            crucial dans la régulation du climat et la protection des sols.
+                        </p>
+                        <div class="attraction-meta">
+                            <span><i class="fas fa-tree"></i> Forêts denses</span>
+                            <span><i class="fas fa-leaf"></i> Biodiversité riche</span>
+                            <span><i class="fas fa-recycle"></i> Écosystème préservé</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Galerie Photos -->
+            <div class="section-title" id="gallery">
+                <h2>Galerie <span class="highlight">Montagnarde</span></h2>
+                <p class="subtitle">Entre chaînes montagneuses et traditions locales</p>
+            </div>
+            
+            <div class="photo-gallery">
+                <div class="gallery-grid">
+                    <div class="gallery-item" onclick="openModal('photo/kasserine5.jpg', 'Chaînes montagneuses de Kasserine')">
+                        <img src="photo/kasserine5.jpg" 
+                             alt="Montagnes" 
+                             loading="lazy"
+                             onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';">
+                        <div class="gallery-overlay">
+                            <span>Chaînes montagneuses</span>
+                        </div>
+                    </div>
+                    <div class="gallery-item" onclick="openModal('photo/kasserine7.jpg', 'Forêts préservées des montagnes')">
+                        <img src="photo/kasserine7.jpg" 
+                             alt="Forêts" 
+                             loading="lazy"
+                             onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1448375240586-882707db888b?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';">
+                        <div class="gallery-overlay">
+                            <span>Forêts préservées</span>
+                        </div>
+                    </div>
+                    <div class="gallery-item" onclick="openModal('photo/kasserine6.jpg', 'Agriculture montagnarde traditionnelle')">
+                        <img src="photo/kasserine6.jpg" 
+                             alt="Agriculture" 
+                             loading="lazy"
+                             onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1500382017468-9049fed747ef?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';">
+                        <div class="gallery-overlay">
+                            <span>Agriculture montagnarde</span>
+                        </div>
+                    </div>
+                    <div class="gallery-item" onclick="openModal('photo/kasserine8.jpg', 'Traditions locales et artisanat')">
+                        <img src="photo/kasserine8.jpg" 
+                             alt="Traditions" 
+                             loading="lazy"
+                             onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1561361513-2d000a50f0dc?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';">
+                        <div class="gallery-overlay">
+                            <span>Traditions locales</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ressources Naturelles -->
+            <div class="section-title">
+                <h2>Ressources <span class="highlight">Naturelles</span></h2>
+                <p class="subtitle">Capital hydraulique, forestier et agricole de la Tunisie</p>
+            </div>
+            
+            <div class="economy-grid">
+                <div class="sector-card">
+                    <i class="fas fa-water sector-icon"></i>
+                    <h3 class="sector-title">Eau et Barrages</h3>
+                    <p class="sector-description">
+                        Principale réserve d'eau douce de Tunisie. Barrages stratégiques alimentant 
+                        plusieurs régions du pays en eau potable, irrigation et hydroélectricité.
+                    </p>
+                </div>
+                <div class="sector-card">
+                    <i class="fas fa-tree sector-icon"></i>
+                    <h3 class="sector-title">Forêts</h3>
+                    <p class="sector-description">
+                        Vastes forêts de production (bois, liège, produits forestiers). Protection 
+                        contre l'érosion et désertification, préservation de la biodiversité.
+                    </p>
+                </div>
+                <div class="sector-card agriculture-effect">
+                    <i class="fas fa-wheat sector-icon"></i>
+                    <h3 class="sector-title">Agriculture Montagnarde</h3>
+                    <p class="sector-description">
+                        Cultures céréalières adaptées au climat frais, arboriculture fruitière, 
+                        élevage ovin et caprin. Agriculture durable en altitude.
+                    </p>
+                </div>
+                <div class="sector-card">
+                    <i class="fas fa-industry sector-icon"></i>
+                    <h3 class="sector-title">Industrie</h3>
+                    <p class="sector-description">
+                        Cimenterie, industrie du bois, unités de transformation des produits 
+                        agricoles et fromagères. Développement industriel adapté aux ressources locales.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Parcs Nationaux et Biodiversité -->
+            <div class="section-title">
+                <h2>Parcs <span class="highlight">Nationaux</span></h2>
+                <p class="subtitle">Réserves naturelles et écotourisme</p>
+            </div>
+            
+            <div class="traditions-grid">
+                <div class="tradition-card">
+                    <div class="tradition-icon">
+                        <i class="fas fa-mountain"></i>
+                    </div>
+                    <div class="tradition-content">
+                        <h4>Parc National du Chambi</h4>
+                        <p>
+                            Réserve de biosphère UNESCO. Habitat unique du mouflon à manchettes, 
+                            espèce endémique menacée, et d'une flore montagnarde exceptionnelle.
+                        </p>
+                    </div>
+                </div>
+                <div class="tradition-card">
+                    <div class="tradition-icon">
+                        <i class="fas fa-tree"></i>
+                    </div>
+                    <div class="tradition-content">
+                        <h4>Forêts de Chênes</h4>
+                        <p>
+                            Écosystème forestier méditerranéen unique. Faune et flore spécifiques 
+                            aux montagnes tunisiennes, corridors écologiques préservés.
+                        </p>
+                    </div>
+                </div>
+                <div class="tradition-card">
+                    <div class="tradition-icon">
+                        <i class="fas fa-hiking"></i>
+                    </div>
+                    <div class="tradition-content">
+                        <h4>Écotourisme</h4>
+                        <p>
+                            Randonnées pédestres et équestres, observation de la faune, tourisme 
+                            nature. Développement touristique durable respectueux de l'environnement.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Culture et Traditions -->
+            <div class="section-title">
+                <h2>Culture <span class="highlight">&</span> Traditions</h2>
+                <p class="subtitle">Héritage montagnard et savoir-faire local</p>
+            </div>
+            
+            <div class="traditions-grid">
+                <div class="tradition-card">
+                    <div class="tradition-icon">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <div class="tradition-content">
+                        <h4>Cuisine Montagnarde</h4>
+                        <p>
+                            Plats traditionnels : Couscous à l'agneau des montagnes, Chorba frik 
+                            réconfortante, Fromages de chèvre affinés, Miel de montagne artisanal.
+                        </p>
+                    </div>
+                </div>
+                <div class="tradition-card">
+                    <div class="tradition-icon">
+                        <i class="fas fa-tshirt"></i>
+                    </div>
+                    <div class="tradition-content">
+                        <h4>Artisanat Local</h4>
+                        <p>
+                            Tapis berbères aux motifs géométriques, vannerie en osier, poterie 
+                            utilitaire, outils agricoles traditionnels, travail du bois sculpté.
+                        </p>
+                    </div>
+                </div>
+                <div class="tradition-card">
+                    <div class="tradition-icon">
+                        <i class="fas fa-music"></i>
+                    </div>
+                    <div class="tradition-content">
+                        <h4>Festivals et Traditions</h4>
+                        <p>
+                            Fêtes des moissons et des récoltes, festivals de la montagne, musique 
+                            et danses traditionnelles berbères, célébrations des saisons.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Climat et Environnement -->
+            <div class="section-title">
+                <h2>Climat <span class="highlight">&</span> Environnement</h2>
+                <p class="subtitle">Conditions naturelles uniques en Tunisie</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card snow-effect">
+                    <i class="fas fa-snowflake feature-icon"></i>
+                    <h3 class="feature-title">Climat Montagnard</h3>
+                    <p class="feature-description">
+                        Hivers froids et neigeux, étés frais et agréables. Températures basses toute 
+                        l'année en altitude, refuge climatique pendant les vagues de chaleur.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-water feature-icon"></i>
+                    <h3 class="feature-title">Précipitations</h3>
+                    <p class="feature-description">
+                        Région la plus arrosée de Tunisie. Pluviométrie importante alimentant 
+                        les nappes phréatiques, sources et cours d'eau pérennes.
+                    </p>
+                </div>
+                <div class="feature-card wind-effect">
+                    <i class="fas fa-wind feature-icon"></i>
+                    <h3 class="feature-title">Énergie Éolienne</h3>
+                    <p class="feature-description">
+                        Potentiel éolien important dans les cols montagneux. Développement des 
+                        énergies renouvelables, parcs éoliens contribuant au mix énergétique national.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Histoire et Archéologie -->
+            <div class="section-title">
+                <h2>Histoire <span class="highlight">Antique</span></h2>
+                <p class="subtitle">De Cillium romaine à la province byzantine</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fas fa-history feature-icon"></i>
+                    <h3 class="feature-title">Cité Romaine</h3>
+                    <p class="feature-description">
+                        Cillium, importante ville romaine sur la voie reliant Carthage aux provinces 
+                        sahariennes. Centre administratif, commercial et militaire stratégique.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-archway feature-icon"></i>
+                    <h3 class="feature-title">Architecture Romaine</h3>
+                    <p class="feature-description">
+                        Arc de triomphe dédié à l'empereur Septime Sévère, thermes publics, théâtre, 
+                        forum. Témoignage du rayonnement culturel romain en Afrique du Nord.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-landmark feature-icon"></i>
+                    <h3 class="feature-title">Période Byzantine</h3>
+                    <p class="feature-description">
+                        Fortifications byzantines, églises paléochrétiennes, mosaïques. Transition 
+                        entre l'Empire romain et l'arrivée des conquérants arabes au 7ème siècle.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Tourisme et Loisirs -->
+            <div class="section-title">
+                <h2>Tourisme <span class="highlight">Nature</span></h2>
+                <p class="subtitle">Destination pour les amoureux de la nature</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fas fa-hiking feature-icon"></i>
+                    <h3 class="feature-title">Randonnées</h3>
+                    <p class="feature-description">
+                        Sentiers de randonnée balisés dans le Parc National du Chambi, circuits 
+                        pédestres adaptés à tous niveaux, découverte des paysages montagnards.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-binoculars feature-icon"></i>
+                    <h3 class="feature-title">Observation Faunique</h3>
+                    <p class="feature-description">
+                        Observation du mouflon à manchettes, rapaces montagnards, flore endémique. 
+                        Photographie nature dans des cadres préservés et sauvages.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-campground feature-icon"></i>
+                    <h3 class="feature-title">Tourisme Climatique</h3>
+                    <p class="feature-description">
+                        Destination estivale pour échapper aux chaleurs côtières, stations de 
+                        montagne, air pur et environnement naturel préservé.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Économie et Développement -->
+            <div class="section-title">
+                <h2>Économie <span class="highlight">Locale</span></h2>
+                <p class="subtitle">Développement durable des ressources naturelles</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fas fa-tint feature-icon"></i>
+                    <h3 class="feature-title">Gestion Hydraulique</h3>
+                    <p class="feature-description">
+                        Barrages multipurpose (eau potable, irrigation, énergie), systèmes d'irrigation 
+                        modernes, gestion durable des ressources en eau.
+                    </p>
+                </div>
+                <div class="feature-card energy-effect">
+                    <i class="fas fa-solar-panel feature-icon"></i>
+                    <h3 class="feature-title">Énergies Renouvelables</h3>
+                    <p class="feature-description">
+                        Parcs éoliens exploitant les vents de montagne, potentiel hydroélectrique, 
+                        développement de l'énergie solaire en altitude.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-seedling feature-icon"></i>
+                    <h3 class="feature-title">Agriculture Durable</h3>
+                    <p class="feature-description">
+                        Agroécologie montagnarde, cultures biologiques, valorisation des produits 
+                        locaux (fromages, miel, fruits), circuits courts de commercialisation.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer Modernisé -->
+    <footer class="region-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="footer-logo">
+                        <i class="fas fa-map-marked-alt"></i>
+                        <div>
+                            <span class="footer-logo-title">Tunisie</span>
+                            <span class="footer-logo-subtitle">Interactive</span>
+                        </div>
+                    </div>
+                    <p class="footer-description">
+                        Explorez la richesse culturelle, <br> historique et géographique de la Tunisie. <br>
+                        Découvrez chaque région avec  <br> nos guides détaillés et cartes interactives.
+                    </p>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Régions de l'Ouest</h4>
+                    <ul class="footer-links">
+                        <li><a href="gafsa.html">Gafsa</a></li>
+                        <li><a href="siliana.html">Siliana</a></li>
+                        <li><a href="le-kef.html">Le Kef</a></li>
+                        <li><a href="beja.html">Béja</a></li>
+                        <li><a href="jendouba.html">Jendouba</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <div class="footer-contact">
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Kasserine, Tunisie</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                             <span>emnagarci@tunisie-interactive.tn</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <span>+216 51799433</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div class="copyright">
+                    <p>&copy; 2024 Tunisie Interactive. Tous droits réservés.</p>
+                </div>
+                <a href="#" class="back-to-top" onclick="scrollToTop()">
+                    <i class="fas fa-arrow-up"></i>
+                    <span>Retour en haut</span>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal pour les images -->
+    <div class="modal" id="imageModal">
+        <span class="close-modal" onclick="closeModal()">&times;</span>
+        <div class="modal-content">
+            <img id="modalImage" src="" alt="">
+            <div id="modalCaption" style="color: white; text-align: center; padding: 15px; font-size: 1.2rem;"></div>
+        </div>
+    </div>
+
+    <script>
+        // ========== MENU MOBILE ==========
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mobileMenuClose = document.getElementById('mobileMenuClose');
+        
+        if (mobileMenuBtn) {
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            });
+        }
+        
+        if (mobileMenuClose) {
+            mobileMenuClose.addEventListener('click', () => {
+                mobileMenu.classList.remove('active');
+                document.body.style.overflow = '';
+            });
+        }
+        
+        // Fermer le menu en cliquant sur un lien
+        document.querySelectorAll('.mobile-menu-content a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('active');
+                document.body.style.overflow = '';
+            });
+        });
+        
+        // ========== GESTION DES IMAGES ==========
+        function checkImages() {
+            console.log('🔍 Vérification des images Kasserine...');
+            
+            const images = document.querySelectorAll('img[src*="photo/"]');
+            images.forEach(img => {
+                const testImage = new Image();
+                testImage.onload = function() {
+                    console.log(`✅ Image chargée: ${img.src}`);
+                };
+                testImage.onerror = function() {
+                    console.warn(`⚠️ Image non trouvée: ${img.src}`);
+                    
+                    // Déterminer le type d'image pour choisir un fallback approprié
+                    const altText = img.alt.toLowerCase();
+                    let fallbackUrl;
+                    
+                    if (altText.includes('chambi') || altText.includes('montagne')) {
+                        fallbackUrl = 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';
+                    } else if (altText.includes('romain') || altText.includes('cillium')) {
+                        fallbackUrl = 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';
+                    } else if (altText.includes('barrage') || altText.includes('eau')) {
+                        fallbackUrl = 'https://images.unsplash.com/photo-1505118380757-91f5f5632de0?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';
+                    } else if (altText.includes('forêt') || altText.includes('chêne')) {
+                        fallbackUrl = 'https://images.unsplash.com/photo-1448375240586-882707db888b?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';
+                    } else if (altText.includes('montagne') || altText.includes('chaîne')) {
+                        fallbackUrl = 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';
+                    } else if (altText.includes('forêt') || altText.includes('préservée')) {
+                        fallbackUrl = 'https://images.unsplash.com/photo-1448375240586-882707db888b?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';
+                    } else if (altText.includes('agriculture') || altText.includes('montagnarde')) {
+                        fallbackUrl = 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';
+                    } else if (altText.includes('tradition') || altText.includes('locale')) {
+                        fallbackUrl = 'https://images.unsplash.com/photo-1561361513-2d000a50f0dc?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';
+                    } else {
+                        fallbackUrl = 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';
+                    }
+                    
+                    img.src = fallbackUrl;
+                };
+                testImage.src = img.src;
+            });
+        }
+        
+        // ========== MODAL PHOTOS ==========
+        function openModal(imageSrc, caption) {
+            const modal = document.getElementById('imageModal');
+            const modalImage = document.getElementById('modalImage');
+            const modalCaption = document.getElementById('modalCaption');
+            
+            // Vérifier si l'image existe
+            const testImage = new Image();
+            testImage.onload = function() {
+                modalImage.src = imageSrc;
+                modalImage.alt = caption;
+                modalCaption.textContent = caption;
+                modal.style.display = 'flex';
+                document.body.style.overflow = 'hidden';
+            };
+            testImage.onerror = function() {
+                // Si l'image n'existe pas, utiliser une image de fallback
+                modalImage.src = 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80';
+                modalImage.alt = 'Kasserine, Tunisie';
+                modalCaption.textContent = caption || 'Kasserine, château d\'eau de la Tunisie';
+                modal.style.display = 'flex';
+                document.body.style.overflow = 'hidden';
+            };
+            testImage.src = imageSrc;
+        }
+        
+        function closeModal() {
+            const modal = document.getElementById('imageModal');
+            modal.style.display = 'none';
+            document.body.style.overflow = '';
+        }
+        
+        // Fermer le modal avec ESC
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeModal();
+        });
+        
+        // Fermer le modal en cliquant à l'extérieur
+        document.getElementById('imageModal').addEventListener('click', (e) => {
+            if (e.target === document.getElementById('imageModal')) {
+                closeModal();
+            }
+        });
+        
+        // ========== SCROLL FUNCTIONS ==========
+        function scrollToContent() {
+            document.querySelector('.region-content').scrollIntoView({ 
+                behavior: 'smooth' 
+            });
+        }
+        
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+        
+        // ========== THÈME SOMBRE/CLAIR ==========
+        const themeToggle = document.createElement('button');
+        themeToggle.className = 'theme-toggle';
+        themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+        themeToggle.style.position = 'fixed';
+        themeToggle.style.bottom = '20px';
+        themeToggle.style.right = '20px';
+        themeToggle.style.zIndex = '1000';
+        themeToggle.style.width = '50px';
+        themeToggle.style.height = '50px';
+        themeToggle.style.borderRadius = '50%';
+        themeToggle.style.background = '#27ae60';
+        themeToggle.style.border = 'none';
+        themeToggle.style.color = 'white';
+        themeToggle.style.fontSize = '1.2rem';
+        themeToggle.style.cursor = 'pointer';
+        themeToggle.style.boxShadow = '0 4px 15px rgba(39, 174, 96, 0.3)';
+        themeToggle.style.transition = 'all 0.3s ease';
+        document.body.appendChild(themeToggle);
+        
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark-theme');
+            const icon = themeToggle.querySelector('i');
+            if (document.body.classList.contains('dark-theme')) {
+                icon.className = 'fas fa-sun';
+                themeToggle.style.background = '#f39c12';
+            } else {
+                icon.className = 'fas fa-moon';
+                themeToggle.style.background = '#27ae60';
+            }
+        });
+        
+        // ========== SMOOTH SCROLL ==========
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href === '#') return;
+                
+                const targetElement = document.querySelector(href);
+                if (targetElement) {
+                    e.preventDefault();
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // ========== ANIMATION AU SCROLL ==========
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animated');
+                    if (entry.target.classList.contains('attraction-card')) {
+                        entry.target.style.animationDelay = Math.random() * 0.5 + 's';
+                    }
+                }
+            });
+        }, observerOptions);
+        
+        // Observer les éléments à animer
+        document.querySelectorAll('.stat-card, .attraction-card, .sector-card, .tradition-card, .feature-card').forEach(el => {
+            observer.observe(el);
+        });
+        
+        // ========== INITIALISATION ==========
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('⛰️ Page Kasserine chargée');
+            checkImages();
+            
+            // Ajouter des délais d'animation différents pour chaque carte
+            document.querySelectorAll('.attraction-card').forEach((card, index) => {
+                card.style.animationDelay = `${index * 0.1}s`;
+            });
+            
+            // Animation spéciale pour les effets d'eau et de forêt
+            const waterEffects = document.querySelectorAll('.water-effect');
+            const forestEffects = document.querySelectorAll('.forest-effect');
+            
+            waterEffects.forEach((card, index) => {
+                card.style.animationDelay = `${index * 1}s`;
+            });
+            
+            forestEffects.forEach((card, index) => {
+                card.style.animationDelay = `${index * 1.5}s`;
+            });
+        });
+        
+        // ========== CONSOLE LOG UTILE ==========
+        console.log(`
+        ⛰️ Kasserine - Château d'Eau de la Tunisie
+        📍 Structure des images :
+        - Dossier: photo/ (kasserine1.jpg à kasserine8.jpg)
+        
+        💡 Conseil :
+        1. Vérifiez que les images sont dans le dossier "photo/"
+        2. Noms: kasserine1.jpg, kasserine2.jpg, etc.
+        3. Taille optimale: 600x400px pour les cartes, 1200x800px pour le hero
+        
+        🎨 Couleurs dominantes : Vert (#27ae60) pour les montagnes et bleu (#2980b9) pour l'eau
+        🌲 Éléments spécifiques : Effets montagnes, eau, forêts, vent, neige
+        🏛️ Patrimoine : Djebel Chambi (plus haut sommet), vestiges romains, barrages stratégiques
+        `);
+    </script>
+</body>
+</html>

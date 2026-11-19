@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Médenine - Porte du Sahara | Tunisie Interactive</title>
+    
+    <!-- Styles modernisés -->
+    <link rel="stylesheet" href="styleregion.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Styles spécifiques Médenine -->
+    <style>
+        .medenine-hero {
+            background: 
+                linear-gradient(rgba(44, 62, 80, 0.85), rgba(211, 84, 0, 0.8)),
+                url('../image/Médenine-Ksour.jpg') no-repeat center center;
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        
+        .ksour-badge {
+            background: linear-gradient(135deg, #d35400, #e67e22);
+        }
+        
+        .troglodyte-badge {
+            background: linear-gradient(135deg, #8e44ad, #9b59b6);
+        }
+        
+        .cinema-badge {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+        }
+        
+        .desert-badge {
+            background: linear-gradient(135deg, #f39c12, #f1c40f);
+        }
+        
+        .oasis-badge {
+            background: linear-gradient(135deg, #27ae60, #2ecc71);
+        }
+        
+        /* Animation pour le désert */
+        @keyframes desertWind {
+            0%, 100% { transform: translateX(0) translateY(0); }
+            25% { transform: translateX(-5px) translateY(2px); }
+            75% { transform: translateX(5px) translateY(-2px); }
+        }
+        
+        .desert-animation {
+            animation: desertWind 10s ease-in-out infinite;
+        }
+        
+        /* Effet sable mouvant */
+        .sand-effect {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .sand-effect::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(243, 156, 18, 0.1), transparent);
+            animation: sandDrift 6s linear infinite;
+        }
+        
+        @keyframes sandDrift {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+        
+        /* Effet pour les étoiles (nuit saharienne) */
+        .star-effect {
+            position: relative;
+        }
+        
+        .star-effect::after {
+            content: '✦';
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-size: 1.2rem;
+            color: #f1c40f;
+            opacity: 0.5;
+            animation: twinkle 3s infinite;
+        }
+        
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+        
+        /* Couleurs spécifiques pour Médenine */
+        .highlight {
+            color: #e67e22;
+        }
+        
+        .stat-card {
+            border-top: 4px solid #d35400;
+        }
+        
+        .attraction-card:hover {
+            box-shadow: 0 10px 30px rgba(211, 84, 0, 0.2);
+        }
+        
+        /* Effet pour les dromadaires */
+        .camel-effect {
+            position: relative;
+        }
+        
+        .camel-effect::before {
+            content: '🐪';
+            position: absolute;
+            top: -15px;
+            right: -15px;
+            font-size: 2rem;
+            opacity: 0.2;
+            animation: camelWalk 5s linear infinite;
+        }
+        
+        @keyframes camelWalk {
+            0% { transform: translateX(0) translateY(0); }
+            100% { transform: translateX(-100px) translateY(0); }
+        }
+        
+        /* Effet pour les palmiers */
+        .palm-effect {
+            position: relative;
+        }
+        
+        .palm-effect::after {
+            content: '🌴';
+            position: absolute;
+            bottom: 10px;
+            left: 10px;
+            font-size: 1.5rem;
+            opacity: 0.3;
+            animation: palmSway 4s ease-in-out infinite;
+        }
+        
+        @keyframes palmSway {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(5deg); }
+            75% { transform: rotate(-5deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Modernisé -->
+    <header class="region-header">
+        <div class="container header-container">
+            <a href="../index.html" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-map-marked-alt"></i>
+                </div>
+                <div class="logo-text">
+                    <span class="logo-title">Tunisie</span>
+                    <span class="logo-subtitle">Interactive</span>
+                </div>
+            </a>
+            
+            <nav class="region-nav">
+                <a href="../index.html">
+                    <i class="fas fa-home"></i>
+                    <span>Accueil</span>
+                </a>
+                <a href="../carte.html">
+                    <i class="fas fa-map"></i>
+                    <span>Carte Interactive</span>
+                </a>
+                <a href="medenine.html" class="active">
+                    <i class="fas fa-sun"></i>
+                    <span>Médenine</span>
+                </a>
+                <a href="#gallery">
+                    <i class="fas fa-images"></i>
+                    <span>Galerie</span>
+                </a>
+            </nav>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Menu Mobile -->
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-header">
+            <div class="logo">
+                <i class="fas fa-map-marked-alt"></i>
+                <span>Tunisie Interactive</span>
+            </div>
+            <button class="mobile-menu-close" id="mobileMenuClose">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="mobile-menu-content">
+            <a href="../index.html">
+                <i class="fas fa-home"></i>
+                <span>Accueil</span>
+            </a>
+            <a href="../carte.html">
+                <i class="fas fa-map"></i>
+                <span>Carte Interactive</span>
+            </a>
+            <a href="medenine.html" class="active">
+                <i class="fas fa-sun"></i>
+                <span>Médenine</span>
+            </a>
+            <a href="#gallery">
+                <i class="fas fa-images"></i>
+                <span>Galerie</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Hero Section avec effet parallaxe -->
+    <section class="region-hero medenine-hero desert-animation">
+        <div class="hero-background-pattern"></div>
+        
+        <div class="hero-content">
+            <h1>Gouvernorat de Médenine</h1>
+            <p class="tagline">Porte du Sahara, terre des ksour et traditions berbères millénaires</p>
+            
+            <div class="hero-breadcrumb">
+                <a href="../index.html">
+                    <i class="fas fa-home"></i>
+                    <span>Accueil</span>
+                </a>
+                <i class="fas fa-chevron-right"></i>
+                <a href="../carte.html">
+                    <i class="fas fa-map"></i>
+                    <span>Carte Interactive</span>
+                </a>
+                <i class="fas fa-chevron-right"></i>
+                <span>Médenine</span>
+            </div>
+            
+            <div class="scroll-indicator" onclick="scrollToContent()">
+                <div class="scroll-line"></div>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contenu Principal -->
+    <main class="region-content">
+        <div class="container">
+            <!-- Statistiques -->
+            <div class="section-title">
+                <h2>Médenine en <span class="highlight">Chiffres</span></h2>
+                <p class="subtitle">Découvrez les données clés de la porte du Sahara</p>
+            </div>
+            
+            <div class="region-stats">
+                <div class="stat-card">
+                    <i class="fas fa-users stat-icon"></i>
+                    <span class="stat-number">479,520</span>
+                    <span class="stat-label">Habitants (2014)</span>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-ruler-combined stat-icon"></i>
+                    <span class="stat-number">8,588</span>
+                    <span class="stat-label">km² de superficie</span>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-city stat-icon"></i>
+                    <span class="stat-number">9</span>
+                    <span class="stat-label">Municipalités</span>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-sun stat-icon"></i>
+                    <span class="stat-number">340</span>
+                    <span class="stat-label">Jours de soleil/an</span>
+                </div>
+            </div>
+
+            <!-- Sites Historiques -->
+            <div class="section-title">
+                <h2>Patrimoine <span class="highlight">Saharien</span></h2>
+                <p class="subtitle">Ksour, villages troglodytes et architecture berbère unique</p>
+            </div>
+            
+            <div class="attractions-grid">
+                <!-- Ksour de Médenine -->
+                <div class="attraction-card sand-effect">
+                    <div class="attraction-image">
+                        <img src="../image/Médenine-Ksour.jpg" 
+                             alt="Ksour de Médenine"
+                             onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';">
+                        <div class="attraction-badge ksour-badge">Architecture Berbère</div>
+                    </div>
+                    <div class="attraction-content">
+                        <h3 class="attraction-title">Ksour de Médenine</h3>
+                        <p class="attraction-description">
+                            Ensemble unique de greniers collectifs berbères (ghorfas) construits en pisé. 
+                            Architecture troglodytique caractéristique du Sud tunisien, classée au patrimoine 
+                            mondial de l'UNESCO. Témoignage du génie architectural des populations locales.
+                        </p>
+                        <div class="attraction-meta">
+                            <span><i class="fas fa-calendar"></i> XVe siècle</span>
+                            <span><i class="fas fa-warehouse"></i> Greniers collectifs</span>
+                            <span><i class="fas fa-archway"></i> Architecture pisé</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chenini -->
+                <div class="attraction-card star-effect">
+                    <div class="attraction-image">
+                        <img src="../image/chenini.webp" 
+                             alt="Chenini"
+                             onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1523805009345-7448845a9e53?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';">
+                        <div class="attraction-badge troglodyte-badge">Village Troglodyte</div>
+                    </div>
+                    <div class="attraction-content">
+                        <h3 class="attraction-title">Chenini</h3>
+                        <p class="attraction-description">
+                            Village berbère troglodyte perché sur une montagne. Habitations creusées dans la roche, 
+                            mosquée souterraine unique et vue panoramique sur le désert environnant. 
+                            Site habité depuis le XIIe siècle, offrant un voyage dans le temps.
+                        </p>
+                        <div class="attraction-meta">
+                            <span><i class="fas fa-mountain"></i> Village perché</span>
+                            <span><i class="fas fa-home"></i> Habitat troglodyte</span>
+                            <span><i class="fas fa-history"></i> XIIe siècle</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ksar Haddada -->
+                <div class="attraction-card">
+                    <div class="attraction-image">
+                        <img src="../image/ksar-haddada.webp" 
+                             alt="Ksar Haddada"
+                             onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';">
+                        <div class="attraction-badge cinema-badge">Site Cinématographique</div>
+                    </div>
+                    <div class="attraction-content">
+                        <h3 class="attraction-title">Ksar Haddada</h3>
+                        <p class="attraction-description">
+                            Ancien grenier fortifié transformé en hôtel de charme. Célèbre pour avoir servi de décor 
+                            au film "Star Wars: Épisode I - La Menace fantôme". Architecture berbère préservée 
+                            offrant une immersion dans l'univers des Berbères du Sud.
+                        </p>
+                        <div class="attraction-meta">
+                            <span><i class="fas fa-film"></i> Décor Star Wars</span>
+                            <span><i class="fas fa-camera"></i> Site touristique</span>
+                            <span><i class="fas fa-hotel"></i> Hôtel de charme</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Douz -->
+                <div class="attraction-card camel-effect">
+                    <div class="attraction-image">
+                        <img src="../image/douz.webp" 
+                             alt="Douz"
+                             onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1503220317375-aaad61436b1b?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';">
+                        <div class="attraction-badge desert-badge">Porte du Sahara</div>
+                    </div>
+                    <div class="attraction-content">
+                        <h3 class="attraction-title">Douz</h3>
+                        <p class="attraction-description">
+                            Ville oasis connue comme la "Porte du Sahara". Réputée pour son festival international 
+                            du Sahara, son marché aux dromadaires animé et son artisanat nomade. Point de départ 
+                            idéal pour les excursions dans le Grand Erg Oriental.
+                        </p>
+                        <div class="attraction-meta">
+                            <span><i class="fas fa-camel"></i> Festival du Sahara</span>
+                            <span><i class="fas fa-tree"></i> Ville oasis</span>
+                            <span><i class="fas fa-store"></i> Marché traditionnel</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Section Djerba concise -->
+<div class="section-title">
+    <h2>L'Île de <span class="highlight">Djerba</span></h2>
+    <p class="subtitle">Perle de la Méditerranée et destination touristique majeure</p>
+</div>
+
+<div class="attractions-grid">
+    <!-- Houmt Souk -->
+    <div class="attraction-card">
+        <div class="attraction-image">
+            <img src="../image/dje1.jpg" 
+                 alt="Houmt Souk">
+            <div class="attraction-badge" style="background: linear-gradient(135deg, #3498db, #2980b9);">Capitale</div>
+        </div>
+        <div class="attraction-content">
+            <h3 class="attraction-title">Houmt Souk</h3>
+            <p>Capitale animée avec souks, port de pêche et fort espagnol.</p>
+        </div>
+    </div>
+
+    <!-- Synagogue de la Ghriba -->
+    <div class="attraction-card">
+        <div class="attraction-image">
+            <img src="../image/djr2.jpg" 
+                 alt="Synagogue de la Ghriba">
+            <div class="attraction-badge" style="background: linear-gradient(135deg, #8e44ad, #9b59b6);">Patrimoine</div>
+        </div>
+        <div class="attraction-content">
+            <h3 class="attraction-title">Synagogue de la Ghriba</h3>
+            <p>L'une des plus anciennes synagogues du monde, lieu de pèlerinage.</p>
+        </div>
+    </div>
+
+    <!-- Guellala -->
+    <div class="attraction-card">
+        <div class="attraction-image">
+            <img src="../image/djer3.jpg" 
+                 alt="Guellala">
+            <div class="attraction-badge" style="background: linear-gradient(135deg, #d35400, #e67e22);">Artisanat</div>
+        </div>
+        <div class="attraction-content">
+            <h3 class="attraction-title">Guellala</h3>
+            <p>Village des potiers et musée des traditions populaires.</p>
+        </div>
+    </div>
+
+    <!-- Plages -->
+    <div class="attraction-card">
+        <div class="attraction-image">
+            <img src="../image/djr4.jpg" 
+                 alt="Plages de Djerba">
+            <div class="attraction-badge" style="background: linear-gradient(135deg, #3498db, #2980b9);">Plages</div>
+        </div>
+        <div class="attraction-content">
+            <h3 class="attraction-title">Plages de Djerba</h3>
+            <p>125 km de plages de sable fin, complexes hôteliers et thalasso.</p>
+        </div>
+    </div>
+</div>
+
+            <!-- Galerie Photos -->
+            <div class="section-title" id="gallery">
+                <h2>Galerie <span class="highlight">Saharienne</span></h2>
+                <p class="subtitle">Entre désert, oasis et villages troglodytes</p>
+            </div>
+            
+            <div class="photo-gallery">
+                <div class="gallery-grid">
+                    <div class="gallery-item" onclick="openModal('../image/desert-mednine.jpg', 'Grand Erg Oriental')">
+                        <img src="../image/desert-mednine.jpg" 
+                             alt="Paysages désertiques" 
+                             loading="lazy"
+                             onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1505118380757-91f5f5632de0?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';">
+                        <div class="gallery-overlay">
+                            <span>Grand Erg Oriental</span>
+                        </div>
+                    </div>
+                    <div class="gallery-item" onclick="openModal('../image/marche-berbere.jpg', 'Marché berbère traditionnel')">
+                        <img src="../image/marche-berbere.jpg" 
+                             alt="Marché berbère" 
+                             loading="lazy"
+                             onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1568702846914-96b305d2aaeb?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';">
+                        <div class="gallery-overlay">
+                            <span>Marché traditionnel</span>
+                        </div>
+                    </div>
+                    <div class="gallery-item" onclick="openModal('../image/artisanat-sud.webp', 'Artisanat berbère')">
+                        <img src="../image/artisanat-sud.webp" 
+                             alt="Artisanat du Sud" 
+                             loading="lazy"
+                             onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1561361513-2d000a50f0dc?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';">
+                        <div class="gallery-overlay">
+                            <span>Artisanat berbère</span>
+                        </div>
+                    </div>
+                    <div class="gallery-item" onclick="openModal('../image/Palmeraies et oasis.webp', 'Oasis du Sud')">
+                        <img src="../image/Palmeraies et oasis.webp" 
+                             alt="Palmeraies" 
+                             loading="lazy"
+                             onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1552465011-b4e30bf7349d?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';">
+                        <div class="gallery-overlay">
+                            <span>Oasis verdoyantes</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Économie et Développement -->
+            <div class="section-title">
+                <h2>Économie <span class="highlight">&</span> Développement</h2>
+                <p class="subtitle">Entre traditions ancestrales et développement moderne</p>
+            </div>
+            
+            <div class="economy-grid">
+                <div class="sector-card palm-effect">
+                    <i class="fas fa-tree sector-icon"></i>
+                    <h3 class="sector-title">Agriculture Oasienne</h3>
+                    <p class="sector-description">
+                        Culture des dattes Deglet Nour renommées, oliviers, et maraîchage sous palmiers. 
+                        Systèmes d'irrigation traditionnels (foggaras) préservés depuis des siècles.
+                    </p>
+                </div>
+                <div class="sector-card">
+                    <i class="fas fa-camel sector-icon"></i>
+                    <h3 class="sector-title">Élevage Nomade</h3>
+                    <p class="sector-description">
+                        Élevage traditionnel de dromadaires, chèvres et moutons. Production de laine, 
+                        viande et produits laitiers artisanaux selon des méthodes ancestrales.
+                    </p>
+                </div>
+                <div class="sector-card">
+                    <i class="fas fa-hotel sector-icon"></i>
+                    <h3 class="sector-title">Tourisme Saharien</h3>
+                    <p class="sector-description">
+                        Tourisme désertique authentique, excursions 4x4, randonnées chamelières, 
+                        tourisme culturel berbère et écologique dans le respect de l'environnement.
+                    </p>
+                </div>
+                <div class="sector-card">
+                    <i class="fas fa-hands sector-icon"></i>
+                    <h3 class="sector-title">Artisanat Traditionnel</h3>
+                    <p class="sector-description">
+                        Tapis berbères (klim et mergoum), poterie, vannerie en palmier, 
+                        bijoux en argent filigrané, vêtements traditionnels et travail du cuir.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Culture et Traditions -->
+            <div class="section-title">
+                <h2>Culture <span class="highlight">&</span> Traditions</h2>
+                <p class="subtitle">Héritage berbère millénaire et vie saharienne</p>
+            </div>
+            
+            <div class="traditions-grid">
+                <div class="tradition-card">
+                    <div class="tradition-icon">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <div class="tradition-content">
+                        <h4>Cuisine Saharienne</h4>
+                        <p>
+                            Plats typiques : Couscous au dromadaire, Méchoui, Pain tabouna cuit sous sable, 
+                            Dattes farcies, Thé à la menthe et pignons. Cuisine généreuse adaptée au climat désertique.
+                        </p>
+                    </div>
+                </div>
+                <div class="tradition-card">
+                    <div class="tradition-icon">
+                        <i class="fas fa-music"></i>
+                    </div>
+                    <div class="tradition-content">
+                        <h4>Festivals du Sud</h4>
+                        <p>
+                            Festival International du Sahara de Douz, Festival des Ksour, 
+                            Foire aux dattes, Fêtes traditionnelles berbères. Célébrations 
+                            colorées mêlant musique, danse et courses de dromadaires.
+                        </p>
+                    </div>
+                </div>
+                <div class="tradition-card">
+                    <div class="tradition-icon">
+                        <i class="fas fa-tshirt"></i>
+                    </div>
+                    <div class="tradition-content">
+                        <h4>Art et Artisanat</h4>
+                        <p>
+                            Tissage de tapis aux motifs géométriques, broderie, poterie noire, 
+                            bijoux en argent filigrané, travail du cuir. Savoir-faire transmis 
+                            de mère en fille depuis des générations.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Nature et Environnement -->
+            <div class="section-title">
+                <h2>Nature <span class="highlight">&</span> Environnement</h2>
+                <p class="subtitle">Écosystèmes uniques du Sahara tunisien</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fas fa-tree feature-icon"></i>
+                    <h3 class="feature-title">Oasis et Palmeraies</h3>
+                    <p class="feature-description">
+                        Écosystèmes uniques où la vie jaillit du désert. Systèmes d'irrigation ancestraux (foggaras), 
+                        production de dattes de qualité mondiale dans un environnement fragile à préserver.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-mountain feature-icon"></i>
+                    <h3 class="feature-title">Paysages Désertiques</h3>
+                    <p class="feature-description">
+                        Grand Erg Oriental aux dunes majestueuses, plateaux rocheux (hamadas), 
+                        montagnes du Dahar. Paysages époustouflants qui changent avec la lumière du jour.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-leaf feature-icon"></i>
+                    <h3 class="feature-title">Flore et Faune</h3>
+                    <p class="feature-description">
+                        Acacias, palmiers dattiers, gazelles dorcas, fennecs, reptiles adaptés. 
+                        Biodiversité remarquable malgré les conditions climatiques extrêmes.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Tourisme et Aventure -->
+            <div class="section-title">
+                <h2>Aventure <span class="highlight">Saharienne</span></h2>
+                <p class="subtitle">Expériences uniques dans le désert tunisien</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fas fa-hiking feature-icon"></i>
+                    <h3 class="feature-title">Randonnées Désertiques</h3>
+                    <p class="feature-description">
+                        Trekking dans les dunes, randonnées chamelières, circuits 4x4 dans l'erg. 
+                        Découverte des paysages sahariens et nuit sous les étoiles dans un bivouac traditionnel.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-camera feature-icon"></i>
+                    <h3 class="feature-title">Tourisme Cinématographique</h3>
+                    <p class="feature-description">
+                        Visite des décors de Star Wars, tournage de films et séries dans des paysages uniques. 
+                        Parcours thématiques pour les fans de cinéma et de photographie.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-spa feature-icon"></i>
+                    <h3 class="feature-title">Tourisme de Bien-être</h3>
+                    <p class="feature-description">
+                        Nuits sous les étoiles, silence du désert, bains de sable thérapeutiques. 
+                        Expérience de déconnexion totale et de ressourcement dans un cadre naturel préservé.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Architecture Traditionnelle -->
+            <div class="section-title">
+                <h2>Architecture <span class="highlight">Berbère</span></h2>
+                <p class="subtitle">Génie constructif adapté au milieu désertique</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fas fa-warehouse feature-icon"></i>
+                    <h3 class="feature-title">Ksour et Ghorfas</h3>
+                    <p class="feature-description">
+                        Greniers collectifs fortifiés en pisé, architecture bioclimatique naturelle 
+                        régulant température et humidité. Système ingénieux de conservation des récoltes.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-home feature-icon"></i>
+                    <h3 class="feature-title">Habitat Troglodyte</h3>
+                    <p class="feature-description">
+                        Maisons creusées dans la roche, offrant une isolation thermique exceptionnelle. 
+                        Solution architecturale adaptée aux conditions extrêmes du désert.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-tint feature-icon"></i>
+                    <h3 class="feature-title">Systèmes Hydrauliques</h3>
+                    <p class="feature-description">
+                        Foggaras (galeries drainantes), citernes de collecte d'eau de pluie, puits traditionnels. 
+                        Techniques ancestrales de gestion de l'eau en milieu aride.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer Modernisé -->
+    <footer class="region-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="footer-logo">
+                        <i class="fas fa-map-marked-alt"></i>
+                        <div>
+                            <span class="footer-logo-title">Tunisie</span>
+                            <span class="footer-logo-subtitle">Interactive</span>
+                        </div>
+                    </div>
+                    <p class="footer-description">
+                        Explorez la richesse culturelle, <br> historique et géographique de la Tunisie. <br>
+                        Découvrez chaque région avec  <br> nos guides détaillés et cartes interactives.
+                    </p>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Régions du Sud</h4>
+                    <ul class="footer-links">
+                        <li><a href="tataouine.html">Tataouine</a></li>
+                        <li><a href="gabes.html">Gabès</a></li>
+                        <li><a href="tozeur.html">Tozeur</a></li>
+                        <li><a href="kebili.html">Kébili</a></li>
+                        <li><a href="zarzis.html">Zarzis</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <div class="footer-contact">
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Médenine, Tunisie</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                           <span>emnagarci@tunisie-interactive.tn</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <span>+216 51799433</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div class="copyright">
+                    <p>&copy; 2024 Tunisie Interactive. Tous droits réservés.</p>
+                </div>
+                <a href="#" class="back-to-top" onclick="scrollToTop()">
+                    <i class="fas fa-arrow-up"></i>
+                    <span>Retour en haut</span>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal pour les images -->
+    <div class="modal" id="imageModal">
+        <span class="close-modal" onclick="closeModal()">&times;</span>
+        <div class="modal-content">
+            <img id="modalImage" src="" alt="">
+            <div id="modalCaption" style="color: white; text-align: center; padding: 15px; font-size: 1.2rem;"></div>
+        </div>
+    </div>
+
+    <script>
+        // ========== MENU MOBILE ==========
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mobileMenuClose = document.getElementById('mobileMenuClose');
+        
+        if (mobileMenuBtn) {
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            });
+        }
+        
+        if (mobileMenuClose) {
+            mobileMenuClose.addEventListener('click', () => {
+                mobileMenu.classList.remove('active');
+                document.body.style.overflow = '';
+            });
+        }
+        
+        // Fermer le menu en cliquant sur un lien
+        document.querySelectorAll('.mobile-menu-content a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('active');
+                document.body.style.overflow = '';
+            });
+        });
+        
+        // ========== GESTION DES IMAGES ==========
+        function checkImages() {
+            console.log('🔍 Vérification des images Médenine...');
+            
+            const images = document.querySelectorAll('img[src*="../image/"]');
+            images.forEach(img => {
+                const testImage = new Image();
+                testImage.onload = function() {
+                    console.log(`✅ Image chargée: ${img.src}`);
+                };
+                testImage.onerror = function() {
+                    console.warn(`⚠️ Image non trouvée: ${img.src}`);
+                    
+                    // Déterminer le type d'image pour choisir un fallback approprié
+                    const altText = img.alt.toLowerCase();
+                    let fallbackUrl;
+                    
+                    if (altText.includes('ksour') || altText.includes('mèdenine')) {
+                        fallbackUrl = 'https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';
+                    } else if (altText.includes('chenini') || altText.includes('troglodyte')) {
+                        fallbackUrl = 'https://images.unsplash.com/photo-1523805009345-7448845a9e53?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';
+                    } else if (altText.includes('haddada') || altText.includes('star wars')) {
+                        fallbackUrl = 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';
+                    } else if (altText.includes('douz') || altText.includes('sahara')) {
+                        fallbackUrl = 'https://images.unsplash.com/photo-1503220317375-aaad61436b1b?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';
+                    } else if (altText.includes('désert') || altText.includes('erg')) {
+                        fallbackUrl = 'https://images.unsplash.com/photo-1505118380757-91f5f5632de0?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';
+                    } else if (altText.includes('marché') || altText.includes('berbère')) {
+                        fallbackUrl = 'https://images.unsplash.com/photo-1568702846914-96b305d2aaeb?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';
+                    } else if (altText.includes('artisanat') || altText.includes('tapis')) {
+                        fallbackUrl = 'https://images.unsplash.com/photo-1561361513-2d000a50f0dc?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';
+                    } else if (altText.includes('palmeraie') || altText.includes('oasis')) {
+                        fallbackUrl = 'https://images.unsplash.com/photo-1552465011-b4e30bf7349d?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';
+                    } else {
+                        fallbackUrl = 'https://images.unsplash.com/photo-1505118380757-91f5f5632de0?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';
+                    }
+                    
+                    img.src = fallbackUrl;
+                };
+                testImage.src = img.src;
+            });
+        }
+        
+        // ========== MODAL PHOTOS ==========
+        function openModal(imageSrc, caption) {
+            const modal = document.getElementById('imageModal');
+            const modalImage = document.getElementById('modalImage');
+            const modalCaption = document.getElementById('modalCaption');
+            
+            // Vérifier si l'image existe
+            const testImage = new Image();
+            testImage.onload = function() {
+                modalImage.src = imageSrc;
+                modalImage.alt = caption;
+                modalCaption.textContent = caption;
+                modal.style.display = 'flex';
+                document.body.style.overflow = 'hidden';
+            };
+            testImage.onerror = function() {
+                // Si l'image n'existe pas, utiliser une image de fallback
+                modalImage.src = 'https://images.unsplash.com/photo-1505118380757-91f5f5632de0?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80';
+                modalImage.alt = 'Désert de Médenine';
+                modalCaption.textContent = caption || 'Désert tunisien';
+                modal.style.display = 'flex';
+                document.body.style.overflow = 'hidden';
+            };
+            testImage.src = imageSrc;
+        }
+        
+        function closeModal() {
+            const modal = document.getElementById('imageModal');
+            modal.style.display = 'none';
+            document.body.style.overflow = '';
+        }
+        
+        // Fermer le modal avec ESC
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeModal();
+        });
+        
+        // Fermer le modal en cliquant à l'extérieur
+        document.getElementById('imageModal').addEventListener('click', (e) => {
+            if (e.target === document.getElementById('imageModal')) {
+                closeModal();
+            }
+        });
+        
+        // ========== SCROLL FUNCTIONS ==========
+        function scrollToContent() {
+            document.querySelector('.region-content').scrollIntoView({ 
+                behavior: 'smooth' 
+            });
+        }
+        
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+        
+        // ========== THÈME SOMBRE/CLAIR ==========
+        const themeToggle = document.createElement('button');
+        themeToggle.className = 'theme-toggle';
+        themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+        themeToggle.style.position = 'fixed';
+        themeToggle.style.bottom = '20px';
+        themeToggle.style.right = '20px';
+        themeToggle.style.zIndex = '1000';
+        themeToggle.style.width = '50px';
+        themeToggle.style.height = '50px';
+        themeToggle.style.borderRadius = '50%';
+        themeToggle.style.background = '#d35400';
+        themeToggle.style.border = 'none';
+        themeToggle.style.color = 'white';
+        themeToggle.style.fontSize = '1.2rem';
+        themeToggle.style.cursor = 'pointer';
+        themeToggle.style.boxShadow = '0 4px 15px rgba(211, 84, 0, 0.3)';
+        themeToggle.style.transition = 'all 0.3s ease';
+        document.body.appendChild(themeToggle);
+        
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark-theme');
+            const icon = themeToggle.querySelector('i');
+            if (document.body.classList.contains('dark-theme')) {
+                icon.className = 'fas fa-sun';
+                themeToggle.style.background = '#f39c12';
+            } else {
+                icon.className = 'fas fa-moon';
+                themeToggle.style.background = '#d35400';
+            }
+        });
+        
+        // ========== SMOOTH SCROLL ==========
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href === '#') return;
+                
+                const targetElement = document.querySelector(href);
+                if (targetElement) {
+                    e.preventDefault();
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // ========== ANIMATION AU SCROLL ==========
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animated');
+                    if (entry.target.classList.contains('attraction-card')) {
+                        entry.target.style.animationDelay = Math.random() * 0.5 + 's';
+                    }
+                }
+            });
+        }, observerOptions);
+        
+        // Observer les éléments à animer
+        document.querySelectorAll('.stat-card, .attraction-card, .sector-card, .tradition-card, .feature-card').forEach(el => {
+            observer.observe(el);
+        });
+        
+        // ========== INITIALISATION ==========
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('🏜️ Page Médenine chargée');
+            checkImages();
+            
+            // Ajouter des délais d'animation différents pour chaque carte
+            document.querySelectorAll('.attraction-card').forEach((card, index) => {
+                card.style.animationDelay = `${index * 0.1}s`;
+            });
+            
+            // Animation spéciale pour les effets de sable
+            const sandEffects = document.querySelectorAll('.sand-effect');
+            const starEffects = document.querySelectorAll('.star-effect');
+            
+            sandEffects.forEach((card, index) => {
+                card.style.animationDelay = `${index * 1}s`;
+            });
+            
+            starEffects.forEach((card, index) => {
+                card.style.animationDelay = `${index * 1.5}s`;
+            });
+        });
+        
+        // ========== CONSOLE LOG UTILE ==========
+        console.log(`
+        🏜️ Médenine - Porte du Sahara
+        📍 Structure des images :
+        - Dossier: ../image/ (Médenine-Ksour.jpg, chenini.webp, etc.)
+        
+        💡 Conseil :
+        1. Vérifiez que les images sont dans le dossier "../image/"
+        2. Noms des fichiers: 
+           - Médenine-Ksour.jpg
+           - chenini.webp
+           - ksar-haddada.webp
+           - douz.webp
+           - desert-mednine.jpg
+           - etc.
+        3. Taille optimale: 600x400px pour les cartes, 1200x800px pour le hero
+        
+        🎨 Couleurs dominantes : Orange (#d35400) pour le désert et le sable
+        🎬 Éléments spécifiques : Effets désert, étoiles, palmiers et dromadaires
+        `);
+    </script>
+</body>
+</html>

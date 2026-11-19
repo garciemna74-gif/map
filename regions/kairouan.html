@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kairouan - Quatrième Ville Sainte de l'Islam | Tunisie Interactive</title>
+    
+    <!-- Styles modernisés -->
+    <link rel="stylesheet" href="styleregion.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Styles spécifiques Kairouan -->
+    <style>
+        .kairouan-hero {
+            background: 
+                linear-gradient(rgba(142, 68, 173, 0.85), rgba(155, 89, 182, 0.8)),
+                url('photo/kairouan1.jpg') no-repeat center center;
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        
+        .mosque-badge {
+            background: linear-gradient(135deg, #8e44ad, #9b59b6);
+        }
+        
+        .water-badge {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+        }
+        
+        .architecture-badge {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+        }
+        
+        .zaouia-badge {
+            background: linear-gradient(135deg, #27ae60, #2ecc71);
+        }
+        
+        .carpet-badge {
+            background: linear-gradient(135deg, #f39c12, #f1c40f);
+        }
+        
+        /* Animation pour les calligraphies arabes */
+        @keyframes arabesque {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            25% { transform: translateY(-2px) rotate(0.5deg); }
+            75% { transform: translateY(2px) rotate(-0.5deg); }
+        }
+        
+        .arabesque-animation {
+            animation: arabesque 10s ease-in-out infinite;
+        }
+        
+        /* Effet pour les motifs islamiques */
+        .islamic-effect {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .islamic-effect::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(142, 68, 173, 0.1), transparent);
+            animation: patternFlow 8s linear infinite;
+        }
+        
+        @keyframes patternFlow {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+        
+        /* Effet pour les tapis */
+        .carpet-effect {
+            position: relative;
+        }
+        
+        .carpet-effect::after {
+            content: '🧵';
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            font-size: 1.5rem;
+            opacity: 0.3;
+            animation: weavePattern 6s ease-in-out infinite;
+        }
+        
+        @keyframes weavePattern {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+        
+        /* Effet pour la spiritualité */
+        .spiritual-effect {
+            position: relative;
+        }
+        
+        .spiritual-effect::before {
+            content: '🕌';
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            font-size: 2rem;
+            opacity: 0.2;
+            animation: minaretGlow 5s ease-in-out infinite;
+        }
+        
+        @keyframes minaretGlow {
+            0%, 100% { opacity: 0.2; }
+            50% { opacity: 0.5; }
+        }
+        
+        /* Couleurs spécifiques pour Kairouan */
+        .highlight {
+            color: #8e44ad;
+        }
+        
+        .stat-card {
+            border-top: 4px solid #8e44ad;
+        }
+        
+        .attraction-card:hover {
+            box-shadow: 0 10px 30px rgba(142, 68, 173, 0.2);
+        }
+        
+        /* Effet pour le cuivre */
+        .copper-effect {
+            position: relative;
+        }
+        
+        .copper-effect::after {
+            content: '🪔';
+            position: absolute;
+            bottom: -5px;
+            left: 10px;
+            font-size: 1.8rem;
+            opacity: 0.3;
+            animation: copperShine 4s ease-in-out infinite;
+        }
+        
+        @keyframes copperShine {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 0.8; }
+        }
+        
+        /* Effet pour les makroudh */
+        .sweet-effect {
+            position: relative;
+        }
+        
+        .sweet-effect::before {
+            content: '🥮';
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-size: 1.5rem;
+            opacity: 0.3;
+            animation: sweetSpin 3s ease-in-out infinite;
+        }
+        
+        @keyframes sweetSpin {
+            0%, 100% { transform: rotate(0deg); }
+            50% { transform: rotate(10deg); }
+        }
+        
+        /* Effet pour les calligraphies */
+        .calligraphy-effect {
+            position: relative;
+        }
+        
+        .calligraphy-effect::before {
+            content: '✒️';
+            position: absolute;
+            top: -5px;
+            left: -5px;
+            font-size: 1.8rem;
+            opacity: 0.3;
+            animation: writeCalligraphy 5s ease-in-out infinite;
+        }
+        
+        @keyframes writeCalligraphy {
+            0% { transform: translateX(0) translateY(0); }
+            100% { transform: translateX(100px) translateY(50px); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Modernisé -->
+    <header class="region-header">
+        <div class="container header-container">
+            <a href="../index.html" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-map-marked-alt"></i>
+                </div>
+                <div class="logo-text">
+                    <span class="logo-title">Tunisie</span>
+                    <span class="logo-subtitle">Interactive</span>
+                </div>
+            </a>
+            
+            <nav class="region-nav">
+                <a href="../index.html">
+                    <i class="fas fa-home"></i>
+                    <span>Accueil</span>
+                </a>
+                <a href="../carte.html">
+                    <i class="fas fa-map"></i>
+                    <span>Carte Interactive</span>
+                </a>
+                <a href="kairouan.html" class="active">
+                    <i class="fas fa-mosque"></i>
+                    <span>Kairouan</span>
+                </a>
+                <a href="#gallery">
+                    <i class="fas fa-images"></i>
+                    <span>Galerie</span>
+                </a>
+            </nav>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Menu Mobile -->
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-header">
+            <div class="logo">
+                <i class="fas fa-map-marked-alt"></i>
+                <span>Tunisie Interactive</span>
+            </div>
+            <button class="mobile-menu-close" id="mobileMenuClose">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="mobile-menu-content">
+            <a href="../index.html">
+                <i class="fas fa-home"></i>
+                <span>Accueil</span>
+            </a>
+            <a href="../carte.html">
+                <i class="fas fa-map"></i>
+                <span>Carte Interactive</span>
+            </a>
+            <a href="kairouan.html" class="active">
+                <i class="fas fa-mosque"></i>
+                <span>Kairouan</span>
+            </a>
+            <a href="#gallery">
+                <i class="fas fa-images"></i>
+                <span>Galerie</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Hero Section avec effet parallaxe -->
+    <section class="region-hero kairouan-hero arabesque-animation">
+        <div class="hero-background-pattern"></div>
+        
+        <div class="hero-content">
+            <h1>Gouvernorat de Kairouan</h1>
+            <p class="tagline">Quatrième ville sainte de l'Islam et capitale spirituelle de la Tunisie</p>
+            
+            <div class="hero-breadcrumb">
+                <a href="../index.html">
+                    <i class="fas fa-home"></i>
+                    <span>Accueil</span>
+                </a>
+                <i class="fas fa-chevron-right"></i>
+                <a href="../carte.html">
+                    <i class="fas fa-map"></i>
+                    <span>Carte Interactive</span>
+                </a>
+                <i class="fas fa-chevron-right"></i>
+                <span>Kairouan</span>
+            </div>
+            
+            <div class="scroll-indicator" onclick="scrollToContent()">
+                <div class="scroll-line"></div>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contenu Principal -->
+    <main class="region-content">
+        <div class="container">
+            <!-- Statistiques -->
+            <div class="section-title">
+                <h2>Kairouan en <span class="highlight">Chiffres</span></h2>
+                <p class="subtitle">Découvrez les données clés de la quatrième ville sainte de l'Islam</p>
+            </div>
+            
+            <div class="region-stats">
+                <div class="stat-card">
+                    <i class="fas fa-users stat-icon"></i>
+                    <span class="stat-number">570,559</span>
+                    <span class="stat-label">Habitants (2014)</span>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-ruler-combined stat-icon"></i>
+                    <span class="stat-number">6,712</span>
+                    <span class="stat-label">km² de superficie</span>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-city stat-icon"></i>
+                    <span class="stat-number">12</span>
+                    <span class="stat-label">Municipalités</span>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-star stat-icon"></i>
+                    <span class="stat-number">UNESCO</span>
+                    <span class="stat-label">Patrimoine Mondial</span>
+                </div>
+            </div>
+
+            <!-- Patrimoine Mondial UNESCO -->
+            <div class="section-title">
+                <h2>Patrimoine <span class="highlight">UNESCO</span></h2>
+                <p class="subtitle">Sites classés au patrimoine mondial de l'humanité</p>
+            </div>
+            
+            <div class="attractions-grid">
+                <!-- Grande Mosquée -->
+                <div class="attraction-card spiritual-effect">
+                    <div class="attraction-image">
+                        <img src="photo/kairouan1.jpg" 
+                             alt="Grande Mosquée"
+                             onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1558603666-13e2c4d630ae?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';">
+                        <div class="attraction-badge mosque-badge">Patrimoine UNESCO</div>
+                    </div>
+                    <div class="attraction-content">
+                        <h3 class="attraction-title">Grande Mosquée de Kairouan</h3>
+                        <p class="attraction-description">
+                            Plus ancienne mosquée du Maghreb, fondée en 670 par Oqba Ibn Nafi. 
+                            Chef-d'œuvre d'architecture islamique et centre spirituel majeur. 
+                            Minaret carré emblématique et salle de prière aux colonnes de marbre.
+                        </p>
+                        <div class="attraction-meta">
+                            <span><i class="fas fa-calendar"></i> 670 ap. J.-C.</span>
+                            <span><i class="fas fa-university"></i> Architecture omeyyade</span>
+                            <span><i class="fas fa-star"></i> Site UNESCO</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bassins Aghlabides -->
+                <div class="attraction-card">
+                    <div class="attraction-image">
+                        <img src="photo/kairouan2.jpg" 
+                             alt="Bassins Aghlabides"
+                             onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';">
+                        <div class="attraction-badge water-badge">Ingénierie Médiévale</div>
+                    </div>
+                    <div class="attraction-content">
+                        <h3 class="attraction-title">Bassins des Aghlabides</h3>
+                        <p class="attraction-description">
+                            Système hydraulique du 9ème siècle, prouesse technique médiévale. 
+                            Réservoirs d'eau monumentaux alimentant la ville pendant des siècles. 
+                            Réseau de citernes et canaux témoignant du génie hydraulique arabe.
+                        </p>
+                        <div class="attraction-meta">
+                            <span><i class="fas fa-water"></i> IXe siècle</span>
+                            <span><i class="fas fa-cogs"></i> Ingénierie avancée</span>
+                            <span><i class="fas fa-tint"></i> Système hydraulique</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mosquée des Trois Portes -->
+                <div class="attraction-card islamic-effect">
+                    <div class="attraction-image">
+                        <img src="photo/kairouan3.jpg" 
+                             alt="Mosquée des Trois Portes"
+                             onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1584132967334-10e028bd69f7?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';">
+                        <div class="attraction-badge architecture-badge">Architecture Unique</div>
+                    </div>
+                    <div class="attraction-content">
+                        <h3 class="attraction-title">Mosquée des Trois Portes</h3>
+                        <p class="attraction-description">
+                            Mosquée historique célèbre pour sa façade ornée de trois portes sculptées. 
+                            Exemple remarquable d'architecture islamique décorative avec inscriptions 
+                            calligraphiques et motifs géométriques raffinés.
+                        </p>
+                        <div class="attraction-meta">
+                            <span><i class="fas fa-door-open"></i> Architecture fatimide</span>
+                            <span><i class="fas fa-carving"></i> Façade sculptée</span>
+                            <span><i class="fas fa-pen-nib"></i> Calligraphie arabe</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Zaouia Sidi Sahbi -->
+                <div class="attraction-card">
+                    <div class="attraction-image">
+                        <img src="photo/kairouan4.jpg" 
+                             alt="Zaouia Sidi Sahbi"
+                             onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1502602898657-3e91760cbb34?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';">
+                        <div class="attraction-badge zaouia-badge">Lieu de Pèlerinage</div>
+                    </div>
+                    <div class="attraction-content">
+                        <h3 class="attraction-title">Zaouia Sidi Sahbi</h3>
+                        <p class="attraction-description">
+                            Mausolée dédié à Abou Zamaa al-Balaoui, compagnon du Prophète. 
+                            Important lieu de pèlerinage et centre religieux actif. Architecture 
+                            andalouse avec patio central, céramiques et décorations raffinées.
+                        </p>
+                        <div class="attraction-meta">
+                            <span><i class="fas fa-pray"></i> Pèlerinage important</span>
+                            <span><i class="fas fa-history"></i> VIIe siècle</span>
+                            <span><i class="fas fa-archway"></i> Architecture andalouse</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Galerie Photos -->
+            <div class="section-title" id="gallery">
+                <h2>Galerie <span class="highlight">Sacrée</span></h2>
+                <p class="subtitle">Entre médina historique et artisanat renommé</p>
+            </div>
+            
+            <div class="photo-gallery">
+                <div class="gallery-grid">
+                    <div class="gallery-item" onclick="openModal('photo/kairouan5.jpg', 'Médina historique de Kairouan')">
+                        <img src="photo/kairouan5.jpg" 
+                             alt="Médina" 
+                             loading="lazy"
+                             onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1578575437130-527eed3abbec?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';">
+                        <div class="gallery-overlay">
+                            <span>Médina historique</span>
+                        </div>
+                    </div>
+                    <div class="gallery-item" onclick="openModal('photo/kairouan6.jpg', 'Tapis de Kairouan réputés')">
+                        <img src="photo/kairouan6.jpg" 
+                             alt="Tapis" 
+                             loading="lazy"
+                             onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1561361513-2d000a50f0dc?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';">
+                        <div class="gallery-overlay">
+                            <span>Tapis renommés</span>
+                        </div>
+                    </div>
+                    <div class="gallery-item" onclick="openModal('photo/kairouan7.jpg', 'Souk traditionnel et artisanat')">
+                        <img src="photo/kairouan7.jpg" 
+                             alt="Souk" 
+                             loading="lazy"
+                             onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1545324412-7cec5b45343d?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';">
+                        <div class="gallery-overlay">
+                            <span>Souk traditionnel</span>
+                        </div>
+                    </div>
+                    <div class="gallery-item" onclick="openModal('photo/kairouan8.jpg', 'Artisanat local préservé')">
+                        <img src="photo/kairouan8.jpg" 
+                             alt="Artisanat" 
+                             loading="lazy"
+                             onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1568702846914-96b305d2aaeb?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';">
+                        <div class="gallery-overlay">
+                            <span>Artisanat local</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Spiritualité et Religion -->
+            <div class="section-title">
+                <h2>Spiritualité <span class="highlight">&</span> Religion</h2>
+                <p class="subtitle">Quatrième ville sainte de l'Islam et centre spirituel majeur</p>
+            </div>
+            
+            <div class="economy-grid">
+                <div class="sector-card">
+                    <i class="fas fa-mosque sector-icon"></i>
+                    <h3 class="sector-title">Quatrième Ville Sainte</h3>
+                    <p class="sector-description">
+                        Après La Mecque, Médine et Jérusalem. Destination de pèlerinage 
+                        pour les musulmans du Maghreb et d'Afrique de l'Ouest depuis des siècles.
+                    </p>
+                </div>
+                <div class="sector-card">
+                    <i class="fas fa-book-quran sector-icon"></i>
+                    <h3 class="sector-title">Centre d'Enseignement</h3>
+                    <p class="sector-description">
+                        Université islamique historique, écoles coraniques réputées, 
+                        transmission du savoir religieux et enseignement des sciences islamiques.
+                    </p>
+                </div>
+                <div class="sector-card">
+                    <i class="fas fa-hands-praying sector-icon"></i>
+                    <h3 class="sector-title">Pèlerinages</h3>
+                    <p class="sector-description">
+                        Visites des mausolées des saints, célébration du Mawlid, 
+                        pratiques religieuses ancestrales et rituels soufis vivants.
+                    </p>
+                </div>
+                <div class="sector-card">
+                    <i class="fas fa-star-and-crescent sector-icon"></i>
+                    <h3 class="sector-title">Architecture Sacrée</h3>
+                    <p class="sector-description">
+                        Minarets carrés, coupoles élégantes, calligraphie arabe, 
+                        décorations géométriques islamiques et céramiques émaillées.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Artisanat Renommé -->
+            <div class="section-title">
+                <h2>Artisanat <span class="highlight">Renommé</span></h2>
+                <p class="subtitle">Savoir-faire ancestral et créations d'excellence</p>
+            </div>
+            
+            <div class="traditions-grid">
+                <div class="tradition-card carpet-effect">
+                    <div class="tradition-icon">
+                        <i class="fas fa-rug"></i>
+                    </div>
+                    <div class="tradition-content">
+                        <h4>Tapis de Kairouan</h4>
+                        <p>
+                            Célèbres dans le monde entier pour leurs motifs géométriques complexes 
+                            et leur qualité exceptionnelle. Label AOC (Appellation d'Origine Contrôlée) 
+                            garantissant l'authenticité et l'artisanat traditionnel.
+                        </p>
+                    </div>
+                </div>
+                <div class="tradition-card copper-effect">
+                    <div class="tradition-icon">
+                        <i class="fas fa-gem"></i>
+                    </div>
+                    <div class="tradition-content">
+                        <h4>Cuivre et Métaux</h4>
+                        <p>
+                            Travail traditionnel du cuivre, laiton et argent repoussé. Objets 
+                            décoratifs et utilitaires de grande qualité : plateaux, théières, 
+                            lampes arabo-andalouses et bijoux traditionnels.
+                        </p>
+                    </div>
+                </div>
+                <div class="tradition-card calligraphy-effect">
+                    <div class="tradition-icon">
+                        <i class="fas fa-feather"></i>
+                    </div>
+                    <div class="tradition-content">
+                        <h4>Calligraphie</h4>
+                        <p>
+                            Art de la calligraphie arabe (khatt), enluminures traditionnelles, 
+                            décoration de textes religieux, corans manuscrits et œuvres d'art 
+                            sur parchemin ou papier marbré.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Gastronomie Traditionnelle -->
+            <div class="section-title">
+                <h2>Gastronomie <span class="highlight">Traditionnelle</span></h2>
+                <p class="subtitle">Saveurs sacrées et spécialités emblématiques</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card sweet-effect">
+                    <i class="fas fa-cookie feature-icon"></i>
+                    <h3 class="feature-title">Makroudh</h3>
+                    <p class="feature-description">
+                        Pâtisserie emblématique à base de semoule fine, fourrée aux dattes 
+                        de qualité et frite à l'huile d'olive. Spécialité sacrée de Kairouan 
+                        préparée selon des recettes ancestrales.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-bread-slice feature-icon"></i>
+                    <h3 class="feature-title">Pain Traditionnel</h3>
+                    <p class="feature-description">
+                        Pain cuit au four à bois traditionnel, baguettes croustillantes et 
+                        pains plats préparés selon des méthodes ancestrales transmises de 
+                        génération en génération dans les fours communautaires.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-mortar-pestle feature-icon"></i>
+                    <h3 class="feature-title">Épices et Herbes</h3>
+                    <p class="feature-description">
+                        Marché aux épices réputé (souk el-attarine), mélanges secrets pour 
+                        le couscous et les tajines, herbes aromatiques locales et encens 
+                        traditionnels utilisés dans les cérémonies religieuses.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Festivals et Événements -->
+            <div class="section-title">
+                <h2>Festivals <span class="highlight">&</span> Événements</h2>
+                <p class="subtitle">Traditions vivantes et célébrations sacrées</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fas fa-moon feature-icon"></i>
+                    <h3 class="feature-title">Mawlid Ennabawi</h3>
+                    <p class="feature-description">
+                        Célébration de la naissance du Prophète, processions religieuses 
+                        traditionnelles, chants soufis (dhikr), décorations des rues et 
+                        distribution de nourriture aux pauvres.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-rug feature-icon"></i>
+                    <h3 class="feature-title">Festival du Tapis</h3>
+                    <p class="feature-description">
+                        Exposition internationale des tapis traditionnels, démonstrations 
+                        de tissage sur métiers à tisser anciens, concours d'artisanat et 
+                        présentation des nouvelles collections de tapisseries.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-music feature-icon"></i>
+                    <h3 class="feature-title">Festival de la Médina</h3>
+                    <p class="feature-description">
+                        Musique traditionnelle tunisienne et arabo-andalouse, spectacles 
+                        de rue, artisanat vivant dans la vieille ville, animations 
+                        culturelles et dégustations de spécialités locales.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Histoire et Fondation -->
+            <div class="section-title">
+                <h2>Histoire <span class="highlight">Sacrée</span></h2>
+                <p class="subtitle">Fondation et développement de la ville sainte</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fas fa-flag feature-icon"></i>
+                    <h3 class="feature-title">Fondation par Oqba Ibn Nafi</h3>
+                    <p class="feature-description">
+                        Fondée en 670 ap. J.-C. par le conquérant arabe Oqba Ibn Nafi comme 
+                        camp militaire devenant rapidement un centre religieux, culturel 
+                        et intellectuel majeur du Maghreb.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-landmark feature-icon"></i>
+                    <h3 class="feature-title">Capitale Aghlabide</h3>
+                    <p class="feature-description">
+                        Sous la dynastie des Aghlabides (800-909), Kairouan devient une 
+                        capitale florissante avec construction de la Grande Mosquée, des 
+                        bassins et développement de l'architecture islamique.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-book feature-icon"></i>
+                    <h3 class="feature-title">Centre Intellectuel</h3>
+                    <p class="feature-description">
+                        Rayonnement intellectuel et scientifique aux IXe et Xe siècles. 
+                        École de droit malikite, développement des sciences islamiques, 
+                        médecine, astronomie et philosophie.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Architecture Islamique -->
+            <div class="section-title">
+                <h2>Architecture <span class="highlight">Islamique</span></h2>
+                <p class="subtitle">Chefs-d'œuvre de l'art religieux musulman</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fas fa-archway feature-icon"></i>
+                    <h3 class="feature-title">Mosquées Historiques</h3>
+                    <p class="feature-description">
+                        Grande Mosquée (style omeyyade), Mosquée des Trois Portes (style 
+                        fatimide), Mosquée du Barbier (style hafside). Évolution des styles 
+                        architecturaux islamiques à travers les siècles.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-water feature-icon"></i>
+                    <h3 class="feature-title">Systèmes Hydrauliques</h3>
+                    <p class="feature-description">
+                        Bassins des Aghlabides, citernes souterraines, puits sacrés, 
+                        systèmes d'adduction d'eau médiévaux. Ingénierie hydraulique 
+                        avancée pour l'approvisionnement en eau de la ville sainte.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-home feature-icon"></i>
+                    <h3 class="feature-title">Médina Traditionnelle</h3>
+                    <p class="feature-description">
+                        Urbanisme médiéval préservé, maisons à cour intérieure (dour), 
+                        ruelles étroites et voûtées, souks spécialisés, architecture 
+                        vernaculaire adaptée au climat semi-aride.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Soufisme et Traditions Spirituelles -->
+            <div class="section-title">
+                <h2>Soufisme <span class="highlight">&</span> Spiritualité</h2>
+                <p class="subtitle">Traditions mystiques et pratiques religieuses</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fas fa-pray feature-icon"></i>
+                    <h3 class="feature-title">Zaouias et Confréries</h3>
+                    <p class="feature-description">
+                        Importance des confréries soufies (Tijaniyya, Qadiriyya), zaouias 
+                        comme centres d'enseignement spirituel, pratiques de dhikr (répétition 
+                        des noms de Dieu) et de méditation.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-hands feature-icon"></i>
+                    <h3 class="feature-title">Culte des Saints</h3>
+                    <p class="feature-description">
+                        Vénération des saints (wali) de Kairouan, visites pieuses aux 
+                        mausolées (ziyara), célébration des anniversaires des saints 
+                        (mawlid), traditions de baraka (bénédiction spirituelle).
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-book-open feature-icon"></i>
+                    <h3 class="feature-title">Enseignement Coranique</h3>
+                    <p class="feature-description">
+                        Écoles coraniques (kuttab) traditionnelles, mémorisation du Coran 
+                        (hifz), enseignement des sciences islamiques (fiqh, tafsir, hadith), 
+                        transmission orale du savoir religieux.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer Modernisé -->
+    <footer class="region-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="footer-logo">
+                        <i class="fas fa-map-marked-alt"></i>
+                        <div>
+                            <span class="footer-logo-title">Tunisie</span>
+                            <span class="footer-logo-subtitle">Interactive</span>
+                        </div>
+                    </div>
+                    <p class="footer-description">
+                        Explorez la richesse culturelle, <br> historique et géographique de la Tunisie. <br>
+                        Découvrez chaque région avec  <br> nos guides détaillés et cartes interactives.
+                    </p>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Régions Historiques</h4>
+                    <ul class="footer-links">
+                        <li><a href="tunis.html">Tunis</a></li>
+                        <li><a href="sousse.html">Sousse</a></li>
+                        <li><a href="monastir.html">Monastir</a></li>
+                        <li><a href="mahdia.html">Mahdia</a></li>
+                        <li><a href="sfax.html">Sfax</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <div class="footer-contact">
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Kairouan, Tunisie</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <span>emnagarci@tunisie-interactive.tn</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <span>+216 51799433</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div class="copyright">
+                    <p>&copy; 2024 Tunisie Interactive. Tous droits réservés.</p>
+                </div>
+                <a href="#" class="back-to-top" onclick="scrollToTop()">
+                    <i class="fas fa-arrow-up"></i>
+                    <span>Retour en haut</span>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal pour les images -->
+    <div class="modal" id="imageModal">
+        <span class="close-modal" onclick="closeModal()">&times;</span>
+        <div class="modal-content">
+            <img id="modalImage" src="" alt="">
+            <div id="modalCaption" style="color: white; text-align: center; padding: 15px; font-size: 1.2rem;"></div>
+        </div>
+    </div>
+
+    <script>
+        // ========== MENU MOBILE ==========
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mobileMenuClose = document.getElementById('mobileMenuClose');
+        
+        if (mobileMenuBtn) {
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            });
+        }
+        
+        if (mobileMenuClose) {
+            mobileMenuClose.addEventListener('click', () => {
+                mobileMenu.classList.remove('active');
+                document.body.style.overflow = '';
+            });
+        }
+        
+        // Fermer le menu en cliquant sur un lien
+        document.querySelectorAll('.mobile-menu-content a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('active');
+                document.body.style.overflow = '';
+            });
+        });
+        
+        // ========== GESTION DES IMAGES ==========
+        function checkImages() {
+            console.log('🔍 Vérification des images Kairouan...');
+            
+            const images = document.querySelectorAll('img[src*="photo/"]');
+            images.forEach(img => {
+                const testImage = new Image();
+                testImage.onload = function() {
+                    console.log(`✅ Image chargée: ${img.src}`);
+                };
+                testImage.onerror = function() {
+                    console.warn(`⚠️ Image non trouvée: ${img.src}`);
+                    
+                    // Déterminer le type d'image pour choisir un fallback approprié
+                    const altText = img.alt.toLowerCase();
+                    let fallbackUrl;
+                    
+                    if (altText.includes('mosquée') || altText.includes('grande')) {
+                        fallbackUrl = 'https://images.unsplash.com/photo-1558603666-13e2c4d630ae?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';
+                    } else if (altText.includes('bassin') || altText.includes('aghlabide')) {
+                        fallbackUrl = 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';
+                    } else if (altText.includes('trois portes') || altText.includes('mosquée')) {
+                        fallbackUrl = 'https://images.unsplash.com/photo-1584132967334-10e028bd69f7?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';
+                    } else if (altText.includes('zaouia') || altText.includes('sahbi')) {
+                        fallbackUrl = 'https://images.unsplash.com/photo-1502602898657-3e91760cbb34?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';
+                    } else if (altText.includes('médina') || altText.includes('historique')) {
+                        fallbackUrl = 'https://images.unsplash.com/photo-1578575437130-527eed3abbec?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';
+                    } else if (altText.includes('tapis') || altText.includes('renommé')) {
+                        fallbackUrl = 'https://images.unsplash.com/photo-1561361513-2d000a50f0dc?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';
+                    } else if (altText.includes('souk') || altText.includes('traditionnel')) {
+                        fallbackUrl = 'https://images.unsplash.com/photo-1545324412-7cec5b45343d?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';
+                    } else if (altText.includes('artisanat') || altText.includes('local')) {
+                        fallbackUrl = 'https://images.unsplash.com/photo-1568702846914-96b305d2aaeb?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';
+                    } else {
+                        fallbackUrl = 'https://images.unsplash.com/photo-1558603666-13e2c4d630ae?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';
+                    }
+                    
+                    img.src = fallbackUrl;
+                };
+                testImage.src = img.src;
+            });
+        }
+        
+        // ========== MODAL PHOTOS ==========
+        function openModal(imageSrc, caption) {
+            const modal = document.getElementById('imageModal');
+            const modalImage = document.getElementById('modalImage');
+            const modalCaption = document.getElementById('modalCaption');
+            
+            // Vérifier si l'image existe
+            const testImage = new Image();
+            testImage.onload = function() {
+                modalImage.src = imageSrc;
+                modalImage.alt = caption;
+                modalCaption.textContent = caption;
+                modal.style.display = 'flex';
+                document.body.style.overflow = 'hidden';
+            };
+            testImage.onerror = function() {
+                // Si l'image n'existe pas, utiliser une image de fallback
+                modalImage.src = 'https://images.unsplash.com/photo-1558603666-13e2c4d630ae?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80';
+                modalImage.alt = 'Kairouan, Tunisie';
+                modalCaption.textContent = caption || 'Kairouan, quatrième ville sainte de l\'Islam';
+                modal.style.display = 'flex';
+                document.body.style.overflow = 'hidden';
+            };
+            testImage.src = imageSrc;
+        }
+        
+        function closeModal() {
+            const modal = document.getElementById('imageModal');
+            modal.style.display = 'none';
+            document.body.style.overflow = '';
+        }
+        
+        // Fermer le modal avec ESC
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeModal();
+        });
+        
+        // Fermer le modal en cliquant à l'extérieur
+        document.getElementById('imageModal').addEventListener('click', (e) => {
+            if (e.target === document.getElementById('imageModal')) {
+                closeModal();
+            }
+        });
+        
+        // ========== SCROLL FUNCTIONS ==========
+        function scrollToContent() {
+            document.querySelector('.region-content').scrollIntoView({ 
+                behavior: 'smooth' 
+            });
+        }
+        
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+        
+        // ========== THÈME SOMBRE/CLAIR ==========
+        const themeToggle = document.createElement('button');
+        themeToggle.className = 'theme-toggle';
+        themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+        themeToggle.style.position = 'fixed';
+        themeToggle.style.bottom = '20px';
+        themeToggle.style.right = '20px';
+        themeToggle.style.zIndex = '1000';
+        themeToggle.style.width = '50px';
+        themeToggle.style.height = '50px';
+        themeToggle.style.borderRadius = '50%';
+        themeToggle.style.background = '#8e44ad';
+        themeToggle.style.border = 'none';
+        themeToggle.style.color = 'white';
+        themeToggle.style.fontSize = '1.2rem';
+        themeToggle.style.cursor = 'pointer';
+        themeToggle.style.boxShadow = '0 4px 15px rgba(142, 68, 173, 0.3)';
+        themeToggle.style.transition = 'all 0.3s ease';
+        document.body.appendChild(themeToggle);
+        
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark-theme');
+            const icon = themeToggle.querySelector('i');
+            if (document.body.classList.contains('dark-theme')) {
+                icon.className = 'fas fa-sun';
+                themeToggle.style.background = '#f39c12';
+            } else {
+                icon.className = 'fas fa-moon';
+                themeToggle.style.background = '#8e44ad';
+            }
+        });
+        
+        // ========== SMOOTH SCROLL ==========
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href === '#') return;
+                
+                const targetElement = document.querySelector(href);
+                if (targetElement) {
+                    e.preventDefault();
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // ========== ANIMATION AU SCROLL ==========
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animated');
+                    if (entry.target.classList.contains('attraction-card')) {
+                        entry.target.style.animationDelay = Math.random() * 0.5 + 's';
+                    }
+                }
+            });
+        }, observerOptions);
+        
+        // Observer les éléments à animer
+        document.querySelectorAll('.stat-card, .attraction-card, .sector-card, .tradition-card, .feature-card').forEach(el => {
+            observer.observe(el);
+        });
+        
+        // ========== INITIALISATION ==========
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('🕌 Page Kairouan chargée');
+            checkImages();
+            
+            // Ajouter des délais d'animation différents pour chaque carte
+            document.querySelectorAll('.attraction-card').forEach((card, index) => {
+                card.style.animationDelay = `${index * 0.1}s`;
+            });
+            
+            // Animation spéciale pour les effets islamiques et de tapis
+            const islamicEffects = document.querySelectorAll('.islamic-effect');
+            const carpetEffects = document.querySelectorAll('.carpet-effect');
+            
+            islamicEffects.forEach((card, index) => {
+                card.style.animationDelay = `${index * 1}s`;
+            });
+            
+            carpetEffects.forEach((card, index) => {
+                card.style.animationDelay = `${index * 1.5}s`;
+            });
+        });
+        
+        // ========== CONSOLE LOG UTILE ==========
+        console.log(`
+        🕌 Kairouan - Quatrième Ville Sainte de l'Islam
+        📍 Structure des images :
+        - Dossier: photo/ (kairouan1.jpg à kairouan8.jpg)
+        
+        💡 Conseil :
+        1. Vérifiez que les images sont dans le dossier "photo/"
+        2. Noms: kairouan1.jpg, kairouan2.jpg, etc.
+        3. Taille optimale: 600x400px pour les cartes, 1200x800px pour le hero
+        
+        🎨 Couleurs dominantes : Violet (#8e44ad) pour la spiritualité islamique
+        🧵 Éléments spécifiques : Effets calligraphie, motifs islamiques, tapis, cuivre
+        🏛️ Patrimoine UNESCO : Grande Mosquée, Bassins Aghlabides, Mosquée des Trois Portes
+        ✨ Spiritualité : Quatrième ville sainte de l'Islam après La Mecque, Médine et Jérusalem
+        `);
+    </script>
+</body>
+</html>
